@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Integreat, warm minimal</title>
-<meta name="claude:search" content="A one-page mockup of a research centre website for knowledge-driven machine learning, in a warm off-white minimal style. It has a headline, a news feed, a filterable grid of the nine research themes, co-directors, upcoming events, partners and a footer. Direct and calm.">
+<meta name="claude:search" content="A one-page mockup of a research centre website for knowledge-driven machine learning, in a warm off-white minimal style. It has a headline, a news feed, four objectives, a grid of the nine research themes filterable by objective, a featured project, a searchable publication list, co-directors, upcoming events, partners and a footer. Direct and calm.">
+<!--
+  MOCKUP. Layout and style from demo2 (warm minimal); content merged from demo1.
+  Content from integreat.no, read 16 Dec 2026. Theme summaries shortened by us.
+  GUESSES (check before using): which themes serve which objective, and which theme
+  each paper belongs to. Integreat does not publish that mapping.
+  Links marked "#" are placeholders.
+-->
 <style>
 :root{color-scheme:light;--bg:#faf7f1;--ink:#17202a;--mute:#5d6672;--blue:#1f5fbf;--card:#fff;--line:#e6e0d4}
 *{box-sizing:border-box;min-width:0}
@@ -24,6 +31,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;min-height:44px;background:var(--ink);color:#fff;text-decoration:none;padding:10px 20px;border-radius:8px;font-weight:600;margin:12px 12px 0 0}
 .btn.o{background:none;color:var(--ink);border:1px solid var(--line)}
 .lead{font-size:19px;color:var(--mute);max-width:36em}
+.intro{color:var(--mute);max-width:40em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
 .feed{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .msg{display:flex;gap:12px;align-items:flex-start}
@@ -32,33 +40,53 @@ a{color:inherit}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
 .filters button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:inherit;cursor:pointer;color:var(--ink)}
 .filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.filters button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.filters button:focus-visible,.search:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.filters .n{opacity:.6;font-size:14px;margin-left:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.grid.wide{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .tag{font-size:13px;color:var(--blue);font-weight:600;margin:0 0 6px}
 .hidden{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fb3a6;margin-right:8px;vertical-align:middle}
+.card p.body{color:var(--mute);font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.pill{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.more{font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
+.more:hover{text-decoration:underline}
+.grid .card{display:flex;flex-direction:column}
+.grid .card .more{margin-top:auto}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
 header{position:relative;overflow:hidden}
 header:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%231f5fbf' stroke='%231f5fbf' stroke-width='1' opacity='.16'%3E%3Ccircle cx='30' cy='40' r='3'/%3E%3Ccircle cx='150' cy='70' r='3'/%3E%3Ccircle cx='90' cy='170' r='3'/%3E%3Ccircle cx='210' cy='190' r='3'/%3E%3Cpath d='M30 40 L150 70 L90 170 L210 190 M150 70 L210 190' fill='none'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
 header .in{position:relative}
 .grid .card{transition:border-color .2s}
 .grid .card:hover{border-color:var(--blue)}
+.grid .card.hidden{display:none}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:stretch}
 .steps b{display:block;font-size:18px;margin-bottom:4px}
 .steps p{color:var(--mute);margin:0}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 @media(max-width:760px){.split{grid-template-columns:1fr}}
+.search{width:100%;max-width:480px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:inherit;color:var(--ink);margin:20px 0 4px}
+.pubs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.pubs li{padding:14px 20px}
+.pubs h3{font-size:16px;font-weight:600;margin:0 0 4px;line-height:1.35}
+.pubs p{margin:0}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer .notes{flex-basis:100%;margin-top:8px}
+footer .notes ul{margin:4px 0 0;padding-left:18px}
 </style>
 </head>
 <body>
-<div class="nav"><b>Integreat</b><a href="#research">Research</a><a href="#people">People</a><a href="#events">Events</a><a href="#partners">Partners</a></div>
+<div class="nav"><b>Integreat</b><a href="#objectives">Objectives</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#people">People</a><a href="#events">Events</a><a href="#partners">Partners</a></div>
 
 <header class="band"><div class="in split">
  <div>
   <h1>AI that learns from what we already know</h1>
-  <p class="tag" style="margin-bottom:14px">Norwegian Centre for Knowledge-driven Machine Learning</p><p class="lead">We combine data with human knowledge, so AI results are more accurate, easier to explain and more sustainable.</p>
-  <a class="btn" href="#research">Explore research</a><a class="btn o" href="#events">Upcoming events</a>
+  <p class="tag" style="margin-bottom:14px">Norwegian Centre for Knowledge-driven Machine Learning</p>
+  <p class="lead">We put human knowledge back into machine learning, so AI is more accurate, greener, fairer and honest about its uncertainty.</p>
+  <a class="btn" href="#research">Explore research</a><a class="btn o" href="#publications">Publications</a>
  </div>
  <div class="card feed" aria-label="Latest news from integreat.no"><p class="tag">Latest from integreat.no</p>
   <div class="msg"><div class="av">1</div><div><b>Ten papers at NeurIPS 2026</b><br><span>1 Dec 2026</span></div></div>
@@ -75,25 +103,37 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
  <div class="card"><b>Trustworthy models</b><p>Predictions that are accurate, can be explained, and are checked against what we know.</p></div>
 </div></section>
 
+<section class="band" id="objectives"><div class="in">
+ <h2>Four objectives</h2>
+ <p class="intro">Each objective is pursued across several research themes.</p>
+ <div class="grid wide" id="objs"></div>
+</div></section>
+
 <section class="band" id="research"><div class="in">
  <h2>Nine research themes</h2>
- <div class="filters" role="group" aria-label="Filter themes">
-  <button type="button" aria-pressed="true" data-f="all">All</button>
-  <button type="button" aria-pressed="false" data-f="methods">Methods</button>
-  <button type="button" aria-pressed="false" data-f="language">Language</button>
-  <button type="button" aria-pressed="false" data-f="trust">Trust</button>
+ <div class="filters" id="themeFilters" role="group" aria-label="Filter themes by objective"></div>
+ <p class="note">Which themes serve which objective is a mockup guess.</p>
+ <div class="grid wide" id="themes"></div>
+</div></section>
+
+<section class="band" id="project"><div class="in">
+ <h2>Featured project</h2>
+ <div class="card" style="max-width:720px">
+  <p class="tag">Ethics · Natural Language</p>
+  <h3>Benchmarking ethical reasoning by Large Language Models</h3>
+  <p style="color:var(--mute)">How well do large language models reason about moral questions? This project builds benchmarks to find out, bringing together the Ethics and Natural Language themes.</p>
+  <a class="more" href="#">Read about the project →</a>
  </div>
- <div class="grid" id="themes">
-  <div class="card" data-c="methods"><p class="tag">Methods</p><h3>Probabilistic modelling and uncertainty</h3></div>
-  <div class="card" data-c="methods"><p class="tag">Methods</p><h3>Structure and logic</h3></div>
-  <div class="card" data-c="methods"><p class="tag">Methods</p><h3>Scalable approximation of models and algorithms</h3></div>
-  <div class="card" data-c="methods"><p class="tag">Methods</p><h3>Integrative learning</h3></div>
-  <div class="card" data-c="methods"><p class="tag">Methods</p><h3>Transfer learning</h3></div>
-  <div class="card" data-c="methods"><p class="tag">Methods</p><h3>Causal learning</h3></div>
-  <div class="card" data-c="language"><p class="tag">Language</p><h3>Natural language</h3></div>
-  <div class="card" data-c="trust"><p class="tag">Trust</p><h3>Explainability and fairness</h3></div>
-  <div class="card" data-c="trust"><p class="tag">Trust</p><h3>Ethics</h3></div>
- </div>
+</div></section>
+
+<section class="band" id="publications"><div class="in">
+ <h2>Publications</h2>
+ <p class="intro">A sample of Integreat's 2026 papers. The full list is in the Norwegian Research Information Repository (NVA).</p>
+ <label for="pubQ" class="sr">Search papers</label>
+ <input class="search" id="pubQ" type="search" placeholder="Search by title or author" autocomplete="off">
+ <p class="dim" id="pubCount" aria-live="polite" style="margin:6px 0 0"></p>
+ <ul class="pubs" id="pubList"></ul>
+ <p class="note">Theme tags on papers are a mockup guess. <a class="more" href="#">All publications in NVA →</a></p>
 </div></section>
 
 <section class="band" id="people"><div class="in">
@@ -126,19 +166,109 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </div></section>
 
 <footer class="band"><div class="in">
- <span>Integreat, Norwegian Centre for Knowledge-driven Machine Learning</span>
+ <span>Integreat, Norwegian Centre for Knowledge-driven Machine Learning. Supported by the Research Council of Norway, project number 332645.</span>
  <span>Mockup. Content from integreat.no, December 2026.</span>
+ <div class="notes">
+  <b>Mockup notes</b>
+  <ul>
+   <li>Theme summaries are shortened from the theme pages on integreat.no.</li>
+   <li>Guesses: which themes serve which objective, and which theme each paper belongs to.</li>
+   <li>Links marked "#" are placeholders.</li>
+  </ul>
+ </div>
 </div></footer>
 
 <script>
 {
-  const btns=document.querySelectorAll('.filters button');
-  const cards=document.querySelectorAll('#themes .card');
-  btns.forEach(b=>b.addEventListener('click',()=>{
-    const f=b.dataset.f;
-    btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-    cards.forEach(c=>c.classList.toggle('hidden',!(f==='all'||c.dataset.c===f)));
-  }));
+/* ---- Data (from integreat.no, 16 Dec 2026) ---- */
+const OBJECTIVES=[
+ {id:1,short:"Accurate",title:"Accurate knowledge-driven machine learning",
+  text:"Instead of learning everything from massive training data, inject what we already know, from exact rules to prior beliefs, directly into the analysis. The result: more precise, robust discoveries, even from smaller, noisier or biased data."},
+ {id:2,short:"Sustainable",title:"Sustainable and green machine learning",
+  text:"Data-hungry ML has a growing carbon footprint. Knowledge-driven methods need less data and less compute, and we measure the energy cost of our own algorithms. Directly addresses UN Sustainable Development Goals 12 and 13."},
+ {id:3,short:"Trustworthy",title:"Fair, explainable and trustworthy machine learning",
+  text:"Models trained on historical data can amplify discrimination. We develop knowledge-driven ways to de-bias data and models, explain black-box decisions, and make ML robust enough to earn public trust."},
+ {id:4,short:"Uncertainty",title:"Machine learning with quantified uncertainty",
+  text:"A prediction is only useful if we know how far to trust it. We build methods that report solid, well-founded uncertainty alongside every answer, so decisions can weigh risk properly."}
+];
+/* obj = GUESSED links to objectives */
+const THEMES=[
+ {rt:1,slug:"probabilistic-modelling",title:"Probabilistic Modelling and Uncertainty",obj:[1,4],
+  sum:"Bayesian and post-Bayesian views of machine learning, with informative priors, penalties, latent structures and model ensembles, to sharpen predictions and understand their uncertainty."},
+ {rt:2,slug:"structure-and-logic",title:"Structure and Logic",obj:[1,3],
+  sum:"Machine learning that can read and produce structured data such as relational tables and knowledge graphs, and reason with domain knowledge written as logic and ontologies."},
+ {rt:3,slug:"scalable-approximation",title:"Scalable Approximation of Models and Algorithms",obj:[2,4],
+  sum:"Fast approximations of complex models that keep their structure and knowledge, such as explainable variational Bayes built on causal graphs and vine copulae, where MCMC is too slow."},
+ {rt:4,slug:"integrative-learning",title:"Integrative Learning",obj:[1,4],
+  sum:"Joint analyses that combine many forms of knowledge, from stochastic models and differential equations to ontologies, with many kinds of data: text, images, streams and curated sets."},
+ {rt:5,slug:"transfer-learning",title:"Transfer Learning",obj:[1,2],
+  sum:"Reusing pre-trained foundation models to save data and compute, while understanding the structure of their embeddings and protecting them from misuse."},
+ {rt:6,slug:"causal-learning",title:"Causal Learning",obj:[1,3],
+  sum:"Teaching models cause and effect. Causal relationships stay stable across domains, so causality-aware models generalise better and are more interpretable and sample-efficient."},
+ {rt:7,slug:"natural-language",title:"Natural Language",obj:[2,3],
+  sum:"Large language models that are more robust, factual and explainable, and less compute-hungry, by combining them with knowledge instead of learning everything from data."},
+ {rt:8,slug:"explainability-fairness",title:"Explainability and Fairness",obj:[3],
+  sum:"Opening up black-box models and guaranteeing fair, non-discriminatory decisions where people are affected, in health, transport, law and welfare."},
+ {rt:9,slug:"ethics",title:"Ethics",obj:[2,3],
+  sum:"Philosophical analysis of the ethics of knowledge-driven machine learning. This strand defines the ethical ground of all four objectives."}
+];
+/* th = GUESSED theme tags */
+const PUBS=[
+ {t:"A Generalized Tikhonov Layer for Interpretable-by-design Graph Neural Networks",a:"Nicolas Andre Charles Tremblay, Filippo Maria Bianchi, Benjamin Ricaud",th:[8,2]},
+ {t:"A Hierarchy of Entropy-Shapley Games for Multivariate Predictive Uncertainty",a:"Niklas Koenen, Claudia Battistin, Jeriek Paul Van den Abeele, Martin Jullum",th:[1,8]},
+ {t:"A new composite Mann-Whitney test for two-sample survival comparisons with right-censored data",a:"Abid Hussain, Touqeer Ahmad",th:[1]},
+ {t:"A path-based boosting algorithm for exploring transition metal compounds",a:"Claudio Meggio, Johan Pensar, David Balcells Badia, Riccardo De Bin",v:"Statistical Modelling",th:[4]},
+ {t:"Aligning Attention with Human Rationales for Self-Explaining Hate Speech Detection",a:"Brage Eilertsen, Røskva Bjørgfinsdóttir, Francielle Vargas, Ali Ramezani-Kebrya",th:[7,8]},
+ {t:"Assessing Moral Judgment by Large Language Models: A Survey of Available Datasets",a:"Hannah Clausen, Andrey Kutuzov, Anna Smajdor, Erik Velldal",th:[7,9]},
+ {t:"BGET: Bayesian Genetic Ensemble of Trees",a:"Sigurd Myhre Vittersø, Aliaksandr Hubin",th:[1]},
+ {t:"CogniLoad: A Synthetic Natural Language Reasoning Benchmark With Tunable Length, Intrinsic Difficulty, and Distractor Density",a:"Daniel Kaiser, Arnoldo Frigessi, Ali Ramezani-Kebrya, Benjamin Ricaud",v:"ICLR 2026",th:[7]},
+ {t:"Collaborative Representations for Targeted Causal Inference Under Outcome Selection",a:"Johan Manuel de Aguas Pérez",th:[6]},
+ {t:"Confidence Curve Combination as an Alternative to Wilks in High-Energy Physics",a:"Hedvig Borgen Reiersrud, Clara Bertinelli Salucci, Anders Kvellestad, Riccardo De Bin",th:[1]},
+ {t:"Distributional properties of non-Gaussian spatial fields",a:"Kushagri Tandon, Thordis Linda Thorarinsdottir, Geir Olve Storvik",th:[1]},
+ {t:"Estimating the marginal likelihood with Integrated nested Laplace approximation (INLA)",a:"Aliaksandr Hubin, Geir Olve Storvik",th:[3]},
+ {t:"Explainable Bayesian Deep Learning through Input-skip Latent Binary Bayesian Neural Networks",a:"Eirik Høyheim, Lars Skaaret-Lund, Solve Sæbø, Aliaksandr Hubin",th:[8,1]},
+ {t:"Explainable machine learning-guided integrated multiomics analysis reveals macrophage-driven immune suppression in breast cancer",a:"Youness Azimzade, Mads Haugen, Vessela N. Kristensen, Arnoldo Frigessi, Alvaro Kohn Luque",th:[4,8]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const themeBy=rt=>THEMES.find(t=>t.rt===rt);
+
+/* Objectives */
+$("#objs").innerHTML=OBJECTIVES.map(o=>`<div class="card">
+  <p class="tag">Objective ${o.id}</p><h3>${esc(o.title)}</h3><p class="body">${esc(o.text)}</p>
+  <a class="more" href="#research" data-obj="${o.id}">See its themes →</a></div>`).join("");
+
+/* Themes, filterable by objective */
+$("#themes").innerHTML=THEMES.map(t=>`<div class="card" data-obj="${t.obj.join(" ")}">
+  <p class="tag">RT ${t.rt}</p><h3>${esc(t.title)}</h3>
+  <div class="pills">${t.obj.map(o=>`<span class="pill">${OBJECTIVES[o-1].short}</span>`).join("")}</div>
+  <p class="body">${esc(t.sum)}</p>
+  <a class="more" href="https://www.integreat.no/research/themes/${t.slug}/" target="_blank" rel="noopener">Explore theme →</a></div>`).join("");
+
+const filt=$("#themeFilters");
+filt.innerHTML=`<button type="button" aria-pressed="true" data-f="0">All<span class="n">${THEMES.length}</span></button>`+
+  OBJECTIVES.map(o=>`<button type="button" aria-pressed="false" data-f="${o.id}">${o.short}<span class="n">${THEMES.filter(t=>t.obj.includes(o.id)).length}</span></button>`).join("");
+function filterThemes(f){
+  f=String(f);
+  filt.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===f)));
+  document.querySelectorAll("#themes .card").forEach(c=>c.classList.toggle("hidden",!(f==="0"||c.dataset.obj.split(" ").includes(f))));
+}
+filt.addEventListener("click",e=>{const b=e.target.closest("button");if(b)filterThemes(b.dataset.f)});
+$("#objs").addEventListener("click",e=>{const a=e.target.closest("[data-obj]");if(a)filterThemes(a.dataset.obj)});
+
+/* Publications, with a simple search */
+function renderPubs(){
+  const words=norm($("#pubQ").value).split(/\s+/).filter(Boolean);
+  const list=PUBS.filter(p=>{const h=norm(p.t+" "+p.a+" "+(p.v||""));return words.every(w=>h.includes(w))});
+  $("#pubList").innerHTML=list.map(p=>`<li class="card"><h3>${esc(p.t)}</h3>
+    <p class="dim">${esc(p.a)}</p>
+    <p class="dim">2026${p.v?" · "+esc(p.v):""} · ${p.th.map(r=>esc(themeBy(r).title)).join(", ")}</p></li>`).join("");
+  $("#pubCount").textContent=list.length?`${list.length} of ${PUBS.length} papers`:"No papers match. Try another word.";
+}
+$("#pubQ").addEventListener("input",renderPubs);
+renderPubs();
 }
 </script>
 </body>
