@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MOCKUP: Research - Integreat (Ai2-style redesign)</title>
+<!--
+  MOCKUP. Integreat research page, redesigned with layout ideas from allenai.org.
+  Not an official Integreat or Ai2 page. Self-contained: no external files.
+
+  Taken from the live sites on 2026-12-16:
+   - Ai2 colours read from allenai.org: cream #FAF2E9, dark teal #0A3235, pink #F0529C;
+     floating rounded nav bar, pill buttons, big light headings, rounded split cards,
+     papers list with search + filters.
+   - Integreat text: objectives, nine research themes, one project, 2026 publication titles.
+
+  GUESSES (check before using):
+   - Ai2 uses the commercial font "Telegraf"; here we fall back to Manrope/system sans.
+   - Hero gradient colours (purple/pink) are approximations of Ai2's hero image.
+   - Theme summaries are shortened by us from each theme page.
+   - Which themes serve which objective, and which theme each publication belongs to,
+     are OUR guesses. Integreat does not publish that mapping.
+   - Keywords per theme are our picks.
+   - Logo is a placeholder, not the Integreat logo. Artwork is generated, not photos.
+   - Stats row: "Centre of Excellence" and the 2023 start year should be confirmed.
+-->
+<style>
+:root{
+  --cream:#faf2e9;       /* from allenai.org body background */
+  --teal:#0a3235;        /* from allenai.org text / dark sections */
+  --teal-2:#12474b;
+  --teal-3:#1c5c61;
+  --pink:#f0529c;        /* from allenai.org buttons */
+  --pink-soft:#fbd3e5;
+  --purple:#6b4bd8;      /* guess: Ai2 hero gradient */
+  --green:#2ec4a6;       /* guess: secondary accent */
+  --ink:#032629;
+  --muted:#4d6466;
+  --line:#e6dccf;
+  --card:#fffaf4;
+  --font:"Telegraf","Manrope","Inter","Segoe UI",system-ui,Arial,sans-serif; /* guess */
+  --max:1240px;
+  --r:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--teal);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.mock-banner{background:#fff1b8;color:#5a4500;text-align:center;font-size:14px;padding:8px 16px;position:relative;z-index:30}
+.mock-banner a{font-weight:600}
+
+/* ---------- Floating nav (Ai2 style) ---------- */
+.nav-shell{position:sticky;top:12px;z-index:20;padding:0 16px;margin-top:12px}
+.nav{max-width:var(--max);margin:0 auto;background:var(--cream);border-radius:18px;display:flex;align-items:center;gap:20px;padding:10px 12px 10px 20px;box-shadow:0 8px 30px rgba(3,38,41,.12)}
+.nav.dark{background:var(--teal);color:var(--cream)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px;color:inherit}
+.logo svg{width:30px;height:30px}
+.logo small{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.6;border:1px solid currentColor;border-radius:99px;padding:1px 6px}
+.menu{flex:1;display:flex;justify-content:flex-end;gap:2px;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}
+.menu>li>a,.menu>li>button{display:block;background:none;border:0;color:inherit;text-decoration:none;padding:9px 14px;border-radius:99px;font-size:15px;font-weight:500}
+.menu>li>a:hover,.menu>li>button:hover,.menu [aria-current]{background:rgba(240,82,156,.14)}
+.mega{display:none;position:absolute;right:0;top:calc(100% + 10px);background:var(--cream);color:var(--teal);border-radius:18px;padding:20px;width:560px;box-shadow:0 20px 50px rgba(3,38,41,.18);grid-template-columns:1fr 1fr;gap:6px 22px}
+.menu li:hover .mega,.menu li:focus-within .mega{display:grid}
+.mega h4{grid-column:1/-1;margin:0 0 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mega a{text-decoration:none;padding:6px 8px;border-radius:10px;font-size:14px}
+.mega a:hover{background:rgba(240,82,156,.12)}
+.mega a b{display:block;font-weight:600}
+.mega a span{color:var(--muted);font-size:13px}
+.search-btn{display:flex;align-items:center;gap:10px;background:var(--teal);color:var(--cream);border:0;border-radius:99px;padding:9px 12px 9px 16px;font-size:14px}
+.nav.dark .search-btn{background:var(--cream);color:var(--teal)}
+.search-btn kbd{font:inherit;font-size:12px;border:1px solid currentColor;border-radius:6px;padding:0 6px;opacity:.7}
+.lang{font-size:14px;opacity:.8;text-decoration:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;margin-top:-86px;padding:180px 0 0;color:var(--cream);background:var(--teal);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;
+  background:radial-gradient(40% 50% at 20% 30%,rgba(107,75,216,.85),transparent 70%),
+             radial-gradient(35% 45% at 80% 20%,rgba(240,82,156,.65),transparent 70%),
+             radial-gradient(40% 40% at 60% 80%,rgba(46,196,166,.45),transparent 70%);
+  filter:blur(20px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(3%,4%,0) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
+.hero-inner{position:relative;text-align:center;max-width:980px;margin:0 auto;padding:0 24px 90px}
+.crumb{font-size:14px;opacity:.75;margin:0 0 18px}
+.crumb a{text-decoration:none}
+.hero h1{font-size:clamp(40px,6.4vw,80px);font-weight:500}
+.hero h1 em{font-style:normal;color:var(--pink-soft)}
+.hero .lead{font-size:clamp(17px,2vw,21px);max-width:720px;margin:24px auto 36px;opacity:.9}
+.hero-search{display:flex;align-items:center;gap:8px;max-width:720px;margin:0 auto;background:var(--cream);border-radius:99px;padding:6px 6px 6px 22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.hero-search svg{flex:none;color:var(--teal)}
+.hero-search input{flex:1;border:0;background:none;font:inherit;font-size:18px;color:var(--teal);padding:12px 4px;min-width:0}
+.hero-search input:focus{outline:none}
+.hero-search:focus-within{box-shadow:0 0 0 3px var(--pink),0 20px 60px rgba(0,0,0,.25)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:var(--ink);text-decoration:none;border:0;border-radius:99px;padding:13px 24px;font-weight:600;font-size:16px;transition:transform .15s}
+.pill:hover{transform:translateY(-1px);background:#f46aac}
+.pill.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 0}
+.quick span{font-size:14px;opacity:.75;padding:6px 4px}
+.quick button{background:rgba(250,242,233,.12);color:var(--cream);border:1px solid rgba(250,242,233,.3);border-radius:99px;padding:6px 14px;font-size:14px}
+.quick button:hover{background:rgba(250,242,233,.24)}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(250,242,233,.18)}
+.stats div{padding:26px 24px;border-right:1px solid rgba(250,242,233,.18)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:44px;font-weight:500;line-height:1}
+.stats span{font-size:14px;opacity:.8}
+.wave{display:block;width:100%;height:60px;background:var(--teal)}
+
+/* ---------- Sections ---------- */
+section{scroll-margin-top:100px}
+.sec{padding:96px 0}
+.eyebrow{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:600;margin:0 0 16px}
+.eyebrow::after{content:"";width:40px;height:2px;background:var(--pink)}
+.sec-head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+.sec-head h2{font-size:clamp(36px,4.6vw,60px);font-weight:500}
+.sec-head p{font-size:18px;color:var(--muted);margin:0}
+
+/* Objectives: Ai2 split cards */
+.objs{display:grid;gap:24px}
+.obj{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r);overflow:hidden;background:var(--teal);color:var(--cream);min-height:380px}
+.obj:nth-child(even) .obj-art{order:2}
+.obj-art{position:relative;background:var(--teal-2)}
+.obj-art svg{width:100%;height:100%;position:absolute;inset:0}
+.obj-body{padding:48px;display:flex;flex-direction:column;justify-content:center}
+.obj-body .eyebrow{color:var(--pink-soft)}
+.obj-body h3{font-size:clamp(28px,3.2vw,44px);font-weight:500;margin-bottom:18px}
+.obj-body p{opacity:.88;margin:0 0 22px;font-size:17px}
+.obj-themes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.obj-themes button{background:rgba(250,242,233,.1);color:var(--cream);border:1px solid rgba(250,242,233,.28);border-radius:99px;padding:5px 12px;font-size:13px}
+.obj-themes button:hover{background:var(--pink);color:var(--ink);border-color:var(--pink)}
+.obj .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Explorer */
+.explorer{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.controls{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.field{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:4px 8px 4px 18px}
+.field:focus-within{border-color:var(--teal)}
+.field input{flex:1;border:0;font:inherit;font-size:16px;padding:10px 0;background:none;color:var(--teal);min-width:0}
+.field input:focus{outline:none}
+.clear{background:none;border:0;color:var(--muted);padding:6px 10px;border-radius:99px;font-size:14px}
+.clear:hover{background:var(--cream)}
+.view-toggle{display:flex;background:var(--cream);border-radius:99px;padding:4px}
+.view-toggle button{border:0;background:none;padding:8px 14px;border-radius:99px;font-size:14px;color:var(--teal)}
+.view-toggle [aria-pressed="true"]{background:var(--teal);color:var(--cream)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;align-items:center}
+.chips .lbl{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-right:6px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--teal);border-radius:99px;padding:7px 14px;font-size:14px}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:var(--teal);color:var(--cream);border-color:var(--teal)}
+.chip .n{opacity:.6;margin-left:4px;font-size:12px}
+.result-line{display:flex;justify-content:space-between;align-items:center;margin:22px 0 18px;font-size:14px;color:var(--muted)}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;padding:0;margin:0}
+.theme{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.theme:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(3,38,41,.12)}
+.theme .art{height:150px;background:var(--teal);position:relative}
+.theme .art svg{width:100%;height:100%}
+.theme .rt{position:absolute;top:14px;left:14px;background:var(--cream);color:var(--teal);font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;letter-spacing:.06em}
+.theme .body{padding:22px;display:flex;flex-direction:column;flex:1}
+.theme h3{font-size:22px;font-weight:600;margin-bottom:10px}
+.theme p{margin:0 0 16px;color:var(--muted);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tag{font-size:12px;background:var(--cream);border-radius:99px;padding:3px 10px}
+.tag.o{background:var(--pink-soft)}
+.theme .links{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+.arrow{font-weight:600;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.arrow::after{content:"\2192";color:var(--pink);transition:transform .15s}
+.arrow:hover::after{transform:translateX(3px)}
+.pubcount{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;padding:0}
+mark{background:var(--pink-soft);color:inherit;border-radius:3px;padding:0 1px}
+.themes.list{grid-template-columns:1fr;gap:0}
+.themes.list .theme{flex-direction:row;border-radius:0;border-width:0 0 1px;background:none}
+.themes.list .theme:hover{transform:none;box-shadow:none;background:#fff}
+.themes.list .art{width:140px;height:auto;flex:none}
+.themes.list .body{flex-direction:row;flex-wrap:wrap;gap:6px 24px;align-items:center}
+.themes.list h3{width:100%;margin:0}
+.themes.list p{flex-basis:60%}
+.themes.list .links{border:0;padding:0;gap:18px}
+.empty{display:none;text-align:center;padding:48px 20px;color:var(--muted)}
+.empty.show{display:block}
+
+/* Map of connections */
+.map{display:grid;grid-template-columns:260px 1fr;gap:0;background:var(--teal);color:var(--cream);border-radius:var(--r);overflow:hidden;margin-top:24px}
+.map-side{padding:32px;background:var(--teal-2)}
+.map-side h3{font-size:26px;font-weight:500;margin-bottom:12px}
+.map-side p{font-size:15px;opacity:.85}
+.matrix{overflow-x:auto;padding:24px}
+.matrix table{border-collapse:collapse;width:100%;font-size:14px}
+.matrix th,.matrix td{padding:10px 8px;text-align:center;border-bottom:1px solid rgba(250,242,233,.12)}
+.matrix th{font-weight:500;opacity:.85}
+.matrix td:first-child,.matrix th:first-child{text-align:left}
+.matrix td:first-child button{background:none;border:0;color:var(--cream);text-align:left;padding:0;font-size:14px}
+.matrix td:first-child button:hover{color:var(--pink-soft);text-decoration:underline}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--pink)}
+.dot.no{background:transparent;box-shadow:inset 0 0 0 1px rgba(250,242,233,.2);width:8px;height:8px}
+
+/* Publications (Ai2 papers list) */
+.pubs{display:grid;grid-template-columns:280px 1fr;gap:40px}
+.filters{position:sticky;top:110px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.filters h3{font-size:18px;margin-bottom:16px}
+.filters label{display:block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 0 6px}
+.filters select,.filters input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--teal)}
+.filters .pill{width:100%;justify-content:center;margin-top:20px;padding:10px}
+.pub-list{list-style:none;margin:0;padding:0}
+.pub{padding:24px 0;border-bottom:1px solid var(--line)}
+.pub:first-child{padding-top:0}
+.pub h3{font-size:21px;font-weight:600;margin-bottom:8px}
+.pub h3 a{text-decoration:none}
+.pub h3 a:hover{text-decoration:underline;text-decoration-color:var(--pink)}
+.pub .authors{font-size:15px;color:var(--muted);margin:0 0 10px}
+.pub .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.pub .meta .year{font-weight:700;margin-right:6px}
+.pub .meta .venue{background:var(--teal);color:var(--cream);border-radius:99px;padding:3px 10px}
+.pub-foot{margin-top:24px;font-size:14px;color:var(--muted)}
+
+/* Project + CTA */
+.feature{display:grid;grid-template-columns:1.1fr 1fr;border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.feature .obj-art{min-height:340px;background:var(--purple)}
+.feature .fb{padding:48px}
+.feature h3{font-size:clamp(28px,3vw,40px);font-weight:500;margin:0 0 16px}
+.feature p{color:var(--muted);font-size:17px}
+.band{background:var(--teal);color:var(--cream);padding:96px 0}
+.band-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.band-card{border:1px solid rgba(250,242,233,.2);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.band-card:hover{background:var(--teal-2)}
+.band-card h3{font-size:24px;font-weight:500}
+.band-card p{margin:0;opacity:.8;flex:1}
+.band h2{font-size:clamp(36px,4.6vw,60px);font-weight:500}
+
+footer{background:var(--ink);color:var(--cream);padding:64px 0 28px;font-size:15px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none;opacity:.9}
+footer a:hover{text-decoration:underline}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(250,242,233,.15);margin-top:48px;padding-top:22px;font-size:13px;opacity:.7}
+.notes{background:#fff1b8;color:#3d3000;border-radius:16px;padding:20px 24px;margin-top:32px;font-size:14px}
+.notes h4{opacity:1;color:#3d3000}
+.notes ul{list-style:disc;padding-left:18px;display:block}
+.notes li{margin:4px 0}
+
+/* ---------- Search overlay ---------- */
+.overlay{position:fixed;inset:0;background:rgba(3,38,41,.55);backdrop-filter:blur(4px);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:10vh 16px}
+.overlay.open{display:flex}
+.palette{width:100%;max-width:680px;background:var(--cream);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.palette .field{border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--cream);padding:10px 18px}
+.palette .field input{font-size:19px}
+.scopes{display:flex;gap:6px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.scopes .chip{padding:5px 12px;font-size:13px}
+.results{max-height:52vh;overflow:auto;list-style:none;margin:0;padding:8px}
+.results li a{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:14px;text-decoration:none}
+.results li a:hover,.results li a.active{background:#fff}
+.results .kind{flex:none;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--teal);color:var(--cream);border-radius:99px;padding:3px 9px;margin-top:2px;min-width:92px;text-align:center}
+.results .kind.k-publication{background:var(--pink);color:var(--ink)}
+.results .kind.k-objective{background:var(--purple)}
+.results .kind.k-project{background:var(--green);color:var(--ink)}
+.results b{display:block;font-weight:600}
+.results small{color:var(--muted);font-size:13px;display:block}
+.palette-foot{display:flex;justify-content:space-between;padding:10px 18px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+
+@media (max-width:1000px){
+  .menu{display:none}
+  .sec-head,.obj,.feature,.pubs,.map{grid-template-columns:1fr}
+  .obj-art,.feature .obj-art{min-height:220px;order:0!important}
+  .themes{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .band-grid,.fcols{grid-template-columns:1fr 1fr}
+  .filters{position:static}
+}
+@media (max-width:640px){
+  .themes{grid-template-columns:1fr}
+  .obj-body,.feature .fb{padding:28px}
+  .controls{grid-template-columns:1fr}
+  .band-grid,.fcols{grid-template-columns:1fr}
+  .search-btn span{display:none}
+  .themes.list .art{display:none}
+}
+</style>
+</head>
+<body>
+<div class="mock-banner"><strong>Mockup.</strong> Not an official Integreat or Ai2 page. Content from integreat.no/research, layout ideas from allenai.org. Logo, artwork and theme-to-objective links are placeholders or guesses. <a href="#notes">See notes</a></div>
+
+<div class="nav-shell">
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Integreat home (placeholder logo)">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="16" r="4.5"/><circle cx="23" cy="8" r="3"/><circle cx="23" cy="24" r="3"/><path d="M13 14l7-4.5M13 18l7 4.5M23 11v10"/></g><circle cx="9" cy="16" r="2" fill="#f0529c"/></svg>
+      Integreat <small>mock logo</small>
+    </a>
+    <ul class="menu">
+      <li><button type="button" aria-haspopup="true" aria-current="page">Research</button>
+        <div class="mega" role="menu">
+          <h4>Research</h4>
+          <a href="#objectives"><b>Objectives</b><span>Four goals for machine learning</span></a>
+          <a href="#explore"><b>Research themes</b><span>Nine interconnected areas</span></a>
+          <a href="#projects"><b>Research projects</b><span>What we are working on</span></a>
+          <a href="#publications"><b>Publications</b><span>Search our papers</span></a>
+        </div>
+      </li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#">News</a></li>
+      <li><a href="#">People</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <a class="lang" href="#" title="Norwegian version">NO</a>
+    <button class="search-btn" type="button" id="openSearch" aria-haspopup="dialog">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
+  </nav>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-inner">
+      <p class="crumb"><a href="#">Home</a> / Research</p>
+      <h1 id="h1">Machine learning that <em>knows</em> what we know</h1>
+      <p class="lead">Integreat, the Norwegian Centre for knowledge-driven machine learning, builds AI that is more accurate, greener, fairer and honest about its uncertainty, by putting human knowledge back into learning.</p>
+      <form class="hero-search" role="search" id="heroSearch">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr" for="heroQ">Search research themes, objectives and publications</label>
+        <input id="heroQ" type="search" placeholder="Search themes, papers, methods..." autocomplete="off">
+        <button class="pill" type="submit">Search</button>
+      </form>
+      <div class="quick" aria-label="Popular searches">
+        <span>Try:</span>
+        <button type="button" data-q="causal">Causal</button>
+        <button type="button" data-q="large language models">Large language models</button>
+        <button type="button" data-q="Bayesian">Bayesian</button>
+        <button type="button" data-q="fairness">Fairness</button>
+        <button type="button" data-q="energy">Green ML</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div><b>9</b><span>interconnected research themes</span></div>
+        <div><b>4</b><span>scientific objectives</span></div>
+        <div><b id="pubStat">14</b><span>publications listed for 2026 (sample)</span></div>
+        <div><b>SFF</b><span>Centre of Excellence, Research Council of Norway (project 332645)</span></div>
+      </div>
+    </div>
+  </section>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v20c-240 40-480 40-720 20S240 0 0 30z" fill="#0a3235"/><path d="M0 30C240 0 480 20 720 40s480 20 720-20v40H0z" fill="#faf2e9"/></svg>
+
+  <!-- OBJECTIVES -->
+  <section class="sec" id="objectives" aria-labelledby="objH">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Objectives</p><h2 id="objH">Four goals that reshape the foundations of machine learning</h2></div>
+        <p>Each objective is pursued across several research themes. Pick a theme to jump straight to it in the explorer below.</p>
+      </div>
+      <div class="objs" id="objs"></div>
+    </div>
+  </section>
+
+  <!-- EXPLORER -->
+  <section class="sec" id="explore" aria-labelledby="exH" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Research themes</p><h2 id="exH">Explore nine interconnected research themes</h2></div>
+        <p>Search by method or keyword, filter by objective, and see which publications belong to each theme.</p>
+      </div>
+      <div class="explorer">
+        <div class="controls">
+          <div class="field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="sr" for="themeQ">Filter research themes</label>
+            <input id="themeQ" type="search" placeholder="Filter themes, e.g. knowledge graphs, uncertainty, LLMs" autocomplete="off">
+            <button class="clear" type="button" id="resetThemes">Reset</button>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Layout">
+            <button type="button" aria-pressed="true" data-view="grid">Grid</button>
+            <button type="button" aria-pressed="false" data-view="list">List</button>
+          </div>
+        </div>
+        <div class="chips" id="objChips" role="group" aria-label="Filter by objective"><span class="lbl">Objective</span></div>
+        <div class="result-line"><span id="themeCount" aria-live="polite"></span><span>Objective links are a mockup guess</span></div>
+        <ul class="themes" id="themes"></ul>
+        <div class="empty" id="themesEmpty"><p><strong>No themes match.</strong> Try a broader word, or <button class="pubcount" type="button" id="emptyReset">clear the filters</button>.</p></div>
+      </div>
+
+      <div class="map" aria-labelledby="mapH">
+        <div class="map-side">
+          <p class="eyebrow">How it connects</p>
+          <h3 id="mapH">Themes by objective</h3>
+          <p>One view of how the nine themes feed the four objectives. Select a theme to open it in the explorer.</p>
+        </div>
+        <div class="matrix"><table id="matrix"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="sec" id="projects" aria-labelledby="prH" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">Research projects</p>
+      <div class="feature">
+        <div class="obj-art" id="projArt" aria-hidden="true"></div>
+        <div class="fb">
+          <p class="eyebrow">Featured project</p>
+          <h3 id="prH">Benchmarking ethical reasoning by Large Language Models</h3>
+          <p>How well do large language models reason about moral questions? This project builds benchmarks to find out, bringing together the Ethics and Natural Language themes.</p>
+          <div class="tags"><span class="tag">RT 9 Ethics</span><span class="tag">RT 7 Natural Language</span></div>
+          <a class="pill" href="#">Read about the project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section class="sec" id="publications" aria-labelledby="puH" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Publications</p><h2 id="puH">Papers</h2></div>
+        <p>A sample of Integreat's 2026 papers. The full list lives in the Norwegian Research Information Repository (NVA).</p>
+      </div>
+      <div class="pubs">
+        <form class="filters" id="pubFilters" role="search" aria-label="Filter papers">
+          <h3>Filter papers</h3>
+          <label for="pubQ">Search</label>
+          <input id="pubQ" type="search" placeholder="Title or author">
+          <label for="pubTheme">Research theme</label>
+          <select id="pubTheme"><option value="">Any</option></select>
+          <label for="pubObj">Objective</label>
+          <select id="pubObj"><option value="">Any</option></select>
+          <label for="pubYear">Year</label>
+          <select id="pubYear"><option value="">Any</option><option>2026</option></select>
+          <button class="pill ghost" type="reset">Clear filters</button>
+        </form>
+        <div>
+          <p class="result-line" style="margin-top:0"><span id="pubCount" aria-live="polite"></span><span>Theme tags are a mockup guess</span></p>
+          <ul class="pub-list" id="pubList"></ul>
+          <div class="empty" id="pubsEmpty"><p><strong>No papers match.</strong> Try another word or clear the filters.</p></div>
+          <p class="pub-foot">Acknowledgement used on papers: "This work was supported by the Research Council of Norway, Integreat, project number 332645." <a class="arrow" href="#">All publications in NVA</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET INVOLVED -->
+  <section class="band" aria-labelledby="bandH">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--pink-soft)">Get involved</p>
+      <h2 id="bandH">Work with Integreat</h2>
+      <div class="band-grid">
+        <a class="band-card" href="#"><h3>People</h3><p>Meet the researchers behind the themes.</p><span class="arrow">Our people</span></a>
+        <a class="band-card" href="#"><h3>Events</h3><p>Seminars, workshops and the Integreat lecture series.</p><span class="arrow">Upcoming events</span></a>
+        <a class="band-card" href="#"><h3>Contact</h3><p>Questions about our research? Get in touch with the centre.</p><span class="arrow">Contact us</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="16" r="4.5"/><circle cx="23" cy="8" r="3"/><circle cx="23" cy="24" r="3"/><path d="M13 14l7-4.5M13 18l7 4.5M23 11v10"/></g><circle cx="9" cy="16" r="2" fill="#f0529c"/></svg>Integreat</a><p style="opacity:.7;margin-top:14px">Norwegian Centre for knowledge-driven machine learning.</p></div>
+      <div><h4>Research</h4><ul><li><a href="#objectives">Objectives</a></li><li><a href="#explore">Research themes</a></li><li><a href="#projects">Research projects</a></li><li><a href="#publications">Publications</a></li></ul></div>
+      <div><h4>Centre</h4><ul><li><a href="#">News</a></li><li><a href="#">Events</a></li><li><a href="#">People</a></li><li><a href="#">About</a></li><li><a href="#">Find us</a></li></ul></div>
+      <div><h4>About the website</h4><ul><li><a href="#">Cookies</a></li><li><a href="#">Accessibility statement</a></li><li><a href="#">Managing editor</a></li><li><a href="#">Log in</a></li></ul></div>
+    </div>
+    <div class="notes" id="notes">
+      <h4>Mockup notes</h4>
+      <ul>
+        <li>Content (objectives, themes, project, paper titles and authors) comes from integreat.no/research, read on 16 Dec 2026. Theme summaries are shortened by us.</li>
+        <li>Guesses: which themes serve which objective, which theme each paper belongs to, the keywords, the "SFF Centre of Excellence" label, and the fonts (Ai2 uses Telegraf, which is not embedded here).</li>
+        <li>Placeholders: the logo, all artwork, and every link marked "#".</li>
+      </ul>
+    </div>
+    <div class="legal"><span>&copy; 2026 Integreat (mockup)</span><span>Layout ideas from allenai.org, not affiliated</span></div>
+  </div>
+</footer>
+
+<!-- Global search -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Search Integreat research">
+  <div class="palette">
+    <div class="field">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="gq">Search</label>
+      <input id="gq" type="search" placeholder="Search themes, objectives, projects, papers..." autocomplete="off">
+      <button class="clear" type="button" id="closeSearch">Esc</button>
+    </div>
+    <div class="scopes" id="scopes" role="group" aria-label="Limit search to"></div>
+    <ul class="results" id="results" role="listbox"></ul>
+    <div class="palette-foot"><span>Up/Down to move, Enter to open</span><span id="gcount"></span></div>
+  </div>
+</div>
+
+<script>
+/* ---------------- Data (from integreat.no/research, 2026-12-16) ---------------- */
+const OBJECTIVES=[
+ {id:1,title:"Accurate knowledge-driven machine learning",short:"Accurate",
+  text:"Instead of learning everything from massive training data, inject what we already know, from exact rules to prior beliefs, directly into the analysis. The result: more precise, robust discoveries, even from smaller, noisier or biased data."},
+ {id:2,title:"Sustainable and green machine learning",short:"Sustainable",
+  text:"Data-hungry ML has a growing carbon footprint. Knowledge-driven methods need less data and less compute, and we measure the energy cost of our own algorithms. Directly addresses UN Sustainable Development Goals 12 and 13."},
+ {id:3,title:"Fair, explainable and trustworthy machine learning",short:"Trustworthy",
+  text:"Models trained on historical data can amplify discrimination. We develop knowledge-driven ways to de-bias data and models, explain black-box decisions, and make ML robust enough to earn public trust."},
+ {id:4,title:"Machine learning with quantified uncertainty",short:"Uncertainty",
+  text:"A prediction is only useful if we know how far to trust it. We build methods that report solid, well-founded uncertainty alongside every answer, so decisions can weigh risk properly."}
+];
+/* obj = GUESSED links to objectives */
+const THEMES=[
+ {rt:1,slug:"probabilistic-modelling",title:"Probabilistic Modelling and Uncertainty",obj:[1,4],
+  sum:"Bayesian and post-Bayesian views of machine learning, with informative priors, penalties, latent structures and model ensembles, to sharpen predictions and understand their uncertainty.",
+  kw:["Bayesian","priors","uncertainty","ensembles"]},
+ {rt:2,slug:"structure-and-logic/",title:"Structure and Logic",obj:[1,3],
+  sum:"Machine learning that can read and produce structured data such as relational tables and knowledge graphs, and reason with domain knowledge written as logic and ontologies.",
+  kw:["knowledge graphs","ontologies","logic","relational data"]},
+ {rt:3,slug:"scalable-approximation/",title:"Scalable Approximation of Models and Algorithms",obj:[2,4],
+  sum:"Fast approximations of complex models that keep their structure and knowledge, such as explainable variational Bayes built on causal graphs and vine copulae, where MCMC is too slow.",
+  kw:["MCMC","variational Bayes","normalising flows","vine copulae","INLA"]},
+ {rt:4,slug:"integrative-learning/",title:"Integrative Learning",obj:[1,4],
+  sum:"Joint analyses that combine many forms of knowledge, from stochastic models and differential equations to ontologies, with many kinds of data: text, images, streams and curated sets.",
+  kw:["multi-source data","differential equations","semantic technologies","multiomics"]},
+ {rt:5,slug:"transfer-learning/",title:"Transfer Learning",obj:[2,1],
+  sum:"Reusing pre-trained foundation models to save data and compute, while understanding the structure of their embeddings and protecting them from misuse.",
+  kw:["foundation models","embeddings","pre-training","privacy"]},
+ {rt:6,slug:"casual-learning/",title:"Causal Learning",obj:[1,3],
+  sum:"Teaching models cause and effect. Causal relationships stay stable across domains, so causality-aware models generalise better and are more interpretable and sample-efficient.",
+  kw:["causality","causal inference","robustness","generalisation"]},
+ {rt:7,slug:"natural-language/",title:"Natural Language",obj:[2,3],
+  sum:"Large language models that are more robust, factual and explainable, and less compute-hungry, by combining them with knowledge instead of learning everything from data.",
+  kw:["large language models","LLMs","NLP","reasoning","benchmarks"]},
+ {rt:8,slug:"explainability-fairness",title:"Explainability and Fairness",obj:[3],
+  sum:"Opening up black-box models and guaranteeing fair, non-discriminatory decisions where people are affected, in health, transport, law and welfare.",
+  kw:["explainable AI","fairness","interpretable models","Shapley"]},
+ {rt:9,slug:"ethics/",title:"Ethics",obj:[3,2],
+  sum:"Philosophical analysis of the ethics of knowledge-driven machine learning. This strand defines the ethical ground of all four objectives.",
+  kw:["AI ethics","alignment","moral judgment","philosophy"]}
+];
+/* th = GUESSED theme tags */
+const PUBS=[
+ {t:"A Generalized Tikhonov Layer for Interpretable-by-design Graph Neural Networks",a:"Nicolas Andre Charles Tremblay, Filippo Maria Bianchi, Benjamin Ricaud",th:[8,2]},
+ {t:"A Hierarchy of Entropy-Shapley Games for Multivariate Predictive Uncertainty",a:"Niklas Koenen, Claudia Battistin, Jeriek Paul Van den Abeele, Martin Jullum",th:[1,8]},
+ {t:"A new composite Mann-Whitney test for two-sample survival comparisons with right-censored data",a:"Abid Hussain, Touqeer Ahmad",th:[1]},
+ {t:"A path-based boosting algorithm for exploring transition metal compounds",a:"Claudio Meggio, Johan Pensar, David Balcells Badia, Riccardo De Bin",v:"Statistical Modelling",th:[4]},
+ {t:"Aligning Attention with Human Rationales for Self-Explaining Hate Speech Detection",a:"Brage Eilertsen, Røskva Bjørgfinsdóttir, Francielle Vargas, Ali Ramezani-Kebrya",th:[7,8]},
+ {t:"Assessing Moral Judgment by Large Language Models: A Survey of Available Datasets",a:"Hannah Clausen, Andrey Kutuzov, Anna Smajdor, Erik Velldal",th:[7,9]},
+ {t:"BGET: Bayesian Genetic Ensemble of Trees",a:"Sigurd Myhre Vittersø, Aliaksandr Hubin",th:[1]},
+ {t:"CogniLoad: A Synthetic Natural Language Reasoning Benchmark With Tunable Length, Intrinsic Difficulty, and Distractor Density",a:"Daniel Kaiser, Arnoldo Frigessi, Ali Ramezani-Kebrya, Benjamin Ricaud",v:"ICLR 2026",th:[7]},
+ {t:"Collaborative Representations for Targeted Causal Inference Under Outcome Selection",a:"Johan Manuel de Aguas Pérez",th:[6]},
+ {t:"Confidence Curve Combination as an Alternative to Wilks in High-Energy Physics",a:"Hedvig Borgen Reiersrud, Clara Bertinelli Salucci, Anders Kvellestad, Riccardo De Bin",th:[1]},
+ {t:"Distributional properties of non-Gaussian spatial fields",a:"Kushagri Tandon, Thordis Linda Thorarinsdottir, Geir Olve Storvik",th:[1]},
+ {t:"Estimating the marginal likelihood with Integrated nested Laplace approximation (INLA)",a:"Aliaksandr Hubin, Geir Olve Storvik",th:[3]},
+ {t:"Explainable Bayesian Deep Learning through Input-skip Latent Binary Bayesian Neural Networks",a:"Eirik Høyheim, Lars Skaaret-Lund, Solve Sæbø, Aliaksandr Hubin",th:[8,1]},
+ {t:"Explainable machine learning-guided integrated multiomics analysis reveals macrophage-driven immune suppression in breast cancer",a:"Youness Azimzade, Mads Haugen, Vessela N. Kristensen, Arnoldo Frigessi, Alvaro Kohn Luque",th:[4,8]}
+].map(p=>({...p,y:2026}));
+const PROJECTS=[{t:"Benchmarking ethical reasoning by Large Language Models",th:[9,7],d:"Benchmarks for how well LLMs reason about moral questions."}];
+
+/* ---------------- Helpers ---------------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const terms=q=>norm(q).split(/\s+/).filter(Boolean);
+const matches=(text,q)=>{const t=norm(text);return terms(q).every(w=>t.includes(w))};
+function hl(text,q){let h=esc(text);terms(q).forEach(w=>{if(w.length<2)return;const re=new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");h=h.replace(re,"<mark>$1</mark>")});return h}
+const themeBy=rt=>THEMES.find(t=>t.rt===rt);
+const pubsFor=rt=>PUBS.filter(p=>p.th.includes(rt));
+
+/* Generated artwork, one style per seed (placeholder for photos) */
+function art(seed,dark){
+  let s=seed*9301+49297;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  const cols=["#f0529c","#6b4bd8","#2ec4a6","#fbd3e5","#faf2e9"];
+  const bg=dark||"#0a3235";let g="";
+  const kind=seed%4;
+  if(kind===0){for(let i=0;i<7;i++){g+=`<circle cx="${r()*400}" cy="${r()*240}" r="${30+r()*90}" fill="${cols[i%4]}" opacity="${.35+r()*.4}"/>`}}
+  else if(kind===1){const pts=[...Array(14)].map(()=>[r()*400,r()*240]);pts.forEach((p,i)=>pts.slice(i+1).forEach(q=>{if(Math.hypot(p[0]-q[0],p[1]-q[1])<130)g+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#faf2e9" stroke-opacity=".35" stroke-width="1.2"/>`}));pts.forEach((p,i)=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${4+r()*8}" fill="${cols[i%3]}"/>`)}
+  else if(kind===2){for(let i=0;i<9;i++){const y=20+i*26,a=10+r()*30;g+=`<path d="M0 ${y} C100 ${y-a} 200 ${y+a} 300 ${y-a/2} S400 ${y} 400 ${y}" fill="none" stroke="${cols[i%4]}" stroke-width="${2+r()*5}" opacity=".8"/>`}}
+  else{for(let x=0;x<10;x++)for(let y=0;y<6;y++){const v=r();if(v>.35)g+=`<rect x="${x*40+6}" y="${y*40+6}" width="28" height="28" rx="${v>.7?14:6}" fill="${cols[(x+y)%4]}" opacity="${.25+v*.6}"/>`}}
+  return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="240" fill="${bg}"/>${g}</svg>`;
+}
+
+/* ---------------- Objectives ---------------- */
+$("#objs").innerHTML=OBJECTIVES.map(o=>{
+  const ths=THEMES.filter(t=>t.obj.includes(o.id));
+  return `<article class="obj" id="obj${o.id}">
+    <div class="obj-art">${art(o.id*7+3,"#12474b")}</div>
+    <div class="obj-body">
+      <p class="eyebrow">Objective ${o.id}</p>
+      <h3>${esc(o.title)}</h3>
+      <p>${esc(o.text)}</p>
+      <div class="obj-themes">${ths.map(t=>`<button type="button" data-theme="${t.rt}">RT ${t.rt} ${esc(t.title)}</button>`).join("")}</div>
+      <div class="actions"><button class="pill" type="button" data-obj="${o.id}">See its ${ths.length} themes</button><a class="pill ghost" href="#">Read the full objective</a></div>
+    </div></article>`}).join("");
+$("#projArt").innerHTML=art(21,"#6b4bd8");
+
+/* ---------------- Theme explorer ---------------- */
+const state={q:"",obj:0,view:"grid",only:0};
+const chipsEl=$("#objChips");
+chipsEl.insertAdjacentHTML("beforeend",`<button class="chip" type="button" data-o="0" aria-pressed="true">All <span class="n">${THEMES.length}</span></button>`+
+  OBJECTIVES.map(o=>`<button class="chip" type="button" data-o="${o.id}" aria-pressed="false">${o.short} <span class="n">${THEMES.filter(t=>t.obj.includes(o.id)).length}</span></button>`).join(""));
+
+function renderThemes(){
+  const list=THEMES.filter(t=>{
+    if(state.only&&t.rt!==state.only)return false;
+    if(state.obj&&!t.obj.includes(state.obj))return false;
+    if(state.q){const hay=[t.title,t.sum,t.kw.join(" "),"RT "+t.rt,pubsFor(t.rt).map(p=>p.t).join(" ")].join(" ");if(!matches(hay,state.q))return false}
+    return true});
+  $("#themes").className="themes"+(state.view==="list"?" list":"");
+  $("#themes").innerHTML=list.map(t=>{const n=pubsFor(t.rt).length;return `<li class="theme" id="rt${t.rt}">
+    <div class="art">${art(t.rt)}<span class="rt">RT ${t.rt}</span></div>
+    <div class="body">
+      <h3>${hl(t.title,state.q)}</h3>
+      <p>${hl(t.sum,state.q)}</p>
+      <div class="tags">${t.obj.map(o=>`<span class="tag o">${OBJECTIVES[o-1].short}</span>`).join("")}${t.kw.slice(0,3).map(k=>`<span class="tag">${hl(k,state.q)}</span>`).join("")}</div>
+      <div class="links"><a class="arrow" href="https://www.integreat.no/research/themes/${t.slug}" target="_blank" rel="noopener">Explore theme</a>
+      <button class="pubcount" type="button" data-pubtheme="${t.rt}">${n} paper${n===1?"":"s"}</button></div>
+    </div></li>`}).join("");
+  const label=state.only?`Showing RT ${state.only} only`:`${list.length} of ${THEMES.length} themes`+(state.obj?` for "${OBJECTIVES[state.obj-1].title}"`:"")+(state.q?` matching "${state.q}"`:"");
+  $("#themeCount").textContent=label;
+  $("#themesEmpty").classList.toggle("show",!list.length);
+  chipsEl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(+c.dataset.o===state.obj)));
+  syncURL();
+}
+$("#themeQ").addEventListener("input",e=>{state.q=e.target.value.trim();state.only=0;renderThemes()});
+chipsEl.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;state.obj=+c.dataset.o;state.only=0;renderThemes()});
+document.querySelectorAll(".view-toggle button").forEach(b=>b.addEventListener("click",()=>{state.view=b.dataset.view;document.querySelectorAll(".view-toggle button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderThemes()}));
+function resetThemes(){state.q="";state.obj=0;state.only=0;$("#themeQ").value="";renderThemes()}
+$("#resetThemes").onclick=resetThemes;$("#emptyReset").onclick=resetThemes;
+
+function focusTheme(rt){state.q="";state.obj=0;state.only=rt;$("#themeQ").value="";renderThemes();$("#explore").scrollIntoView({behavior:"smooth"})}
+function focusObj(id){state.q="";state.only=0;state.obj=id;$("#themeQ").value="";renderThemes();$("#explore").scrollIntoView({behavior:"smooth"})}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-theme]");if(t){focusTheme(+t.dataset.theme);return}
+  const o=e.target.closest("[data-obj]");if(o){focusObj(+o.dataset.obj);return}
+  const p=e.target.closest("[data-pubtheme]");if(p){$("#pubTheme").value=p.dataset.pubtheme;renderPubs();$("#publications").scrollIntoView({behavior:"smooth"})}
+});
+
+/* Matrix */
+$("#matrix").innerHTML=`<thead><tr><th scope="col">Theme</th>${OBJECTIVES.map(o=>`<th scope="col">${o.short}</th>`).join("")}</tr></thead><tbody>`+
+ THEMES.map(t=>`<tr><td><button type="button" data-theme="${t.rt}">RT ${t.rt} ${esc(t.title)}</button></td>${OBJECTIVES.map(o=>`<td>${t.obj.includes(o.id)?`<span class="dot" role="img" aria-label="yes"></span>`:`<span class="dot no" role="img" aria-label="no"></span>`}</td>`).join("")}</tr>`).join("")+"</tbody>";
+
+/* ---------------- Publications ---------------- */
+$("#pubTheme").insertAdjacentHTML("beforeend",THEMES.map(t=>`<option value="${t.rt}">RT ${t.rt} ${esc(t.title)}</option>`).join(""));
+$("#pubObj").insertAdjacentHTML("beforeend",OBJECTIVES.map(o=>`<option value="${o.id}">${esc(o.title)}</option>`).join(""));
+function renderPubs(){
+  const q=$("#pubQ").value.trim(),th=+$("#pubTheme").value,ob=+$("#pubObj").value,yr=+$("#pubYear").value;
+  const list=PUBS.filter(p=>(!q||matches(p.t+" "+p.a+" "+(p.v||""),q))&&(!th||p.th.includes(th))&&(!ob||p.th.some(r=>themeBy(r).obj.includes(ob)))&&(!yr||p.y===yr));
+  $("#pubList").innerHTML=list.map(p=>`<li class="pub"><h3><a href="#">${hl(p.t,q)}</a></h3><p class="authors">${hl(p.a,q)}</p>
+    <div class="meta"><span class="year">${p.y}</span>${p.v?`<span class="venue">${esc(p.v)}</span>`:""}${p.th.map(r=>`<button class="tag" type="button" data-theme="${r}" style="border:0">RT ${r} ${esc(themeBy(r).title)}</button>`).join("")}</div></li>`).join("");
+  $("#pubCount").textContent=`${list.length} of ${PUBS.length} papers`;
+  $("#pubsEmpty").classList.toggle("show",!list.length);
+}
+["input","change"].forEach(ev=>$("#pubFilters").addEventListener(ev,renderPubs));
+$("#pubFilters").addEventListener("reset",()=>setTimeout(renderPubs));
+$("#pubFilters").addEventListener("submit",e=>e.preventDefault());
+$("#pubStat").textContent=PUBS.length;
+
+/* ---------------- Global search ---------------- */
+const INDEX=[
+ ...OBJECTIVES.map(o=>({k:"objective",t:`Objective ${o.id}: ${o.title}`,d:o.text,go:()=>{closeSearch();$("#obj"+o.id).scrollIntoView({behavior:"smooth"})}})),
+ ...THEMES.map(t=>({k:"theme",t:`RT ${t.rt} ${t.title}`,d:t.sum,x:t.kw.join(" "),go:()=>{closeSearch();focusTheme(t.rt)}})),
+ ...PROJECTS.map(p=>({k:"project",t:p.t,d:p.d,go:()=>{closeSearch();$("#projects").scrollIntoView({behavior:"smooth"})}})),
+ ...PUBS.map(p=>({k:"publication",t:p.t,d:p.a,x:p.th.map(r=>themeBy(r).title).join(" "),go:()=>{closeSearch();$("#pubQ").value=p.t.split(":")[0];renderPubs();$("#publications").scrollIntoView({behavior:"smooth"})}}))
+];
+const SCOPES=[["","All"],["theme","Themes"],["objective","Objectives"],["project","Projects"],["publication","Papers"]];
+let scope="",active=0,hits=[];
+$("#scopes").innerHTML=SCOPES.map(([v,l])=>`<button class="chip" type="button" data-s="${v}" aria-pressed="${v===""}">${l} <span class="n">${v?INDEX.filter(i=>i.k===v).length:INDEX.length}</span></button>`).join("");
+$("#scopes").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;scope=c.dataset.s;$("#scopes").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===c)));renderResults();$("#gq").focus()});
+function renderResults(){
+  const q=$("#gq").value.trim();
+  hits=INDEX.filter(i=>(!scope||i.k===scope)&&(!q||matches(i.t+" "+i.d+" "+(i.x||""),q)));
+  if(!q&&!scope)hits=hits.filter(i=>i.k!=="publication");
+  active=Math.min(active,Math.max(hits.length-1,0));
+  $("#results").innerHTML=hits.length?hits.slice(0,30).map((h,i)=>`<li role="option" aria-selected="${i===active}"><a href="#" data-i="${i}" class="${i===active?"active":""}"><span class="kind k-${h.k}">${h.k}</span><span><b>${hl(h.t,q)}</b><small>${hl(h.d.slice(0,140)+(h.d.length>140?"...":""),q)}</small></span></a></li>`).join(""):`<li style="padding:24px;color:var(--muted)">Nothing found for "${esc(q)}". Try another word.</li>`;
+  $("#gcount").textContent=`${hits.length} result${hits.length===1?"":"s"}`;
+}
+$("#results").addEventListener("click",e=>{const a=e.target.closest("a[data-i]");if(!a)return;e.preventDefault();hits[+a.dataset.i].go()});
+$("#gq").addEventListener("input",()=>{active=0;renderResults()});
+$("#gq").addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"){active=Math.min(active+1,hits.length-1);renderResults();e.preventDefault()}
+  if(e.key==="ArrowUp"){active=Math.max(active-1,0);renderResults();e.preventDefault()}
+  if(e.key==="Enter"&&hits[active]){e.preventDefault();hits[active].go()}
+});
+let lastFocus=null;
+function openSearch(q=""){lastFocus=document.activeElement;$("#overlay").classList.add("open");$("#gq").value=q;active=0;renderResults();setTimeout(()=>$("#gq").focus(),10)}
+function closeSearch(){$("#overlay").classList.remove("open");lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$("#openSearch").onclick=()=>openSearch();
+$("#closeSearch").onclick=closeSearch;
+$("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeSearch()});
+document.addEventListener("keydown",e=>{
+  const typing=/input|textarea|select/i.test(document.activeElement.tagName);
+  if((e.key==="/"&&!typing)||(e.key.toLowerCase()==="k"&&(e.metaKey||e.ctrlKey))){e.preventDefault();openSearch()}
+  if(e.key==="Escape"&&$("#overlay").classList.contains("open"))closeSearch();
+});
+$("#heroSearch").addEventListener("submit",e=>{e.preventDefault();openSearch($("#heroQ").value)});
+document.querySelectorAll(".quick button").forEach(b=>b.onclick=()=>openSearch(b.dataset.q));
+
+/* Nav turns dark over the hero, cream after (Ai2 behaviour) */
+const nav=$("#nav");
+const io=new IntersectionObserver(([en])=>nav.classList.toggle("dark",en.isIntersecting),{rootMargin:"-60px 0px -100% 0px"});
+io.observe(document.querySelector(".hero"));
+
+/* Shareable filter state in the URL hash, e.g. #explore?obj=3&q=causal */
+function syncURL(){const p=new URLSearchParams();if(state.q)p.set("q",state.q);if(state.obj)p.set("obj",state.obj);if(state.only)p.set("rt",state.only);const s=p.toString();if(!s&&!location.hash.startsWith("#explore?"))return;history.replaceState(null,"",s?"#explore?"+s:location.pathname+location.search)}
+(function readURL(){const m=location.hash.match(/^#explore\?(.*)$/);if(!m)return;const p=new URLSearchParams(m[1]);state.q=p.get("q")||"";state.obj=+(p.get("obj")||0);state.only=+(p.get("rt")||0);$("#themeQ").value=state.q})();
+
+renderThemes();renderPubs();
+if(location.hash.startsWith("#explore?"))setTimeout(()=>$("#explore").scrollIntoView(),50);
+</script>
+</body>
+</html>
