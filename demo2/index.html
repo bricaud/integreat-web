@@ -4,210 +4,389 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Integreat, warm minimal</title>
-<meta name="claude:search" content="A one-page mockup of a research centre website for knowledge-driven machine learning, in a warm off-white minimal style. It has a headline, a news feed, four objectives, a grid of the nine research themes filterable by objective and topic, a featured project, a publication list searchable by text, theme and topic, co-directors, upcoming events, partners and a footer. Direct and calm.">
+<title>Integreat, research notebook</title>
+<meta name="claude:search" content="A one-page mockup of a research centre website for knowledge-driven machine learning, styled like a research notebook: graph paper, handwritten headings, blue ink and original hand-drawn illustrations and icons. It has news, four objectives, nine research themes filterable by objective and topic, a featured project, a publication list searchable by text, theme and topic, co-directors, events and partners.">
 <!--
-  MOCKUP. Layout and style from demo2 (warm minimal); content merged from demo1.
+  MOCKUP. "Research notebook" style: warm paper, handwritten headings, hand-drawn line art.
+  Mood inspired by sketch-style sites such as zeroshot.sh, but nothing is copied:
+  different fonts, colours, layout and all illustrations/icons drawn new for this page.
+  Fonts (self-hosted, SIL Open Font License, see fonts/OFL-*.txt):
+    Architects Daughter (headings), Newsreader (card titles), Figtree (text), IBM Plex Mono (labels).
   Content from integreat.no, read 16 Dec 2026. Theme summaries shortened by us.
   GUESSES (check before using): which themes serve which objective, and which theme
   each paper belongs to. Integreat does not publish that mapping.
   Topics are our picks; a topic matches words in theme summaries and paper titles.
-  Links marked "#" are placeholders.
+  Logo is a placeholder. Links marked "#" are placeholders.
 -->
 <style>
-:root{color-scheme:light;--bg:#faf7f1;--ink:#17202a;--mute:#5d6672;--blue:#1f5fbf;--card:#fff;--line:#e6e0d4}
+@font-face{font-family:'Architects Daughter';font-weight:400;font-display:swap;src:url(fonts/architects-daughter-400.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:400 700;font-display:swap;src:url(fonts/figtree-400-700.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-weight:400 700;font-display:swap;src:url(fonts/newsreader-400-700.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-500.woff2) format('woff2')}
+
+:root{
+  color-scheme:light;
+  --paper:#f8f4ea;--paper-lit:#fffdf7;--ink:#1e1b16;--ink-2:#4b453b;--muted:#6e675b;
+  --line:#e3dbcb;--shadow:#ebe3d2;--blue:#2350a0;--blue-soft:#e3eaf6;--hl:#f6df78;--green:#3c7a55;
+  --hand:'Architects Daughter','Comic Sans MS',cursive;
+  --serif:'Newsreader',Georgia,serif;
+  --sans:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;margin:0 0 .4em;font-weight:650;letter-spacing:-.02em}
-h1{font-size:clamp(36px,5.6vw,60px);max-width:14em}
-h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:18px;letter-spacing:-.01em}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;
+  background-color:var(--paper);
+  background-image:linear-gradient(rgba(35,80,160,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(35,80,160,.055) 1px,transparent 1px);
+  background-size:28px 28px}
+h1,h2{font-family:var(--hand);font-weight:400;line-height:1.12;margin:0 0 .35em;letter-spacing:.005em}
+h1{font-size:clamp(40px,5.8vw,70px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2;margin:0 0 .35em;letter-spacing:-.005em}
 p{margin:0 0 .8em}
 a{color:inherit}
-.band{padding:clamp(44px,7vw,96px) max(5vw,16px)}
-.in{max-width:1160px;margin:0 auto}
-.nav{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;align-items:center;padding:18px max(5vw,16px)}
-.nav b{font-size:18px}
-.nav a{text-decoration:none;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
-.nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--ink);color:#fff;text-decoration:none;padding:10px 20px;border-radius:8px;font-weight:600;margin:12px 12px 0 0}
-.btn.o{background:none;color:var(--ink);border:1px solid var(--line)}
-.lead{font-size:19px;color:var(--mute);max-width:36em}
-.intro{color:var(--mute);max-width:40em}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.feed{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-.msg{display:flex;gap:12px;align-items:flex-start}
-.av{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
-.msg span,.dim{color:var(--mute);font-size:14px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
-.filters button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:inherit;cursor:pointer;color:var(--ink)}
-.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.filters button:focus-visible,.search:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.filters .n{opacity:.6;font-size:14px;margin-left:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
-.grid.wide{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.tag{font-size:13px;color:var(--blue);font-weight:600;margin:0 0 6px}
-.hidden{display:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fb3a6;margin-right:8px;vertical-align:middle}
-.card p.body{color:var(--mute);font-size:15px}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-.pill{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
-.more{font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
-.more:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.mark{background:linear-gradient(100deg,transparent 2%,var(--hl) 4%,var(--hl) 94%,transparent 97%) 0 72%/100% 46% no-repeat;padding:0 .08em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hidden{display:none!important}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+section{padding:clamp(56px,8vw,104px) 0}
+.label{font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.label::before{content:"";width:22px;height:2px;background:var(--blue);border-radius:2px}
+.intro{color:var(--ink-2);max-width:42em;font-size:18px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:28px}
+.head .intro{margin:0}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(248,244,234,.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:8px 28px;min-height:64px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:400 24px/1 var(--hand);margin-right:auto}
+.logo svg{width:34px;height:34px}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px 22px}
+.nav nav a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover{color:var(--blue)}
+@media(max-width:700px){.nav{position:static}.nav nav{gap:0 16px}.nav nav a{min-height:38px;font-size:15px}.lang{display:none}}
+.lang{font:500 13px var(--mono);border:1px solid var(--line);border-radius:6px;padding:6px 9px;text-decoration:none;color:var(--ink-2)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:8px;background:var(--ink);color:var(--paper-lit);text-decoration:none;font-weight:600;border:1px solid var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--hl)}
+.btn.o{background:var(--paper-lit);color:var(--ink);border-color:var(--line)}
+.btn.o:hover{box-shadow:3px 3px 0 var(--shadow)}
+
+/* cards */
+.card{background:var(--paper-lit);border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:3px 3px 0 var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s}
+.lift:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow);border-color:#d6cbb5}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .grid .card{display:flex;flex-direction:column}
-.grid .card .more{margin-top:auto}
-.note{font-size:13px;color:var(--mute);margin-top:10px}
-header{position:relative;overflow:hidden}
-header:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%231f5fbf' stroke='%231f5fbf' stroke-width='1' opacity='.16'%3E%3Ccircle cx='30' cy='40' r='3'/%3E%3Ccircle cx='150' cy='70' r='3'/%3E%3Ccircle cx='90' cy='170' r='3'/%3E%3Ccircle cx='210' cy='190' r='3'/%3E%3Cpath d='M30 40 L150 70 L90 170 L210 190 M150 70 L210 190' fill='none'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
-header .in{position:relative}
-.grid .card{transition:border-color .2s}
-.grid .card:hover{border-color:var(--blue)}
-.grid .card.hidden{display:none}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:stretch}
-.steps b{display:block;font-size:18px;margin-bottom:4px}
-.steps p{color:var(--mute);margin:0}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-@media(max-width:760px){.split{grid-template-columns:1fr}}
-.search{width:100%;max-width:480px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:inherit;color:var(--ink);margin:20px 0 4px}
-.filters .lbl{align-self:center;font-size:13px;font-weight:600;color:var(--mute);margin-right:4px;min-width:64px}
-.filters.topics{margin-top:8px}
-.filters.topics button{font-size:14px;padding:6px 14px}
-.filters.topics button[hidden]{display:none}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 4px}
-.row .search{margin:0}
-.select{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:inherit;color:var(--ink);max-width:100%}
-.select:focus-visible,.linkbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:14px;font-weight:600;color:var(--blue);cursor:pointer}
-.linkbtn:hover{text-decoration:underline}
-.cardlinks{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap}
-.pubs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
-.pubs li{padding:14px 20px}
-.pubs h3{font-size:16px;font-weight:600;margin:0 0 4px;line-height:1.35}
-.pubs p{margin:0}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-footer .notes{flex-basis:100%;margin-top:8px}
-footer .notes ul{margin:4px 0 0;padding-left:18px}
+.ico{width:56px;height:56px;color:var(--ink);flex:none}
+.ico .hl{fill:var(--hl);stroke:none}
+.ico .bl{fill:var(--blue-soft);stroke:none}
+.ico .acc{stroke:var(--blue)}
+.body{color:var(--ink-2);font-size:16px}
+.more{font-weight:600;font-size:15px;color:var(--blue);text-decoration:none}
+.more:hover{text-decoration:underline;text-underline-offset:3px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:600;font-size:15px;color:var(--blue);cursor:pointer}
+.linkbtn:hover{text-decoration:underline;text-underline-offset:3px}
+.cardlinks{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.meta{font:400 13px/1.4 var(--mono);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.chip{font:500 11.5px/1 var(--mono);letter-spacing:.03em;text-transform:uppercase;padding:5px 8px;border-radius:5px;background:var(--blue-soft);color:var(--blue)}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(40px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 48px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero .stats-wrap{display:block}
+.kicker{font:500 14px var(--mono);color:var(--blue);margin-bottom:18px;display:inline-block;border:1px dashed rgba(35,80,160,.45);border-radius:6px;padding:6px 10px;background:var(--paper-lit)}
+.lead{font-size:20px;color:var(--ink-2);max-width:31em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero-art{width:100%;height:auto}
+.hero-art .t{font-family:var(--hand);fill:var(--ink);stroke:none}
+.hero-art .tb{font-family:var(--hand);fill:var(--blue);stroke:none}
+.hero-art .m{font-family:var(--mono);fill:var(--muted);stroke:none}
+.draw{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s ease-out .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.card,.btn{transition:none}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:clamp(36px,5vw,56px);border-top:1px dashed #cfc4ae;border-bottom:1px dashed #cfc4ae}
+.stats div{padding:18px 4px;display:flex;align-items:baseline;gap:12px}
+.stats b{font:400 44px/1 var(--hand);color:var(--blue);flex:none;padding-right:.2em}
+.stats span{color:var(--ink-2);font-size:15px;line-height:1.3}
+
+/* news */
+.news{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.news a{text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.news .ico{width:44px;height:44px}
+.news h3{font-size:18px;margin:0}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;align-items:center}
+.filters .lbl{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);min-width:84px}
+.filters button{min-height:42px;padding:6px 15px;border-radius:999px;border:1px solid var(--line);background:var(--paper-lit);font:inherit;font-size:15px;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.filters button:hover{border-color:var(--ink-2)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper-lit);border-color:var(--ink)}
+.filters .n{font:12px var(--mono);opacity:.6;margin-left:7px}
+.count{font:13px var(--mono);color:var(--muted);margin:14px 0 18px}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.theme-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.rt{font:500 13px var(--mono);color:var(--muted)}
+
+/* objectives */
+.objs{grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr))}
+.grid .obj{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 18px;align-content:start}
+.obj .ico{grid-row:span 4}
+.obj .n{font:500 12px var(--mono);color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin:4px 0 6px}
+
+/* project */
+.project{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding:0;overflow:hidden}
+.project .art{background:var(--blue-soft);display:grid;place-items:center;padding:28px;border-right:1px solid var(--line)}
+.project .art svg{width:100%;max-width:300px;height:auto}
+.project .txt{padding:clamp(24px,4vw,44px)}
+@media(max-width:760px){.project{grid-template-columns:1fr}.project .art{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* publications */
+.pubtools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.search,.select{min-height:46px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background-color:var(--paper-lit);font:inherit;font-size:16px;color:var(--ink)}
+.search{flex:1 1 300px;max-width:520px;padding-left:42px;background:var(--paper-lit) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e675b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") 14px 50%/18px no-repeat}
+.select{flex:0 1 340px}
+.pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pubs li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:18px 4px;border-bottom:1px solid var(--line)}
+.pubs .doc{width:26px;height:26px;color:var(--muted);margin-top:2px}
+.pubs h3{font-size:18px;margin:0 0 4px}
+.pubs p{margin:0;font-size:15px;color:var(--ink-2)}
+
+/* people / events / partners */
+.grid .person,.grid .partner{flex-direction:row;align-items:center;gap:16px}
+.avatar{width:58px;height:58px;flex:none;position:relative;display:grid;place-items:center;font:400 22px var(--hand);color:var(--blue)}
+.avatar svg{position:absolute;inset:0;width:100%;height:100%}
+.avatar span{position:relative}
+.person h3,.partner h3{font-size:19px;margin:0 0 2px}
+.person p{margin:0;font-size:14px;color:var(--muted)}
+.event{display:grid;grid-template-columns:70px minmax(0,1fr);gap:20px;align-items:start;max-width:760px}
+.cal{width:70px;text-align:center;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper-lit);transform:rotate(-3deg)}
+.cal b{display:block;background:var(--blue);color:#fff;font:500 12px/1 var(--mono);padding:6px 0;text-transform:uppercase;letter-spacing:.08em}
+.cal span{display:block;font:400 32px/1.3 var(--hand)}
+
+/* footer */
+footer{border-top:1px dashed #cfc4ae;padding:56px 0 40px;color:var(--ink-2);font-size:15px}
+.fcols{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+@media(max-width:800px){.fcols{grid-template-columns:1fr 1fr}}
+footer h4{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--blue)}
+.notes{margin-top:36px;padding:16px 18px;border:1px dashed #cfc4ae;border-radius:8px;font-size:14px;color:var(--muted);background:rgba(255,253,247,.7)}
+.notes ul{list-style:disc;padding-left:18px;display:block}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;font:13px var(--mono);color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="nav"><b>Integreat</b><a href="#objectives">Objectives</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#people">People</a><a href="#events">Events</a><a href="#partners">Partners</a></div>
+<!-- hand-drawn wobble applied to all line art -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+ <symbol id="logo" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" filter="url(#sketch)"><circle cx="26" cy="11" r="6" fill="#f6df78" stroke="none"/><path d="M10 12 26 11 30 29 10 12 13 31 30 29"/><circle cx="10" cy="12" r="3.2" fill="#fffdf7"/><circle cx="26" cy="11" r="3.2" fill="#fffdf7"/><circle cx="13" cy="31" r="3.2" fill="#fffdf7"/><circle cx="30" cy="29" r="3.2" fill="#2350a0" stroke="#2350a0"/></g></symbol>
+</svg>
 
-<header class="band"><div class="in split">
- <div>
-  <h1>AI that learns from what we already know</h1>
-  <p class="tag" style="margin-bottom:14px">Norwegian Centre for Knowledge-driven Machine Learning</p>
-  <p class="lead">We put human knowledge back into machine learning, so AI is more accurate, greener, fairer and honest about its uncertainty.</p>
-  <a class="btn" href="#research">Explore research</a><a class="btn o" href="#publications">Publications</a>
- </div>
- <div class="card feed" aria-label="Latest news from integreat.no"><p class="tag">Latest from integreat.no</p>
-  <div class="msg"><div class="av">1</div><div><b>Ten papers at NeurIPS 2026</b><br><span>1 Dec 2026</span></div></div>
-  <div class="msg"><div class="av">2</div><div><b>Researchers challenge the Vatican's AI ethicist</b><br><span>18 Nov 2026</span></div></div>
-  <div class="msg"><div class="av">3</div><div><b>Robots, startups and new connections at Data Science Day 2026</b><br><span>19 Oct 2026</span></div></div>
-  <div class="msg"><div class="av">4</div><div><b>Will AI replace our jobs?</b><br><span>1 Oct 2026</span></div></div>
-  <div class="msg"><div class="av">5</div><div><b>From statistics to multimodal AI: Syrielle Montariol on building a research career</b><br><span>3 Sep 2026</span></div></div>
- </div>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Integreat home (placeholder logo)"><svg aria-hidden="true"><use href="#logo"/></svg>Integreat</a>
+ <nav aria-label="Main"><a href="#news">News</a><a href="#objectives">Objectives</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#people">People</a><a href="#events">Events</a></nav>
+ <a class="lang" href="#" title="Norsk versjon">NO</a>
 </div></header>
 
-<section class="band" aria-label="How it works"><div class="in steps">
- <div class="card"><b>Data</b><p>Measurements, records and sensor streams.</p></div>
- <div class="card"><b>Knowledge</b><p>Rules, science and expertise that people already have.</p></div>
- <div class="card"><b>Trustworthy models</b><p>Predictions that are accurate, can be explained, and are checked against what we know.</p></div>
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="kicker">Norwegian Centre for Knowledge-driven Machine Learning</span>
+  <h1>AI that learns from what we <span class="mark">already know</span></h1>
+  <p class="lead">We put human knowledge back into machine learning, so AI is more accurate, greener, fairer and honest about its uncertainty.</p>
+  <div class="cta"><a class="btn" href="#research">Explore our research →</a><a class="btn o" href="#publications">Read our papers</a></div>
+ </div>
+
+ <svg class="hero-art" viewBox="0 0 600 450" fill="none" stroke="#1e1b16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sketch: data and existing knowledge both flow into a knowledge-driven model, which makes a prediction with an uncertainty band.">
+  <g filter="url(#sketch)">
+   <!-- data: scatter plot -->
+   <rect x="18" y="34" width="160" height="120" rx="6" fill="#fffdf7"/>
+   <path d="M38 136V52M38 136h124" stroke-width="1.6"/>
+   <g fill="#2350a0" stroke="none"><circle cx="56" cy="122" r="3.4"/><circle cx="70" cy="108" r="3.4"/><circle cx="84" cy="114" r="3.4"/><circle cx="96" cy="94" r="3.4"/><circle cx="110" cy="100" r="3.4"/><circle cx="122" cy="80" r="3.4"/><circle cx="136" cy="84" r="3.4"/><circle cx="148" cy="66" r="3.4"/><circle cx="64" cy="90" r="3.4"/><circle cx="140" cy="112" r="3.4"/></g>
+   <!-- knowledge: open notebook with notes and a small graph -->
+   <path d="M18 268q40-14 80 0v118q-40-14-80 0z" fill="#fffdf7"/>
+   <path d="M98 268q40-14 80 0v118q-40-14-80 0z" fill="#fffdf7"/>
+   <path d="M30 292h54M30 306h44M30 320h50M30 334h36" stroke-width="1.4" stroke="#6e675b"/>
+   <path d="M116 296l20 14 22-22M116 296l8 34M136 310l-12 20M158 288l4 32" stroke-width="1.4"/>
+   <g fill="#f6df78" stroke="#1e1b16" stroke-width="1.4"><circle cx="116" cy="296" r="4"/><circle cx="136" cy="310" r="4"/><circle cx="158" cy="288" r="4"/><circle cx="124" cy="330" r="4"/><circle cx="162" cy="320" r="4"/></g>
+   <!-- arrows into model -->
+   <path class="draw" d="M184 96c40 4 50 46 66 72"/><path d="M242 160l8 9 2-12"/>
+   <path class="draw" d="M184 318c40-6 50-56 66-90"/><path d="M243 236l7-9 4 11"/>
+   <!-- model box with network -->
+   <rect x="250" y="138" width="134" height="124" rx="10" fill="#e3eaf6"/>
+   <g stroke-width="1.4"><path d="M276 168l40 32-40 32M276 168h40M276 232h40M316 168l42 32M316 200h42M316 232l42-32M276 200h40M276 200l40-32M276 200l40 32"/></g>
+   <g fill="#fffdf7" stroke-width="1.6"><circle cx="276" cy="168" r="6"/><circle cx="276" cy="200" r="6"/><circle cx="276" cy="232" r="6"/><circle cx="316" cy="168" r="6"/><circle cx="316" cy="200" r="6"/><circle cx="316" cy="232" r="6"/><circle cx="358" cy="200" r="7" fill="#2350a0" stroke="#2350a0"/></g>
+   <!-- arrow out -->
+   <path class="draw" d="M390 200h40"/><path d="M422 192l9 8-9 8"/>
+   <!-- prediction with uncertainty band -->
+   <rect x="432" y="122" width="116" height="156" rx="6" fill="#fffdf7"/>
+   <path d="M446 256V136M446 256h92" stroke-width="1.6"/>
+   <path d="M452 232c20-4 30-30 44-46s22-24 36-28v40c-14 6-22 14-36 26s-24 30-44 34z" fill="#f6df78" stroke="none"/>
+   <path d="M452 240c22-6 30-28 44-40s24-20 36-22" stroke="#2350a0" stroke-width="2.4"/>
+  </g>
+  <text class="t" x="20" y="24" font-size="20">data</text>
+  <text class="m" x="74" y="24" font-size="11">measurements, records</text>
+  <text class="t" x="18" y="414" font-size="20">what we already know</text>
+  <text class="m" x="18" y="434" font-size="11">laws, rules, expert knowledge</text>
+  <text class="tb" x="316" y="290" font-size="18" text-anchor="middle">knowledge-driven model</text>
+  <text class="t" x="436" y="316" font-size="17">prediction</text>
+  <text class="t" x="436" y="338" font-size="17">± how sure we are</text>
+ </svg>
+</div>
+<div class="wrap stats-wrap">
+ <div class="stats">
+  <div><b>9</b><span>interconnected research themes</span></div>
+  <div><b>4</b><span>scientific objectives</span></div>
+  <div><b>3</b><span>partner institutions in Oslo and Tromsø</span></div>
+  <div><b>SFF</b><span>Centre of Excellence, Research Council of Norway</span></div>
+ </div>
+</div>
+</section>
+
+<section id="news" style="padding-top:24px"><div class="wrap">
+ <div class="head"><div><p class="label">Latest</p><h2>News from the centre</h2></div><a class="more" href="#">All news →</a></div>
+ <div class="news" id="newsList"></div>
 </div></section>
 
-<section class="band" id="objectives"><div class="in">
- <h2>Four objectives</h2>
- <p class="intro">Each objective is pursued across several research themes.</p>
- <div class="grid wide" id="objs"></div>
+<section id="objectives"><div class="wrap">
+ <div class="head"><div><p class="label">Why we do it</p><h2>Four objectives</h2></div><p class="intro">Each objective is pursued across several research themes. Pick one to see its themes.</p></div>
+ <div class="grid objs" id="objs"></div>
 </div></section>
 
-<section class="band" id="research"><div class="in">
- <h2>Nine research themes</h2>
+<section id="research"><div class="wrap">
+ <div class="head"><div><p class="label">What we work on</p><h2>Nine research themes</h2></div><p class="intro">Filter by objective, by topic, or both.</p></div>
  <div class="filters" id="themeFilters" role="group" aria-label="Filter themes by objective"><span class="lbl">Objective</span></div>
- <div class="filters topics" id="themeTopics" role="group" aria-label="Filter themes by topic"><span class="lbl">Topic</span></div>
- <p class="dim" id="themeCount" aria-live="polite" style="margin:10px 0 0"></p>
- <p class="note" style="margin-top:2px">Which themes serve which objective is a mockup guess.</p>
- <div class="grid wide" id="themes"></div>
+ <div class="filters" id="themeTopics" role="group" aria-label="Filter themes by topic"><span class="lbl">Topic</span></div>
+ <p class="count" id="themeCount" aria-live="polite"></p>
+ <div class="grid" id="themes"></div>
+ <p class="note">Which themes serve which objective is a mockup guess.</p>
 </div></section>
 
-<section class="band" id="project"><div class="in">
- <h2>Featured project</h2>
- <div class="card" style="max-width:720px">
-  <p class="tag">Ethics · Natural Language</p>
-  <h3>Benchmarking ethical reasoning by Large Language Models</h3>
-  <p style="color:var(--mute)">How well do large language models reason about moral questions? This project builds benchmarks to find out, bringing together the Ethics and Natural Language themes.</p>
-  <a class="more" href="#">Read about the project →</a>
+<section id="project" style="padding-top:0"><div class="wrap">
+ <p class="label">Featured project</p>
+ <div class="card project">
+  <div class="art">
+   <svg viewBox="0 0 300 220" fill="none" stroke="#1e1b16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g filter="url(#sketch)">
+    <path d="M30 24h240v124H130l-46 44v-44H30z" fill="#fffdf7"/>
+    <path d="M150 50v78M118 128h64M90 62h120"/>
+    <path d="M90 62l-22 40h44z" fill="#f6df78"/><path d="M210 62l-22 40h44z" fill="#f6df78"/>
+    <path d="M68 102q22 14 44 0M188 102q22 14 44 0"/>
+    <circle cx="150" cy="50" r="6" fill="#2350a0" stroke="#2350a0"/>
+    <path d="M238 172l10 10 22-26" stroke="#3c7a55" stroke-width="3"/>
+   </g></svg>
+  </div>
+  <div class="txt">
+   <div class="chips"><span class="chip">RT 9 Ethics</span><span class="chip">RT 7 Natural Language</span></div>
+   <h3 style="font-size:clamp(24px,2.6vw,30px)">Benchmarking ethical reasoning by Large Language Models</h3>
+   <p class="body" style="font-size:17px">How well do large language models reason about moral questions? This project builds benchmarks to find out, bringing together the Ethics and Natural Language themes.</p>
+   <a class="btn o" href="#" style="margin-top:8px">Read about the project →</a>
+  </div>
  </div>
 </div></section>
 
-<section class="band" id="publications"><div class="in">
- <h2>Publications</h2>
- <p class="intro">A sample of Integreat's 2026 papers. The full list is in the Norwegian Research Information Repository (NVA).</p>
- <div class="row">
+<section id="publications"><div class="wrap">
+ <div class="head"><div><p class="label">Publications</p><h2>Papers</h2></div><p class="intro">A sample of Integreat's 2026 papers. The full list is in the Norwegian Research Information Repository (NVA).</p></div>
+ <div class="pubtools">
   <label for="pubQ" class="sr">Search papers</label>
   <input class="search" id="pubQ" type="search" placeholder="Search by title or author" autocomplete="off">
   <label for="pubTheme" class="sr">Research theme</label>
   <select class="select" id="pubTheme"><option value="">All research themes</option></select>
  </div>
- <div class="filters topics" id="pubTopics" role="group" aria-label="Filter papers by topic"><span class="lbl">Topic</span></div>
- <p class="dim" id="pubCount" aria-live="polite" style="margin:6px 0 0"></p>
+ <div class="filters" id="pubTopics" role="group" aria-label="Filter papers by topic"><span class="lbl">Topic</span></div>
+ <p class="count" id="pubCount" aria-live="polite"></p>
  <ul class="pubs" id="pubList"></ul>
  <p class="note">Theme tags on papers are a mockup guess. <a class="more" href="#">All publications in NVA →</a></p>
 </div></section>
 
-<section class="band" id="people"><div class="in">
- <h2>Co-directors</h2>
- <div class="grid">
-  <div class="card"><h3>Ingrid K. Glad</h3><p class="dim" style="margin:0">Centre Director, University of Oslo</p></div>
-  <div class="card"><h3>Arnoldo Frigessi</h3><p class="dim" style="margin:0">Co-Director, University of Oslo</p></div>
-  <div class="card"><h3>Lilja Øvrelid</h3><p class="dim" style="margin:0">Co-Director, University of Oslo</p></div>
-  <div class="card"><h3>Martin Giese</h3><p class="dim" style="margin:0">Co-Director, University of Oslo</p></div>
-  <div class="card"><h3>Benjamin Ricaud</h3><p class="dim" style="margin:0">Co-Director, UiT The Arctic University of Norway</p></div>
+<section id="people" style="padding-top:0"><div class="wrap">
+ <div class="head"><div><p class="label">People</p><h2>Centre leadership</h2></div><a class="more" href="#">Everyone at Integreat →</a></div>
+ <div class="grid" id="peopleList"></div>
+</div></section>
+
+<section id="events" style="padding-top:0"><div class="wrap">
+ <div class="head"><div><p class="label">Events</p><h2>Coming up</h2></div><a class="more" href="#">All events →</a></div>
+ <div class="card event lift">
+  <div class="cal" aria-hidden="true"><b>Dec</b><span>18</span></div>
+  <div><p class="meta" style="margin:0 0 6px">Thu 18 Dec 2026 · 14:30–15:30</p><h3>Artificial Intimacy</h3><p class="body" style="margin:0">AI philosophy reading group. Niels Henrik Abels hus, 8th floor, Blindern.</p></div>
  </div>
 </div></section>
 
-<section class="band" id="events"><div class="in">
- <h2>Upcoming</h2>
- <div class="card" style="max-width:640px">
-  <p class="tag">18 Dec 2026, 14:30–15:30</p>
-  <h3>Artificial Intimacy</h3>
-  <p class="dim" style="margin:0">AI philosophy reading group, Niels Henrik Abels, 8th floor, Blindern</p>
- </div>
+<section id="partners" style="padding-top:0"><div class="wrap">
+ <div class="head"><div><p class="label">Partners</p><h2>Who we are</h2></div></div>
+ <div class="grid" id="partnerList"></div>
 </div></section>
+</main>
 
-<section class="band" id="partners"><div class="in">
- <h2>Partners</h2>
- <div class="grid">
-  <div class="card"><h3>University of Oslo</h3><p class="dim" style="margin:0">Host, through dScience</p></div>
-  <div class="card"><h3>UiT The Arctic University of Norway</h3><p class="dim" style="margin:0">Partner</p></div>
-  <div class="card"><h3>Norwegian Computing Center</h3><p class="dim" style="margin:0">Partner</p></div>
+<footer><div class="wrap">
+ <div class="fcols">
+  <div><a class="logo" href="#top" style="font-size:26px"><svg aria-hidden="true"><use href="#logo"/></svg>Integreat</a>
+   <p style="margin-top:14px;max-width:24em">Norwegian Centre for Knowledge-driven Machine Learning. Supported by the Research Council of Norway, project number 332645.</p></div>
+  <div><h4>Research</h4><ul><li><a href="#objectives">Objectives</a></li><li><a href="#research">Research themes</a></li><li><a href="#project">Projects</a></li><li><a href="#publications">Publications</a></li></ul></div>
+  <div><h4>Centre</h4><ul><li><a href="#news">News</a></li><li><a href="#events">Events</a></li><li><a href="#people">People</a></li><li><a href="#partners">Partners</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="#">Contact us</a></li><li><a href="#">Find us</a></li><li><a href="#">Accessibility statement</a></li></ul></div>
  </div>
-</div></section>
-
-<footer class="band"><div class="in">
- <span>Integreat, Norwegian Centre for Knowledge-driven Machine Learning. Supported by the Research Council of Norway, project number 332645.</span>
- <span>Mockup. Content from integreat.no, December 2026.</span>
  <div class="notes">
   <b>Mockup notes</b>
   <ul>
-   <li>Theme summaries are shortened from the theme pages on integreat.no.</li>
-   <li>Guesses: which themes serve which objective, and which theme each paper belongs to.</li>
+   <li>Content from integreat.no, December 2026. Theme summaries are shortened from the theme pages.</li>
+   <li>Guesses: which themes serve which objective, which theme each paper belongs to, the topic list, and the "SFF Centre of Excellence" label.</li>
+   <li>All drawings, icons and the logo are original placeholders made for this mockup. Fonts are open-source (SIL Open Font License).</li>
    <li>Links marked "#" are placeholders.</li>
   </ul>
  </div>
+ <div class="legal"><span>© 2026 Integreat (mockup)</span><span>Content from integreat.no</span></div>
 </div></footer>
 
 <script>
 {
-/* ---- Data (from integreat.no, 16 Dec 2026) ---- */
+/* ---------- Hand-drawn icons (original, 64x64) ---------- */
+const I={
+ accurate:`<circle cx="30" cy="34" r="16" class="hl"/><circle cx="30" cy="34" r="22"/><circle cx="30" cy="34" r="13"/><circle cx="30" cy="34" r="4.5" class="acc" fill="#2350a0"/><path d="M54 10 32 32M54 10l-1 9M54 10l-9 1M48 12l-2 7M50 14l-7 2"/>`,
+ sustainable:`<path d="M14 50C12 28 28 12 54 10c2 26-14 42-38 40z" class="hl"/><path d="M14 50C12 28 28 12 54 10c2 26-14 42-38 40z"/><path d="M10 56 42 22M24 42h12M30 36V26"/><path d="M48 44l-5 8h7l-5 8" class="acc"/>`,
+ trust:`<path d="M32 10v42M20 54h24M10 20h44"/><circle cx="32" cy="10" r="3" class="acc"/><path d="M10 20 4 36h12zM54 20l-6 16h12z"/><path d="M4 36q6 8 12 0z" class="hl"/><path d="M48 36q6 8 12 0z" class="hl"/><path d="M4 36q6 8 12 0M48 36q6 8 12 0"/>`,
+ uncertainty:`<path d="M20 52V34c4-14 8-20 12-20s8 6 12 20v18z" class="hl"/><path d="M6 52h52"/><path d="M8 52c10 0 14-38 24-38s14 38 24 38" class="acc"/><path d="M20 52V30M44 52V30" stroke-dasharray="3 4"/>`,
+ 1:`<path d="M6 52h52"/><path d="M8 52c8 0 10-22 18-22s10 22 18 22" stroke-dasharray="3 4"/><path d="M20 52c6 0 8-40 14-40s8 40 14 40" class="hl"/><path d="M20 52c6 0 8-40 14-40s8 40 14 40" class="acc"/>`,
+ 2:`<path d="M14 16 46 14 32 34 14 16 12 48 32 34 52 46"/><rect x="40" y="8" width="12" height="12" rx="2" class="hl"/><rect x="40" y="8" width="12" height="12" rx="2"/><circle cx="14" cy="16" r="5" fill="#fffdf7"/><circle cx="32" cy="34" r="6" fill="#2350a0" stroke="#2350a0"/><circle cx="12" cy="48" r="5" fill="#fffdf7"/><circle cx="52" cy="46" r="5" fill="#fffdf7"/>`,
+ 3:`<path d="M8 52C24 48 32 14 58 10" class="acc"/><path d="M8 52h10v-8h10V30h10V18h12v-6h8" style="stroke:#e9c94e;stroke-width:6;opacity:.8"/><path d="M8 52h10v-8h10V30h10V18h12v-6h8"/>`,
+ 4:`<rect x="6" y="8" width="14" height="11" rx="2"/><path d="M6 32c3-6 6 6 9 0s4-6 6 0"/><circle cx="13" cy="50" r="6"/><path d="M22 14c10 2 12 12 18 16M24 32h10M20 50c10-2 12-12 18-16"/><circle cx="46" cy="32" r="12" class="hl"/><circle cx="46" cy="32" r="12"/><path d="M41 32h10M46 27v10" class="acc"/>`,
+ 5:`<rect x="6" y="8" width="24" height="22" rx="3" class="hl"/><rect x="6" y="8" width="24" height="22" rx="3"/><path d="M12 24l6-8 6 8z"/><rect x="36" y="36" width="22" height="20" rx="3"/><path d="M18 34c0 14 6 18 14 18" class="acc"/><path d="M28 47l6 5-6 5" class="acc"/><path d="M42 50l5-7 5 7z"/>`,
+ 6:`<circle cx="14" cy="14" r="7" class="hl"/><circle cx="14" cy="14" r="7"/><circle cx="50" cy="14" r="7"/><circle cx="32" cy="50" r="8" fill="#2350a0" stroke="#2350a0"/><path d="M21 14h20M38 10l4 4-4 4M18 20l10 22M23 39l5 4 1-6M46 21 37 42M41 38l-4 5-2-6"/>`,
+ 7:`<path d="M8 12h48v30H30L18 54V42H8z" class="hl"/><path d="M8 12h48v30H30L18 54V42H8z"/><path d="M16 22h32M16 30h22" class="acc"/>`,
+ 8:`<circle cx="26" cy="26" r="16" class="bl"/><circle cx="26" cy="26" r="16"/><path d="M38 38l18 18" stroke-width="4"/><path d="M18 32v-6M24 32V18M30 32v-9M36 32V22" class="acc"/>`,
+ 9:`<path d="M14 12l18-6 18 6z" class="hl"/><path d="M14 12l18-6 18 6zM16 18h32M18 18v30M26 18v30M38 18v30M46 18v30M14 48h36M12 54h40"/>`,
+ doc:`<path d="M14 6h26l12 12v40H14z" class="hl"/><path d="M14 6h26l12 12v40H14z"/><path d="M40 6v12h12M22 30h22M22 38h22M22 46h14"/>`,
+ chat:`<path d="M6 12h40v24H24l-10 10V36H6z" class="hl"/><path d="M6 12h40v24H24l-10 10V36H6z"/><path d="M30 42v6h16l8 8v-8h4V26h-6"/>`,
+ robot:`<rect x="12" y="18" width="40" height="30" rx="6" class="hl"/><rect x="12" y="18" width="40" height="30" rx="6"/><circle cx="24" cy="32" r="4" fill="#2350a0" stroke="#2350a0"/><circle cx="40" cy="32" r="4" fill="#2350a0" stroke="#2350a0"/><path d="M32 18V10M26 42h12M6 28v10M58 28v10"/><circle cx="32" cy="7" r="3"/>`,
+ brief:`<rect x="8" y="20" width="48" height="32" rx="4" class="hl"/><rect x="8" y="20" width="48" height="32" rx="4"/><path d="M24 20v-6h16v6M8 34h48"/><path d="M28 34v6h8v-6" class="acc"/>`,
+ person:`<circle cx="32" cy="22" r="11" class="hl"/><circle cx="32" cy="22" r="11"/><path d="M12 56c2-12 10-18 20-18s18 6 20 18"/><path d="M46 8l4-4M50 16h6M49 11l5-3" class="acc"/>`,
+ building:`<path d="M8 22 32 8l24 14z" class="hl"/><path d="M8 22 32 8l24 14zM10 22h44M14 26v20M24 26v20M40 26v20M50 26v20M8 50h48M6 56h52"/>`
+};
+const icon=(k,cls="ico")=>`<svg class="${cls}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g filter="url(#sketch)">${I[k]}</g></svg>`;
+
+/* ---------- Data (from integreat.no, 16 Dec 2026) ---------- */
+const NEWS=[
+ {t:"Ten papers at NeurIPS 2026",d:"1 Dec 2026",i:"doc"},
+ {t:"Researchers challenge the Vatican's AI ethicist",d:"18 Nov 2026",i:"chat"},
+ {t:"Robots, startups and new connections at Data Science Day 2026",d:"19 Oct 2026",i:"robot"},
+ {t:"Will AI replace our jobs?",d:"1 Oct 2026",i:"brief"},
+ {t:"From statistics to multimodal AI: Syrielle Montariol on building a research career",d:"3 Sep 2026",i:"person"}
+];
 const OBJECTIVES=[
- {id:1,short:"Accurate",title:"Accurate knowledge-driven machine learning",
+ {id:1,short:"Accurate",i:"accurate",title:"Accurate knowledge-driven machine learning",
   text:"Instead of learning everything from massive training data, inject what we already know, from exact rules to prior beliefs, directly into the analysis. The result: more precise, robust discoveries, even from smaller, noisier or biased data."},
- {id:2,short:"Sustainable",title:"Sustainable and green machine learning",
+ {id:2,short:"Sustainable",i:"sustainable",title:"Sustainable and green machine learning",
   text:"Data-hungry ML has a growing carbon footprint. Knowledge-driven methods need less data and less compute, and we measure the energy cost of our own algorithms. Directly addresses UN Sustainable Development Goals 12 and 13."},
- {id:3,short:"Trustworthy",title:"Fair, explainable and trustworthy machine learning",
+ {id:3,short:"Trustworthy",i:"trust",title:"Fair, explainable and trustworthy machine learning",
   text:"Models trained on historical data can amplify discrimination. We develop knowledge-driven ways to de-bias data and models, explain black-box decisions, and make ML robust enough to earn public trust."},
- {id:4,short:"Uncertainty",title:"Machine learning with quantified uncertainty",
+ {id:4,short:"Uncertainty",i:"uncertainty",title:"Machine learning with quantified uncertainty",
   text:"A prediction is only useful if we know how far to trust it. We build methods that report solid, well-founded uncertainty alongside every answer, so decisions can weigh risk properly."}
 ];
 /* obj = GUESSED links to objectives */
@@ -248,18 +427,35 @@ const PUBS=[
  {t:"Explainable Bayesian Deep Learning through Input-skip Latent Binary Bayesian Neural Networks",a:"Eirik Høyheim, Lars Skaaret-Lund, Solve Sæbø, Aliaksandr Hubin",th:[8,1]},
  {t:"Explainable machine learning-guided integrated multiomics analysis reveals macrophage-driven immune suppression in breast cancer",a:"Youness Azimzade, Mads Haugen, Vessela N. Kristensen, Arnoldo Frigessi, Alvaro Kohn Luque",th:[4,8]}
 ];
+const PEOPLE=[
+ ["Ingrid K. Glad","Centre Director","University of Oslo"],
+ ["Arnoldo Frigessi","Co-Director","University of Oslo"],
+ ["Lilja Øvrelid","Co-Director","University of Oslo"],
+ ["Martin Giese","Co-Director","University of Oslo"],
+ ["Benjamin Ricaud","Co-Director","UiT The Arctic University of Norway"]
+];
+const PARTNERS=[["University of Oslo","Host, through dScience"],["UiT The Arctic University of Norway","Partner"],["Norwegian Computing Center","Partner"]];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const themeBy=rt=>THEMES.find(t=>t.rt===rt);
 
+/* News */
+$("#newsList").innerHTML=NEWS.map(n=>`<a class="card lift" href="#">${icon(n.i)}<span class="meta">${n.d}</span><h3>${esc(n.t)}</h3></a>`).join("");
+
 /* Objectives */
-$("#objs").innerHTML=OBJECTIVES.map(o=>`<div class="card">
-  <p class="tag">Objective ${o.id}</p><h3>${esc(o.title)}</h3><p class="body">${esc(o.text)}</p>
+$("#objs").innerHTML=OBJECTIVES.map(o=>`<div class="card obj lift">${icon(o.i)}
+  <p class="n">Objective ${o.id}</p><h3>${esc(o.title)}</h3><p class="body">${esc(o.text)}</p>
   <a class="more" href="#research" data-obj="${o.id}">See its themes →</a></div>`).join("");
 
-/* Topics: each matches words in theme texts and paper titles */
+/* People and partners */
+const initials=n=>n.split(/\s+/).filter(w=>!w.endsWith(".")).map(w=>w[0]).slice(0,2).join("");
+const ring=`<svg viewBox="0 0 60 60" fill="none" stroke="#1e1b16" stroke-width="1.8" aria-hidden="true"><g filter="url(#sketch)"><circle cx="30" cy="30" r="26" fill="#e3eaf6"/><path d="M8 40a26 26 0 0 0 40 10" stroke="#f6df78" stroke-width="5"/></g></svg>`;
+$("#peopleList").innerHTML=PEOPLE.map(([n,r,u])=>`<div class="card person lift"><div class="avatar">${ring}<span>${initials(n)}</span></div><div><h3>${esc(n)}</h3><p>${r}, ${esc(u)}</p></div></div>`).join("");
+$("#partnerList").innerHTML=PARTNERS.map(([n,r])=>`<div class="card partner lift">${icon("building")}<div><h3>${esc(n)}</h3><p class="meta" style="margin:0">${r}</p></div></div>`).join("");
+
+/* ---------- Topics ---------- */
 const TOPICS=[
  ["Bayesian",["bayes"]],
  ["Uncertainty",["uncertain","confidence","likelihood"]],
@@ -282,10 +478,11 @@ function topicButtons(el,count){
 }
 function setTopic(el,i){el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.t===i)))}
 
-/* Themes, filterable by objective and topic */
-$("#themes").innerHTML=THEMES.map(t=>{const n=PUBS.filter(p=>p.th.includes(t.rt)).length;return `<div class="card" data-rt="${t.rt}">
-  <p class="tag">RT ${t.rt}</p><h3>${esc(t.title)}</h3>
-  <div class="pills">${t.obj.map(o=>`<span class="pill">${OBJECTIVES[o-1].short}</span>`).join("")}</div>
+/* ---------- Themes, filterable by objective and topic ---------- */
+$("#themes").innerHTML=THEMES.map(t=>{const n=PUBS.filter(p=>p.th.includes(t.rt)).length;return `<div class="card lift" data-rt="${t.rt}">
+  <div class="theme-top">${icon(t.rt)}<span class="rt">RT ${t.rt}</span></div>
+  <h3>${esc(t.title)}</h3>
+  <div class="chips">${t.obj.map(o=>`<span class="chip">${OBJECTIVES[o-1].short}</span>`).join("")}</div>
   <p class="body">${esc(t.sum)}</p>
   <div class="cardlinks"><a class="more" href="https://www.integreat.no/research/themes/${t.slug}/" target="_blank" rel="noopener">Explore theme →</a>
   ${n?`<button type="button" class="linkbtn" data-papers="${t.rt}">${n} paper${n===1?"":"s"} →</button>`:""}</div></div>`}).join("");
@@ -308,7 +505,7 @@ themeTopics.addEventListener("topic",e=>{th.topic=e.detail;renderThemes()});
 $("#objs").addEventListener("click",e=>{const a=e.target.closest("[data-obj]");if(a){th.topic=-1;setTopic(themeTopics,-1);filterThemes(a.dataset.obj)}});
 renderThemes();
 
-/* Publications: text search, research theme and topic */
+/* ---------- Publications: text search, research theme and topic ---------- */
 const pub={topic:-1},pubTopics=$("#pubTopics");
 $("#pubTheme").insertAdjacentHTML("beforeend",THEMES.map(t=>`<option value="${t.rt}">RT ${t.rt} ${esc(t.title)}</option>`).join(""));
 topicButtons(pubTopics,i=>PUBS.filter(p=>hasTopic(pubText(p),i)).length);
@@ -316,9 +513,9 @@ function renderPubs(){
   const words=norm($("#pubQ").value).split(/\s+/).filter(Boolean),rt=+$("#pubTheme").value;
   const list=PUBS.filter(p=>{const h=norm(p.t+" "+p.a+" "+(p.v||""));
     return words.every(w=>h.includes(w))&&(!rt||p.th.includes(rt))&&hasTopic(pubText(p),pub.topic)});
-  $("#pubList").innerHTML=list.map(p=>`<li class="card"><h3>${esc(p.t)}</h3>
-    <p class="dim">${esc(p.a)}</p>
-    <p class="dim">2026${p.v?" · "+esc(p.v):""} · ${p.th.map(r=>esc(themeBy(r).title)).join(", ")}</p></li>`).join("");
+  $("#pubList").innerHTML=list.map(p=>`<li>${icon("doc","doc")}<div><h3>${esc(p.t)}</h3>
+    <p>${esc(p.a)}</p>
+    <p class="meta" style="margin-top:4px">2026${p.v?" · "+esc(p.v):""} · ${p.th.map(r=>esc(themeBy(r).title)).join(", ")}</p></div></li>`).join("");
   $("#pubCount").innerHTML=list.length?`${list.length} of ${PUBS.length} papers`:`No papers match. <button type="button" class="linkbtn" id="pubClear">Clear the filters</button>`;
 }
 $("#pubQ").addEventListener("input",renderPubs);
