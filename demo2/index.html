@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Integreat, warm minimal</title>
-<meta name="claude:search" content="A one-page mockup of a research centre website for knowledge-driven machine learning, in a warm off-white minimal style. It has a headline, a news feed, four objectives, a grid of the nine research themes filterable by objective, a featured project, a searchable publication list, co-directors, upcoming events, partners and a footer. Direct and calm.">
+<meta name="claude:search" content="A one-page mockup of a research centre website for knowledge-driven machine learning, in a warm off-white minimal style. It has a headline, a news feed, four objectives, a grid of the nine research themes filterable by objective and topic, a featured project, a publication list searchable by text, theme and topic, co-directors, upcoming events, partners and a footer. Direct and calm.">
 <!--
   MOCKUP. Layout and style from demo2 (warm minimal); content merged from demo1.
   Content from integreat.no, read 16 Dec 2026. Theme summaries shortened by us.
   GUESSES (check before using): which themes serve which objective, and which theme
   each paper belongs to. Integreat does not publish that mapping.
+  Topics are our picks; a topic matches words in theme summaries and paper titles.
   Links marked "#" are placeholders.
 -->
 <style>
@@ -68,6 +69,17 @@ header .in{position:relative}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 @media(max-width:760px){.split{grid-template-columns:1fr}}
 .search{width:100%;max-width:480px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:inherit;color:var(--ink);margin:20px 0 4px}
+.filters .lbl{align-self:center;font-size:13px;font-weight:600;color:var(--mute);margin-right:4px;min-width:64px}
+.filters.topics{margin-top:8px}
+.filters.topics button{font-size:14px;padding:6px 14px}
+.filters.topics button[hidden]{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 4px}
+.row .search{margin:0}
+.select{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:inherit;color:var(--ink);max-width:100%}
+.select:focus-visible,.linkbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:14px;font-weight:600;color:var(--blue);cursor:pointer}
+.linkbtn:hover{text-decoration:underline}
+.cardlinks{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap}
 .pubs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
 .pubs li{padding:14px 20px}
 .pubs h3{font-size:16px;font-weight:600;margin:0 0 4px;line-height:1.35}
@@ -111,8 +123,10 @@ footer .notes ul{margin:4px 0 0;padding-left:18px}
 
 <section class="band" id="research"><div class="in">
  <h2>Nine research themes</h2>
- <div class="filters" id="themeFilters" role="group" aria-label="Filter themes by objective"></div>
- <p class="note">Which themes serve which objective is a mockup guess.</p>
+ <div class="filters" id="themeFilters" role="group" aria-label="Filter themes by objective"><span class="lbl">Objective</span></div>
+ <div class="filters topics" id="themeTopics" role="group" aria-label="Filter themes by topic"><span class="lbl">Topic</span></div>
+ <p class="dim" id="themeCount" aria-live="polite" style="margin:10px 0 0"></p>
+ <p class="note" style="margin-top:2px">Which themes serve which objective is a mockup guess.</p>
  <div class="grid wide" id="themes"></div>
 </div></section>
 
@@ -129,8 +143,13 @@ footer .notes ul{margin:4px 0 0;padding-left:18px}
 <section class="band" id="publications"><div class="in">
  <h2>Publications</h2>
  <p class="intro">A sample of Integreat's 2026 papers. The full list is in the Norwegian Research Information Repository (NVA).</p>
- <label for="pubQ" class="sr">Search papers</label>
- <input class="search" id="pubQ" type="search" placeholder="Search by title or author" autocomplete="off">
+ <div class="row">
+  <label for="pubQ" class="sr">Search papers</label>
+  <input class="search" id="pubQ" type="search" placeholder="Search by title or author" autocomplete="off">
+  <label for="pubTheme" class="sr">Research theme</label>
+  <select class="select" id="pubTheme"><option value="">All research themes</option></select>
+ </div>
+ <div class="filters topics" id="pubTopics" role="group" aria-label="Filter papers by topic"><span class="lbl">Topic</span></div>
  <p class="dim" id="pubCount" aria-live="polite" style="margin:6px 0 0"></p>
  <ul class="pubs" id="pubList"></ul>
  <p class="note">Theme tags on papers are a mockup guess. <a class="more" href="#">All publications in NVA →</a></p>
@@ -240,34 +259,74 @@ $("#objs").innerHTML=OBJECTIVES.map(o=>`<div class="card">
   <p class="tag">Objective ${o.id}</p><h3>${esc(o.title)}</h3><p class="body">${esc(o.text)}</p>
   <a class="more" href="#research" data-obj="${o.id}">See its themes →</a></div>`).join("");
 
-/* Themes, filterable by objective */
-$("#themes").innerHTML=THEMES.map(t=>`<div class="card" data-obj="${t.obj.join(" ")}">
+/* Topics: each matches words in theme texts and paper titles */
+const TOPICS=[
+ ["Bayesian",["bayes"]],
+ ["Uncertainty",["uncertain","confidence","likelihood"]],
+ ["Knowledge graphs & logic",["knowledge graph","ontolog","logic","relational"]],
+ ["Language models",["language"]],
+ ["Causality",["causal"]],
+ ["Explainability",["explain","interpret"]],
+ ["Fairness & bias",["fair","discriminat","bias","hate speech"]],
+ ["Ethics",["ethic","moral"]],
+ ["Neural networks",["neural","deep learning","foundation model"]],
+ ["Health",["health","cancer","multiomics","survival"]]
+];
+const hasTopic=(text,i)=>i<0||TOPICS[i][1].some(w=>norm(text).includes(w));
+const themeText=t=>t.title+" "+t.sum;
+const pubText=p=>p.t+" "+(p.v||"");
+function topicButtons(el,count){
+  el.insertAdjacentHTML("beforeend",TOPICS.map(([name],i)=>{const n=count(i);return n?`<button type="button" aria-pressed="false" data-t="${i}">${esc(name)}<span class="n">${n}</span></button>`:""}).join(""));
+  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const on=b.getAttribute("aria-pressed")!=="true";
+    el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(on&&x===b)));el.dispatchEvent(new CustomEvent("topic",{detail:on?+b.dataset.t:-1}))});
+}
+function setTopic(el,i){el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.t===i)))}
+
+/* Themes, filterable by objective and topic */
+$("#themes").innerHTML=THEMES.map(t=>{const n=PUBS.filter(p=>p.th.includes(t.rt)).length;return `<div class="card" data-rt="${t.rt}">
   <p class="tag">RT ${t.rt}</p><h3>${esc(t.title)}</h3>
   <div class="pills">${t.obj.map(o=>`<span class="pill">${OBJECTIVES[o-1].short}</span>`).join("")}</div>
   <p class="body">${esc(t.sum)}</p>
-  <a class="more" href="https://www.integreat.no/research/themes/${t.slug}/" target="_blank" rel="noopener">Explore theme →</a></div>`).join("");
+  <div class="cardlinks"><a class="more" href="https://www.integreat.no/research/themes/${t.slug}/" target="_blank" rel="noopener">Explore theme →</a>
+  ${n?`<button type="button" class="linkbtn" data-papers="${t.rt}">${n} paper${n===1?"":"s"} →</button>`:""}</div></div>`}).join("");
 
-const filt=$("#themeFilters");
-filt.innerHTML=`<button type="button" aria-pressed="true" data-f="0">All<span class="n">${THEMES.length}</span></button>`+
-  OBJECTIVES.map(o=>`<button type="button" aria-pressed="false" data-f="${o.id}">${o.short}<span class="n">${THEMES.filter(t=>t.obj.includes(o.id)).length}</span></button>`).join("");
-function filterThemes(f){
-  f=String(f);
-  filt.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===f)));
-  document.querySelectorAll("#themes .card").forEach(c=>c.classList.toggle("hidden",!(f==="0"||c.dataset.obj.split(" ").includes(f))));
+const th={obj:0,topic:-1};
+const filt=$("#themeFilters"),themeTopics=$("#themeTopics");
+filt.insertAdjacentHTML("beforeend",`<button type="button" aria-pressed="true" data-f="0">All<span class="n">${THEMES.length}</span></button>`+
+  OBJECTIVES.map(o=>`<button type="button" aria-pressed="false" data-f="${o.id}">${o.short}<span class="n">${THEMES.filter(t=>t.obj.includes(o.id)).length}</span></button>`).join(""));
+topicButtons(themeTopics,i=>THEMES.filter(t=>hasTopic(themeText(t),i)).length);
+function renderThemes(){
+  filt.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.f===th.obj)));
+  let n=0;
+  document.querySelectorAll("#themes .card").forEach(c=>{const t=themeBy(+c.dataset.rt);
+    const show=(!th.obj||t.obj.includes(th.obj))&&hasTopic(themeText(t),th.topic);c.classList.toggle("hidden",!show);n+=show});
+  $("#themeCount").textContent=n?`Showing ${n} of ${THEMES.length} themes`:"No theme matches both filters. Try another objective or topic.";
 }
+function filterThemes(f){th.obj=+f;renderThemes()}
 filt.addEventListener("click",e=>{const b=e.target.closest("button");if(b)filterThemes(b.dataset.f)});
-$("#objs").addEventListener("click",e=>{const a=e.target.closest("[data-obj]");if(a)filterThemes(a.dataset.obj)});
+themeTopics.addEventListener("topic",e=>{th.topic=e.detail;renderThemes()});
+$("#objs").addEventListener("click",e=>{const a=e.target.closest("[data-obj]");if(a){th.topic=-1;setTopic(themeTopics,-1);filterThemes(a.dataset.obj)}});
+renderThemes();
 
-/* Publications, with a simple search */
+/* Publications: text search, research theme and topic */
+const pub={topic:-1},pubTopics=$("#pubTopics");
+$("#pubTheme").insertAdjacentHTML("beforeend",THEMES.map(t=>`<option value="${t.rt}">RT ${t.rt} ${esc(t.title)}</option>`).join(""));
+topicButtons(pubTopics,i=>PUBS.filter(p=>hasTopic(pubText(p),i)).length);
 function renderPubs(){
-  const words=norm($("#pubQ").value).split(/\s+/).filter(Boolean);
-  const list=PUBS.filter(p=>{const h=norm(p.t+" "+p.a+" "+(p.v||""));return words.every(w=>h.includes(w))});
+  const words=norm($("#pubQ").value).split(/\s+/).filter(Boolean),rt=+$("#pubTheme").value;
+  const list=PUBS.filter(p=>{const h=norm(p.t+" "+p.a+" "+(p.v||""));
+    return words.every(w=>h.includes(w))&&(!rt||p.th.includes(rt))&&hasTopic(pubText(p),pub.topic)});
   $("#pubList").innerHTML=list.map(p=>`<li class="card"><h3>${esc(p.t)}</h3>
     <p class="dim">${esc(p.a)}</p>
     <p class="dim">2026${p.v?" · "+esc(p.v):""} · ${p.th.map(r=>esc(themeBy(r).title)).join(", ")}</p></li>`).join("");
-  $("#pubCount").textContent=list.length?`${list.length} of ${PUBS.length} papers`:"No papers match. Try another word.";
+  $("#pubCount").innerHTML=list.length?`${list.length} of ${PUBS.length} papers`:`No papers match. <button type="button" class="linkbtn" id="pubClear">Clear the filters</button>`;
 }
 $("#pubQ").addEventListener("input",renderPubs);
+$("#pubTheme").addEventListener("change",renderPubs);
+pubTopics.addEventListener("topic",e=>{pub.topic=e.detail;renderPubs()});
+$("#pubCount").addEventListener("click",e=>{if(e.target.id!=="pubClear")return;$("#pubQ").value="";$("#pubTheme").value="";pub.topic=-1;setTopic(pubTopics,-1);renderPubs()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-papers]");if(!b)return;
+  $("#pubQ").value="";pub.topic=-1;setTopic(pubTopics,-1);$("#pubTheme").value=b.dataset.papers;renderPubs();$("#publications").scrollIntoView({behavior:"smooth"})});
 renderPubs();
 }
 </script>
