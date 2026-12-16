@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Integreat, warm minimal</title>
+<meta name="claude:search" content="A one-page mockup of a research centre website for knowledge-driven machine learning, in a warm off-white minimal style. It has a headline, a news feed, a filterable grid of the nine research themes, co-directors, upcoming events, partners and a footer. Direct and calm.">
+<style>
+:root{color-scheme:light;--bg:#faf7f1;--ink:#17202a;--mute:#5d6672;--blue:#1f5fbf;--card:#fff;--line:#e6e0d4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em;font-weight:650;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5.6vw,60px);max-width:14em}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:18px;letter-spacing:-.01em}
+p{margin:0 0 .8em}
+a{color:inherit}
+.band{padding:clamp(44px,7vw,96px) max(5vw,16px)}
+.in{max-width:1160px;margin:0 auto}
+.nav{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;align-items:center;padding:18px max(5vw,16px)}
+.nav b{font-size:18px}
+.nav a{text-decoration:none;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--ink);color:#fff;text-decoration:none;padding:10px 20px;border-radius:8px;font-weight:600;margin:12px 12px 0 0}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--line)}
+.lead{font-size:19px;color:var(--mute);max-width:36em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.feed{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.msg{display:flex;gap:12px;align-items:flex-start}
+.av{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.msg span,.dim{color:var(--mute);font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.filters button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:inherit;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.tag{font-size:13px;color:var(--blue);font-weight:600;margin:0 0 6px}
+.hidden{display:none}
+.tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fb3a6;margin-right:8px;vertical-align:middle}
+header{position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%231f5fbf' stroke='%231f5fbf' stroke-width='1' opacity='.16'%3E%3Ccircle cx='30' cy='40' r='3'/%3E%3Ccircle cx='150' cy='70' r='3'/%3E%3Ccircle cx='90' cy='170' r='3'/%3E%3Ccircle cx='210' cy='190' r='3'/%3E%3Cpath d='M30 40 L150 70 L90 170 L210 190 M150 70 L210 190' fill='none'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+header .in{position:relative}
+.grid .card{transition:border-color .2s}
+.grid .card:hover{border-color:var(--blue)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:stretch}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps p{color:var(--mute);margin:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="nav"><b>Integreat</b><a href="#research">Research</a><a href="#people">People</a><a href="#events">Events</a><a href="#partners">Partners</a></div>
+
+<header class="band"><div class="in split">
+ <div>
+  <h1>AI that learns from what we already know</h1>
+  <p class="tag" style="margin-bottom:14px">Norwegian Centre for Knowledge-driven Machine Learning</p><p class="lead">We combine data with human knowledge, so AI results are more accurate, easier to explain and more sustainable.</p>
+  <a class="btn" href="#research">Explore research</a><a class="btn o" href="#events">Upcoming events</a>
+ </div>
+ <div class="card feed" aria-label="Latest news from integreat.no"><p class="tag">Latest from integreat.no</p>
+  <div class="msg"><div class="av">1</div><div><b>Ten papers at NeurIPS 2026</b><br><span>1 Dec 2026</span></div></div>
+  <div class="msg"><div class="av">2</div><div><b>Researchers challenge the Vatican's AI ethicist</b><br><span>18 Nov 2026</span></div></div>
+  <div class="msg"><div class="av">3</div><div><b>Robots, startups and new connections at Data Science Day 2026</b><br><span>19 Oct 2026</span></div></div>
+  <div class="msg"><div class="av">4</div><div><b>Will AI replace our jobs?</b><br><span>1 Oct 2026</span></div></div>
+  <div class="msg"><div class="av">5</div><div><b>From statistics to multimodal AI: Syrielle Montariol on building a research career</b><br><span>3 Sep 2026</span></div></div>
+ </div>
+</div></header>
+
+<section class="band" aria-label="How it works"><div class="in steps">
+ <div class="card"><b>Data</b><p>Measurements, records and sensor streams.</p></div>
+ <div class="card"><b>Knowledge</b><p>Rules, science and expertise that people already have.</p></div>
+ <div class="card"><b>Trustworthy models</b><p>Predictions that are accurate, can be explained, and are checked against what we know.</p></div>
+</div></section>
+
+<section class="band" id="research"><div class="in">
+ <h2>Nine research themes</h2>
+ <div class="filters" role="group" aria-label="Filter themes">
+  <button type="button" aria-pressed="true" data-f="all">All</button>
+  <button type="button" aria-pressed="false" data-f="methods">Methods</button>
+  <button type="button" aria-pressed="false" data-f="language">Language</button>
+  <button type="button" aria-pressed="false" data-f="trust">Trust</button>
+ </div>
+ <div class="grid" id="themes">
+  <div class="card" data-c="methods"><p class="tag">Methods</p><h3>Probabilistic modelling and uncertainty</h3></div>
+  <div class="card" data-c="methods"><p class="tag">Methods</p><h3>Structure and logic</h3></div>
+  <div class="card" data-c="methods"><p class="tag">Methods</p><h3>Scalable approximation of models and algorithms</h3></div>
+  <div class="card" data-c="methods"><p class="tag">Methods</p><h3>Integrative learning</h3></div>
+  <div class="card" data-c="methods"><p class="tag">Methods</p><h3>Transfer learning</h3></div>
+  <div class="card" data-c="methods"><p class="tag">Methods</p><h3>Causal learning</h3></div>
+  <div class="card" data-c="language"><p class="tag">Language</p><h3>Natural language</h3></div>
+  <div class="card" data-c="trust"><p class="tag">Trust</p><h3>Explainability and fairness</h3></div>
+  <div class="card" data-c="trust"><p class="tag">Trust</p><h3>Ethics</h3></div>
+ </div>
+</div></section>
+
+<section class="band" id="people"><div class="in">
+ <h2>Co-directors</h2>
+ <div class="grid">
+  <div class="card"><h3>Ingrid K. Glad</h3><p class="dim" style="margin:0">Centre Director, University of Oslo</p></div>
+  <div class="card"><h3>Arnoldo Frigessi</h3><p class="dim" style="margin:0">Co-Director, University of Oslo</p></div>
+  <div class="card"><h3>Lilja Øvrelid</h3><p class="dim" style="margin:0">Co-Director, University of Oslo</p></div>
+  <div class="card"><h3>Martin Giese</h3><p class="dim" style="margin:0">Co-Director, University of Oslo</p></div>
+  <div class="card"><h3>Benjamin Ricaud</h3><p class="dim" style="margin:0">Co-Director, UiT The Arctic University of Norway</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="events"><div class="in">
+ <h2>Upcoming</h2>
+ <div class="card" style="max-width:640px">
+  <p class="tag">18 Dec 2026, 14:30–15:30</p>
+  <h3>Artificial Intimacy</h3>
+  <p class="dim" style="margin:0">AI philosophy reading group, Niels Henrik Abels, 8th floor, Blindern</p>
+ </div>
+</div></section>
+
+<section class="band" id="partners"><div class="in">
+ <h2>Partners</h2>
+ <div class="grid">
+  <div class="card"><h3>University of Oslo</h3><p class="dim" style="margin:0">Host, through dScience</p></div>
+  <div class="card"><h3>UiT The Arctic University of Norway</h3><p class="dim" style="margin:0">Partner</p></div>
+  <div class="card"><h3>Norwegian Computing Center</h3><p class="dim" style="margin:0">Partner</p></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="in">
+ <span>Integreat, Norwegian Centre for Knowledge-driven Machine Learning</span>
+ <span>Mockup. Content from integreat.no, December 2026.</span>
+</div></footer>
+
+<script>
+{
+  const btns=document.querySelectorAll('.filters button');
+  const cards=document.querySelectorAll('#themes .card');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    const f=b.dataset.f;
+    btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    cards.forEach(c=>c.classList.toggle('hidden',!(f==='all'||c.dataset.c===f)));
+  }));
+}
+</script>
+</body>
+</html>

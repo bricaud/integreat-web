@@ -3,12 +3,18 @@
 Design mockups for a new website for Integreat (currently https://www.integreat.no),
 published with GitHub Pages so they can be shared by link.
 
+## View online
+
+- All mockups: https://bricaud.github.io/integreat-web/
+- Demo 1 (Ai2-style): https://bricaud.github.io/integreat-web/demo1/
+- Demo 2 (warm minimal): https://bricaud.github.io/integreat-web/demo2/
+
 ## Layout
 
 ```
 index.html          landing page listing all mockups
 demo1/index.html    Ai2-style mockup
-demo2/index.html    next mockup, etc.
+demo2/index.html    warm minimal mockup
 ```
 
 Each mockup is served at `https://<user>.github.io/<repo>/demoN/`.
