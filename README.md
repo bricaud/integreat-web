@@ -11,6 +11,7 @@ published with GitHub Pages so they can be shared by link.
 - Demo 3 (research prototype): https://bricaud.github.io/integreat-web/demo3/
 - Demo 4 (five ways to connect research): https://bricaud.github.io/integreat-web/demo4/
 - Demo 5 (annual report 2026, printable to PDF): https://bricaud.github.io/integreat-web/demo5/
+- Demo 6 (notebook on a circuit board): https://bricaud.github.io/integreat-web/demo6/
 
 ## Layout
 
@@ -21,6 +22,7 @@ demo2/index.html    research notebook mockup (fonts in demo2/fonts/)
 demo3/index.html    research prototype, single self-contained file (Archivo font embedded)
 demo4/index.html    five layouts linking objectives, themes and projects (fonts in demo4/fonts/)
 demo5/index.html    annual report 2026 with PDF button (A4/A5, landscape by default or portrait); figures in demo5/data.js (placeholders)
+demo6/index.html    demo2 notebook blended with a circuit-board / AI look (fonts in demo6/fonts/)
 ```
 
 Each mockup is served at `https://<user>.github.io/<repo>/demoN/`.
