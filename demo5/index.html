@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annual report 2026 | Integreat mockup</title>
+<meta name="description" content="Draft mockup of Integreat's annual report 2026: interactive key figures, highlights, research, people, publications and finances, with a button to save it as an A4 or A5 PDF. All figures are placeholders.">
+<style id="page-style">
+@page{size:A4;margin:16mm 15mm 18mm}
+</style>
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-display:swap;src:url(fonts/archivo-variable.woff2) format("woff2")}
+:root{
+  --green:#244537;--lime:#c2ebb0;--pink:#fcc7f2;--beige:#f5f2eb;--ink:#172e25;--line:#d3d9ce;--white:#fff;
+  --muted:#587063;--soft:#e9ede4;
+  /* chart roles (validated: lightness, chroma, CVD, contrast on #fff) */
+  --s1:#1f7a4f;--s2:#d0559f;--s3:#b88a1e;--s1-context:#a9c9b4;
+  --grid:#e4e8e0;--axis:#c2cbbf;
+  --ph:297mm;
+}
+html.a5{--ph:210mm}
+html.land{--ph:210mm}
+html.land.a5{--ph:148mm}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--beige);color:var(--green);font-family:Archivo,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a5348d;outline-offset:3px}
+.wrap{max-width:1300px;margin:auto;padding-left:5%;padding-right:5%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.print-only{display:none}
+.logo{display:block;height:auto}
+h1,h2,h3{letter-spacing:-.045em;font-weight:500;margin:0}
+.overline{font:700 10px Archivo,Arial;letter-spacing:.14em;text-transform:uppercase;color:#416454;margin:0 0 20px}
+.overline.light{color:var(--lime)}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:20;background:var(--beige);border-bottom:1px solid var(--line)}
+.toolbar .wrap{display:flex;align-items:center;gap:22px;height:72px}
+.toolbar .logo{width:118px;color:var(--ink)}
+.toolbar .doc{border-left:1px solid #a4b2a6;padding-left:18px;font:600 12px/1.3 Archivo;color:#546c5d;white-space:nowrap}
+.toolbar .wrap{max-width:none;padding-left:28px;padding-right:28px}
+.pdf{margin-left:auto}
+.pdf-label{font:700 10px Archivo;letter-spacing:.13em;color:var(--muted);margin-right:2px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr)}
+.sidebar{position:sticky;top:72px;align-self:start;height:calc(100vh - 72px);overflow-y:auto;border-right:1px solid var(--line);padding:30px 18px 30px 24px;background:var(--beige)}
+.sidebar .overline{margin:0 0 14px 10px}
+.sidebar ol{list-style:none;margin:0;padding:0}
+.sidebar a{display:flex;gap:12px;align-items:baseline;padding:9px 10px;border-radius:8px;text-decoration:none;font:600 13px/1.3 Archivo}
+.sidebar a b{font:500 12px Archivo;color:var(--muted);min-width:18px}
+.sidebar a:hover{background:#ebe7dc}
+.sidebar a.current{background:var(--lime)}
+.sidebar a.current b{color:var(--green)}
+.sidebar .side-top{margin-top:22px}
+main section{scroll-margin-top:72px}
+.layout .contents{display:none}
+.pdf{display:flex;align-items:center;gap:10px}
+.size-switch{display:flex;border:1px solid #c6d3c3;border-radius:30px;padding:3px}
+.size-switch button{border:0;background:transparent;border-radius:30px;padding:7px 12px;font:600 12px Archivo}
+.size-switch button[aria-pressed=true]{background:var(--green);color:#fff}
+.size-switch .or{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.6}
+.pdf-button{display:inline-flex;align-items:center;gap:12px;border:0;border-radius:40px;background:var(--green);color:#fff;padding:12px 18px;font:600 12.5px Archivo;white-space:nowrap}
+.pdf-button svg{width:15px;height:15px}
+.pdf-hint{position:absolute;right:5%;top:76px;background:var(--ink);color:#fff;font-size:12px;padding:10px 14px;border-radius:8px;max-width:300px;opacity:0;transform:translateY(-6px);transition:.2s;pointer-events:none}
+.pdf-hint.show{opacity:1;transform:none}
+.draft{background:var(--pink);color:var(--ink);font:600 12px Archivo;text-align:center;padding:9px 5%}
+
+/* ---------- cover ---------- */
+.cover{background:var(--green);color:var(--beige);overflow:hidden;position:relative}
+.cover-grid{display:grid;grid-template-columns:56% 44%;min-height:600px}
+.cover-text{padding:100px 0 80px;position:relative;z-index:1}
+.cover .logo{width:190px;color:var(--beige);margin-bottom:70px}
+.cover h1{font-size:clamp(56px,6.6vw,104px);line-height:.98;margin:0 0 28px}
+.period{color:var(--pink)}
+.cover-lead{font:500 22px/1.4 Archivo;max-width:560px;margin:0 0 18px}
+.cover-desc{font-size:15px;line-height:1.7;max-width:520px;color:#d3e0d5;margin:0}
+.cover-art{position:relative;min-height:520px}
+.shape{position:absolute;border:1px solid var(--lime);border-radius:50%;width:300px;height:300px;top:90px;left:6%}
+.sh1{background:#c2ebb01c}.sh2{transform:translate(40%,0);background:#fcc7f21a}.sh3{transform:translate(20%,42%);background:#c2ebb01a}
+.year-disc{position:absolute;left:35%;top:40%;width:170px;height:170px;border-radius:50%;background:var(--lime);color:var(--green);display:flex;align-items:center;justify-content:center;font:500 46px Archivo;letter-spacing:-.04em}
+.cover-labels span{position:absolute;font:700 9px Archivo;letter-spacing:.13em}
+.cover-labels span:nth-child(1){left:6%;top:12%}.cover-labels span:nth-child(2){right:4%;top:12%}.cover-labels span:nth-child(3){right:6%;bottom:9%}
+.cover-bottom{border-top:1px solid #718d7b;display:flex;justify-content:space-between;padding:18px 0 20px;font:700 9px Archivo;letter-spacing:.14em;color:#c2d7c6}
+.cover-draft{display:none}
+
+/* ---------- contents (screen = quick nav) ---------- */
+.contents{background:var(--lime)}
+.contents ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.contents li a{display:flex;gap:12px;align-items:baseline;padding:20px 18px;border-right:1px solid #98c397;border-bottom:1px solid #98c397;text-decoration:none;font:600 12.5px/1.35 Archivo;height:100%}
+.contents li a:hover{background:#b3e09f}
+.contents li b{font:500 26px Archivo;letter-spacing:-.04em}
+.contents h2{display:none}
+
+/* ---------- chapters ---------- */
+.chapter{padding:110px 0}
+.chapter.alt{background:var(--soft)}
+.chapter-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+.chapter-head h2{font-size:clamp(36px,4vw,58px);line-height:1.06}
+.chapter-head h2 span{color:#668173}
+.chapter-head>p{max-width:360px;color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 4px}
+.card{background:#fff;border:1px solid #d9dfd5;padding:28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.note{font-size:12px;color:#6b7e70;margin:18px 0 0}
+
+/* foreword */
+.foreword{display:grid;grid-template-columns:1fr 2fr;gap:7%}
+.foreword-photo{aspect-ratio:4/5;background:var(--green);color:var(--lime);display:flex;align-items:flex-end;padding:22px;font:700 9px Archivo;letter-spacing:.14em;position:relative;overflow:hidden}
+.foreword-photo::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid var(--lime);top:14%;left:15%;background:#c2ebb01c}
+.foreword-text p{font-size:17px;line-height:1.75;margin:0 0 20px;max-width:640px}
+.foreword-text p:first-child{font:500 24px/1.45 Archivo;letter-spacing:-.01em}
+.signature{font:600 14px Archivo;margin-top:30px}
+
+/* key figures */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #adbcaf;border-left:1px solid #adbcaf}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:26px 24px 22px;border-right:1px solid #adbcaf;border-bottom:1px solid #adbcaf;background:transparent;text-align:left;border-top:0;border-left:0;color:var(--green);text-decoration:none}
+.kpi:hover{background:#fff}
+.kpi b{font:500 58px/1 Archivo;letter-spacing:-.05em}
+.kpi span{font:600 13px/1.35 Archivo}
+.kpi small{font-size:12px;color:var(--muted)}
+.kpi small i{font-style:normal;color:#1f6b45;font-weight:700}
+
+/* highlights */
+.months{display:grid;grid-template-columns:repeat(12,1fr);border-top:1px solid #adbcaf;margin-bottom:30px}
+.month{border:0;border-bottom:1px solid #adbcaf;background:transparent;padding:16px 4px 14px;font:600 12px Archivo;color:var(--green);display:flex;flex-direction:column;align-items:center;gap:8px}
+.month i{width:8px;height:8px;border-radius:50%;background:var(--s1)}
+.month.none{color:#9aab9f;cursor:default}
+.month.none i{background:transparent;border:1px solid #b9c5bb}
+.month[aria-pressed=true]{background:var(--green);color:#fff}
+.month[aria-pressed=true] i{background:var(--lime)}
+.hl-panel{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.hl{background:#fff;border:1px solid #d9dfd5;padding:26px;display:flex;flex-direction:column;gap:10px}
+.hl-top{display:flex;justify-content:space-between;font:700 9px Archivo;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hl-type{background:#e8f2e3;color:var(--green);border-radius:20px;padding:5px 9px;letter-spacing:.08em}
+.hl h3{font-size:22px;line-height:1.2}
+.hl p{margin:0;color:#536b5d;font-size:14px}
+.hl-panel.print-only{display:none}
+.show-all{margin-top:22px;border:0;border-bottom:1px solid var(--green);background:transparent;padding:0 0 6px;font:700 12px Archivo}
+
+/* research */
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:28px}
+.chips>span{font:700 10px Archivo;letter-spacing:.13em;margin-right:8px}
+.chip{border:1px solid #c6d3c3;border-radius:30px;background:#fff;padding:10px 15px;font-size:13px}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.theme{background:#fff;border:1px solid #d9dfd5;padding:24px;display:flex;flex-direction:column;gap:12px}
+.theme[hidden]{display:none}
+.theme-top{display:flex;justify-content:space-between;align-items:center}
+.rt{background:var(--green);color:var(--beige);border-radius:30px;padding:6px 11px;font:700 10px Archivo}
+.theme h3{font-size:20px;line-height:1.18}
+.theme p{margin:0;font-size:14px;color:#536b5d;line-height:1.55}
+.theme-stats{display:flex;gap:22px;border-top:1px solid #e1e6dd;padding-top:14px;margin-top:auto;font-size:12px;color:var(--muted)}
+.theme-stats b{display:block;font:500 26px/1.1 Archivo;color:var(--green);letter-spacing:-.03em}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:#f9ddf4;border-radius:25px;padding:5px 9px;font-size:10.5px}
+.research-chart{margin-top:30px}
+
+/* ---------- charts ---------- */
+.chart{margin:0;background:#fff;border:1px solid #d9dfd5;padding:26px 28px 22px;break-inside:avoid}
+.chart-head{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:22px}
+.chart-head h3{font-size:20px;line-height:1.2;letter-spacing:-.03em}
+.chart-head p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.table-toggle{border:1px solid #c6d3c3;background:#fff;border-radius:30px;padding:6px 12px;font:600 11px Archivo;white-space:nowrap}
+.table-toggle[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:-8px 0 16px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:2px}
+/* horizontal bars */
+.hbars{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;column-gap:16px;row-gap:12px;align-items:center}
+.hbars .lab{font-size:13px;line-height:1.3;color:var(--ink)}
+.track{display:flex;align-items:center;gap:8px;min-width:0}
+.bars{display:flex;gap:2px;height:16px;min-width:0}
+.seg{height:100%;background:var(--s1);border-radius:0}
+.bars .seg:last-child{border-radius:0 4px 4px 0}
+.seg.context{background:var(--s1-context)}
+.val{font-size:12.5px;color:var(--ink);white-space:nowrap}
+.val small{color:var(--muted);margin-left:4px}
+.clickable .row-hit{cursor:pointer}
+.row-hit:hover .seg,.row-hit:focus-visible .seg{filter:brightness(.88)}
+.hbars .row{display:contents}
+/* columns */
+.cols{display:flex;align-items:flex-end;gap:18px;height:200px;border-bottom:1px solid var(--axis);padding:0 6px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.col .bar{width:min(54px,70%);background:var(--s1-context);border-radius:4px 4px 0 0}
+.col.hi .bar{background:var(--s1)}
+.col .v{font-size:12.5px;color:var(--ink)}
+.col-labels{display:flex;gap:18px;padding:8px 6px 0}
+.col-labels span{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.col-labels span.hi{color:var(--ink);font-weight:700}
+.data{width:100%;border-collapse:collapse;font-size:13px;margin-top:18px}
+.data[hidden]{display:none}
+.data th,.data td{text-align:left;padding:7px 8px;border-bottom:1px solid #e1e6dd}
+.data th{font:700 10px Archivo;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.data td.n,.data th.n{text-align:right;font-variant-numeric:tabular-nums}
+.data tfoot td{font-weight:700;border-top:1px solid var(--green);border-bottom:0}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+#tip b{display:block;font-weight:600}
+
+/* people */
+.inst{list-style:none;margin:0;padding:0}
+.inst li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid #e1e6dd;font-size:14px}
+.inst li b{font:500 24px/1 Archivo;letter-spacing:-.03em}
+
+/* publications */
+.pub-tools{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 18px}
+.search{flex:1;min-width:240px;border:1px solid #c6d3c3;background:#fff;border-radius:40px;display:flex;align-items:center;padding:0 18px}
+.search input{border:0;outline:0;background:transparent;padding:14px 10px;flex:1;min-width:0}
+.pub-tools select{border:1px solid #c6d3c3;background:#fff;border-radius:40px;padding:12px 16px}
+.pub-count{font-size:12px;color:var(--muted);margin:0 0 10px}
+.pubs{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #d9dfd5}
+.pubs li{padding:14px 20px;border-bottom:1px solid #e9ede4;display:grid;grid-template-columns:1fr auto;gap:4px 20px}
+.pubs li:last-child{border-bottom:0}
+.pubs .t{font-weight:600;font-size:14px}
+.pubs .m{font-size:12.5px;color:var(--muted);grid-column:1}
+.pubs .k{grid-row:1/3;grid-column:2;align-self:center;display:flex;gap:6px}
+.pubs .k span{border-radius:20px;padding:4px 9px;font-size:10.5px;background:#e8f2e3}
+.pubs .empty{display:block;color:var(--muted)}
+
+/* training & outreach */
+.stat-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#d9dfd5;border:1px solid #d9dfd5}
+.stat-list li{background:#fff;padding:22px}
+.stat-list b{display:block;font:500 44px/1 Archivo;letter-spacing:-.05em;margin-bottom:6px}
+.stat-list span{font-size:13px;color:#536b5d}
+.events{list-style:none;margin:0;padding:0}
+.events li{display:grid;grid-template-columns:54px 1fr auto;gap:16px;padding:13px 0;border-bottom:1px solid #d5ddd1;font-size:14px;align-items:baseline}
+.events .d{font:700 11px Archivo;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.events .kind{font-size:11px;background:#e8f2e3;padding:3px 9px;border-radius:20px}
+
+/* finances */
+.balance{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:26px}
+.balance div{font-size:13px;color:var(--muted)}
+.balance b{display:block;font:500 40px/1.1 Archivo;letter-spacing:-.04em;color:var(--green)}
+
+/* outlook */
+.outlook{background:var(--green);color:var(--beige)}
+.outlook .chapter-head h2 span{color:var(--lime)}
+.outlook .chapter-head>p{color:#c6d6ca}
+.outlook .overline{color:var(--lime)}
+.outlook ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#4e6b5c;border:1px solid #4e6b5c}
+.outlook li{background:var(--green);padding:28px;display:flex;gap:20px;font-size:16px;line-height:1.55}
+.outlook li b{font:500 28px/1 Archivo;color:var(--lime)}
+
+.appendix{display:none}
+.footer{padding:40px 0;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:1100px){
+  .layout{display:block}
+  .sidebar{display:none}
+  .layout .contents{display:block}
+  .toolbar .doc{display:none}
+  .contents ol{grid-template-columns:repeat(3,1fr)}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .themes,.grid3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .toolbar .doc,.size-switch,.pdf-label{display:none}
+  .cover-grid,.grid2,.foreword,.themes,.grid3,.outlook ol{grid-template-columns:1fr}
+  .cover-art{display:none}
+  .contents ol{grid-template-columns:1fr 1fr}
+  .chapter-head{display:block}.chapter-head>p{margin-top:16px}
+  .months{grid-template-columns:repeat(6,1fr)}
+  .kpi b{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pdf-hint{transition:none}}
+
+/* ================= PRINT ================= */
+@media print{
+  html{font-size:9.6pt}
+  html.a5{font-size:7.6pt}
+  body{background:#fff;font-size:1rem;line-height:1.5}
+  .layout{display:block}
+  .layout .contents{display:block}
+  .screen-only,.toolbar,.sidebar,.draft,.table-toggle,.chips,.pub-tools,.show-all,.pdf-hint,#tip,.footer{display:none!important}
+  .print-only{display:block}
+  .hl-panel.print-only{display:grid}
+  span.print-only{display:inline}
+  .wrap{max-width:none;padding:0}
+  a{text-decoration:none}
+
+  .cover{height:calc(var(--ph) - 1mm);break-after:page;display:flex;flex-direction:column}
+  .cover .wrap{padding:0 14mm;flex:1;display:flex;flex-direction:column}
+  html.a5 .cover .wrap{padding:0 10mm}
+  .cover-grid{flex:1;min-height:0;grid-template-columns:1fr;align-content:space-between}
+  .cover-text{padding:22mm 0 0}
+  html.a5 .cover-text{padding-top:14mm}
+  .cover .logo{width:13rem;margin-bottom:40mm}
+  html.a5 .cover .logo{margin-bottom:22mm}
+  .cover h1{font-size:6.6rem}
+  .cover-lead{font-size:1.7rem;max-width:none}
+  .cover-desc{font-size:1.05rem;max-width:34rem}
+  .cover-art{display:none}
+  .cover-draft{display:block;margin-top:2rem;font:700 .85rem Archivo;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+  .cover-bottom{font-size:.7rem}
+
+  .contents{background:#fff;break-after:page}
+  .contents h2{display:block;font-size:2.6rem;margin:0 0 2rem}
+  .contents ol{display:block;border-top:1px solid var(--green)}
+  .contents li a{border:0;border-bottom:1px solid #c9d3c6;padding:.8rem 0;font-size:1.15rem;height:auto}
+  .contents li b{font-size:1.15rem;width:2.4rem;color:var(--muted)}
+
+  .chapter{padding:0;break-before:page;background:#fff!important}
+  .chapter.no-break{break-before:auto;margin-top:2.4rem}
+  .chapter-head{display:block;margin-bottom:1.6rem}
+  .chapter-head h2{font-size:2.6rem}
+  .chapter-head>p{max-width:none;font-size:1rem;margin-top:.6rem}
+  .overline{font-size:.75rem;margin-bottom:.8rem}
+  .card,.chart{padding:1rem 1.2rem;border-color:#cfd7cb}
+  .grid2,.grid3{gap:1rem}
+  .note{font-size:.8rem}
+
+  .foreword{grid-template-columns:1fr 2.2fr;gap:6%}
+  .foreword-text p{font-size:1.05rem;line-height:1.65;margin-bottom:.9rem}
+  .foreword-text p:first-child{font-size:1.35rem}
+
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi{padding:1.1rem 1rem;break-inside:avoid}
+  .kpi b{font-size:3.4rem}
+  .kpi span{font-size:1rem}.kpi small{font-size:.85rem}
+
+  .months{display:none}
+  .hl-panel{grid-template-columns:1fr 1fr;gap:.8rem}
+  .hl{padding:.9rem 1rem;break-inside:avoid;gap:.35rem}
+  .hl h3{font-size:1.2rem}.hl p{font-size:.92rem}.hl-top{font-size:.7rem}
+
+  .themes{grid-template-columns:repeat(3,1fr);gap:.7rem}
+  html.a5 .themes{grid-template-columns:1fr 1fr}
+  .theme,.theme[hidden]{display:flex;padding:.9rem 1rem;gap:.5rem;break-inside:avoid}
+  .theme h3{font-size:1.15rem}.theme p{font-size:.9rem}
+  .theme-stats{font-size:.8rem;padding-top:.5rem}.theme-stats b{font-size:1.4rem}
+  .tag{font-size:.72rem}
+  .research-chart{margin-top:1rem}
+
+  .chart-head{margin-bottom:.9rem}
+  .chart-head h3{font-size:1.2rem}.chart-head p{font-size:.85rem}
+  .legend{font-size:.85rem;margin:-.3rem 0 .7rem}
+  .hbars{row-gap:.55rem;column-gap:.8rem}
+  .hbars .lab,.val{font-size:.9rem}
+  .bars{height:.95rem}
+  .cols{height:9rem}.col .v,.col-labels span{font-size:.9rem}
+  .data{font-size:.88rem;margin-top:.8rem}
+  .data th,.data td{padding:.3rem .4rem}
+  .data.print-table{display:table!important}
+
+  .inst li{font-size:.95rem;padding:.5rem 0}.inst li b{font-size:1.4rem}
+  .pubs,.pub-count{display:none}
+  .stat-list li{padding:.9rem}.stat-list b{font-size:2.4rem}.stat-list span{font-size:.9rem}
+  .events li{font-size:.95rem;padding:.45rem 0;grid-template-columns:3rem 1fr auto}
+  .balance{gap:2rem;margin-bottom:1rem}.balance b{font-size:2.2rem}.balance div{font-size:.9rem}
+
+  .outlook{background:#fff!important;color:var(--green)}
+  .outlook .chapter-head h2 span{color:#668173}
+  .outlook .chapter-head>p{color:var(--muted)}
+  .outlook .overline{color:#416454}
+  .outlook ol{background:#cfd7cb;border-color:#cfd7cb;grid-template-columns:1fr}
+  .outlook li{background:#fff;padding:.9rem 1rem;font-size:1.05rem}
+  .outlook li b{color:var(--s1);font-size:1.6rem}
+
+  .appendix{display:block;break-before:page}
+  .appendix h2{font-size:2.6rem;margin-bottom:1.4rem}
+  .appendix h3{font-size:1.3rem;margin:1.6rem 0 .6rem}
+  .pub-print{margin:0;padding-left:1.6rem;font-size:.82rem;line-height:1.4}
+  .pub-print li{margin-bottom:.3rem;break-inside:avoid}
+  .pub-print .ty{color:var(--muted)}
+
+  /* ---- landscape ---- */
+  html.land .cover-grid{grid-template-columns:58% 42%;align-content:stretch}
+  html.land .cover-text{padding-top:16mm}
+  html.land .cover .logo{margin-bottom:18mm}
+  html.land .cover h1{font-size:5.8rem}
+  html.land .cover-art{display:block;min-height:0}
+  html.land .shape{width:62%;height:auto;aspect-ratio:1;top:14%;left:4%}
+  html.land .year-disc{width:34%;height:auto;aspect-ratio:1;left:33%;top:38%;font-size:2.6rem}
+  html.land.a5 .cover-text{padding-top:9mm}
+  html.land.a5 .cover .logo{margin-bottom:9mm}
+  html.land.a5 .cover h1{font-size:5rem}
+  html.land .contents ol{column-count:2;column-gap:3rem;border-top:0}
+  html.land .contents li{break-inside:avoid}
+  html.land .contents li a{border-top:1px solid #c9d3c6;border-bottom:0}
+  html.land .chapter-head{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:end;margin-bottom:1.3rem}
+  html.land .chapter-head h2{font-size:2.4rem}
+  html.land .chapter-head>p{margin:0}
+  html.land .foreword{grid-template-columns:1fr 3fr}
+  html.land .foreword-text{column-count:2;column-gap:2.4rem}
+  html.land .foreword-text p:first-child{font-size:1.25rem}
+  html.land .kpis{grid-template-columns:repeat(4,1fr)}
+  html.land .grid2{grid-template-columns:1fr 1fr}
+  html.land .grid3{grid-template-columns:repeat(3,1fr)}
+  html.land .stat-list b{font-size:2rem}
+  html.land .hl-panel{grid-template-columns:repeat(4,1fr)}
+  html.land .themes{grid-template-columns:repeat(5,1fr);gap:.6rem}
+  html.land .theme{padding:.75rem .8rem}
+  html.land .theme h3{font-size:1.05rem}
+  html.land .theme p{font-size:.85rem}
+  html.land .research-chart{break-before:page;margin-top:0}
+  html.land .outlook ol{grid-template-columns:1fr 1fr}
+  html.land .pub-print{column-count:2;column-gap:2.4rem}
+  html.land .appendix .data{width:60%}
+  html.land .cols{height:7.5rem}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 200 50" fill="currentColor"><path d="M8.48002 13.4399H5.02002C5.02002 24.8199 11 25.3399 11 25.3399C11 25.3399 5.02002 25.8599 5.02002 37.2399H8.48002C8.48002 37.2399 8.28002 25.8399 15.56 25.8399V24.8199C8.08002 24.8399 8.48002 13.4399 8.48002 13.4399Z" /><path d="M8.28002 4.5H5.02002V8.54H8.28002V4.5Z" /><path d="M20.48 37.2599V13.4199H23.06L23.38 17.1799H23.7C24.36 16.0999 25.12 15.2399 25.96 14.6199C26.8 13.9999 27.72 13.5599 28.7 13.2799C29.68 12.9999 30.74 12.8799 31.84 12.8799C33.34 12.8799 34.68 13.1199 35.8 13.6199C36.94 14.1199 37.82 14.9199 38.44 16.0399C39.08 17.1599 39.4 18.6799 39.4 20.6199V37.2399H36.14V20.9399C36.14 19.8799 36 19.0199 35.74 18.3599C35.46 17.6999 35.1 17.1799 34.6 16.7999C34.12 16.4199 33.56 16.1599 32.9 15.9999C32.26 15.8399 31.54 15.7799 30.74 15.7799C29.54 15.7799 28.4 16.0799 27.32 16.6599C26.24 17.2399 25.38 18.0799 24.72 19.1799C24.06 20.2599 23.72 21.5999 23.72 23.1599V37.2399H20.48V37.2599Z" /><path d="M53.04 37.7398C51.96 37.7398 51.08 37.5398 50.44 37.1598C49.8 36.7598 49.34 36.2198 49.08 35.5198C48.82 34.8198 48.7 34.0598 48.7 33.2198V16.1998H45.48V13.4198H48.7L49.34 6.7998H51.96V13.4198H56.54V16.1998H51.96V32.6398C51.96 33.4598 52.08 34.0598 52.3 34.4598C52.52 34.8598 53.04 35.0398 53.82 35.0398H56.54V37.1198C56.24 37.2398 55.88 37.3598 55.48 37.4598C55.08 37.5598 54.66 37.6398 54.24 37.6798C53.8 37.7198 53.4 37.7398 53.04 37.7398Z" /><path d="M72.3203 37.7999C70.0603 37.7999 68.1403 37.3599 66.5603 36.4599C64.9803 35.5599 63.8003 34.1999 62.9803 32.3599C62.1603 30.5199 61.7603 28.1799 61.7603 25.3399C61.7603 22.4799 62.1603 20.1199 62.9803 18.2999C63.8003 16.4799 65.0003 15.1199 66.6003 14.2199C68.2003 13.3199 70.2003 12.8799 72.5803 12.8799C74.7803 12.8799 76.6403 13.3199 78.1203 14.1999C79.6203 15.0799 80.7403 16.3399 81.5203 17.9999C82.2803 19.6599 82.6803 21.6999 82.6803 24.1199V26.1999H65.1603C65.1603 28.2799 65.4403 29.9799 66.0203 31.3199C66.6003 32.6399 67.4203 33.5999 68.4803 34.1999C69.5603 34.7799 70.8803 35.0799 72.4403 35.0799C73.5803 35.0799 74.6003 34.9199 75.4603 34.6199C76.3203 34.3199 77.0203 33.8999 77.5803 33.3799C78.1403 32.8599 78.5603 32.2199 78.8803 31.4999C79.1803 30.7799 79.3403 30.0199 79.3403 29.2399H82.5203C82.5203 30.4199 82.3003 31.5199 81.8603 32.5599C81.4203 33.5999 80.7803 34.5199 79.9603 35.2999C79.1203 36.0799 78.0803 36.6999 76.8203 37.1399C75.5403 37.5799 74.0603 37.7999 72.3203 37.7999ZM65.1803 23.6199H79.3203C79.3203 22.1199 79.1403 20.8599 78.8003 19.8399C78.4603 18.8199 77.9803 18.0199 77.3803 17.3999C76.7803 16.7799 76.0603 16.3399 75.2203 16.0599C74.3803 15.7799 73.4603 15.6599 72.4403 15.6599C70.9603 15.6599 69.7003 15.9399 68.6403 16.4999C67.5803 17.0599 66.7803 17.9199 66.2203 19.0999C65.6403 20.2599 65.3003 21.7799 65.1803 23.6199Z" /><path d="M93.9801 45.5001C92.8401 45.5001 91.7601 45.2601 90.7801 44.7601C89.8001 44.2601 89.0201 43.5601 88.4401 42.6801C87.8601 41.7801 87.5801 40.7601 87.5801 39.5801C87.5801 38.2601 87.9401 37.1201 88.6401 36.1801C89.3401 35.2401 90.2401 34.5401 91.3401 34.1001C90.5601 33.7601 89.9601 33.2601 89.5201 32.6001C89.1001 31.9401 88.8801 31.2201 88.8801 30.4201C88.8801 29.4001 89.2601 28.5201 90.0201 27.7801C90.7801 27.0401 91.7001 26.5601 92.7801 26.3001C91.7801 25.6401 91.0001 24.8001 90.4001 23.7601C89.8201 22.7401 89.5201 21.6401 89.5201 20.4601C89.5201 18.9801 89.8601 17.6801 90.5601 16.5401C91.2601 15.4001 92.3001 14.5201 93.7001 13.8601C95.1001 13.2201 96.8601 12.8801 98.9801 12.8801C99.9801 12.8801 100.9 12.9601 101.76 13.1001C102.62 13.2601 103.4 13.4801 104.1 13.7801C105.16 13.3801 105.98 12.8201 106.54 12.0801C107.12 11.3401 107.5 10.5201 107.68 9.62012H110.94C110.9 10.4601 110.7 11.2801 110.3 12.0601C109.9 12.8401 109.36 13.5001 108.66 14.0601C107.96 14.6001 107.14 14.9601 106.16 15.1001C106.94 15.8201 107.52 16.6401 107.88 17.5401C108.24 18.4401 108.42 19.4201 108.42 20.4401C108.42 21.8601 108.08 23.1401 107.4 24.2601C106.72 25.4001 105.7 26.3001 104.32 26.9601C102.94 27.6201 101.18 27.9601 99.0401 27.9601H95.2801C94.3801 27.9601 93.6401 28.1401 93.0601 28.4801C92.4801 28.8201 92.2001 29.4001 92.2001 30.2201C92.2001 30.9201 92.5001 31.4601 93.1001 31.8601C93.7001 32.2601 94.4601 32.4401 95.3601 32.4401H104.68C106.44 32.4401 107.86 33.0201 108.96 34.2001C110.06 35.3801 110.62 36.8601 110.62 38.6401C110.62 39.9001 110.3 41.0601 109.66 42.1001C109.02 43.1401 108.16 43.9601 107.06 44.5601C105.96 45.1601 104.66 45.4601 103.18 45.4601H93.9801V45.5001ZM94.7001 42.9201H103.16C103.94 42.9201 104.66 42.7601 105.28 42.4201C105.92 42.0801 106.42 41.6201 106.8 41.0401C107.18 40.4601 107.36 39.8201 107.36 39.1601C107.36 38.0201 107.02 37.1001 106.36 36.4001C105.7 35.7001 104.86 35.3601 103.86 35.3601H94.6601C93.6401 35.3601 92.7401 35.7401 91.9801 36.4601C91.2201 37.2001 90.8401 38.1001 90.8401 39.1601C90.8401 40.3001 91.2001 41.2201 91.9401 41.9001C92.7401 42.5801 93.6401 42.9201 94.7001 42.9201ZM99.0001 25.3801C101.12 25.3801 102.68 24.9401 103.68 24.0401C104.7 23.1401 105.2 21.9401 105.2 20.4401C105.2 18.9001 104.7 17.6801 103.68 16.8001C102.66 15.9001 101.1 15.4601 99.0001 15.4601C96.9401 15.4601 95.4001 15.9001 94.3801 16.8001C93.3601 17.7001 92.8401 18.9001 92.8401 20.4401C92.8401 21.3801 93.0601 22.2201 93.5201 22.9801C93.9801 23.7401 94.6601 24.3201 95.5801 24.7401C96.5001 25.1801 97.6401 25.3801 99.0001 25.3801Z" /><path d="M116.62 37.2599V13.4199H119.24L119.52 17.3999H119.84C120.06 16.6799 120.36 15.9599 120.8 15.2799C121.22 14.5799 121.8 14.0199 122.52 13.5599C123.24 13.0999 124.16 12.8799 125.28 12.8799C125.7 12.8799 126.1 12.9199 126.46 12.9999C126.82 13.0799 127.1 13.1399 127.28 13.1999V16.1999H125.88C124.82 16.1999 123.92 16.3799 123.16 16.7599C122.4 17.1399 121.78 17.6799 121.3 18.3599C120.82 19.0599 120.46 19.8399 120.24 20.7399C120.02 21.6399 119.9 22.5599 119.9 23.5199V37.2399H116.62V37.2599Z" /><path d="M141.98 37.7999C139.72 37.7999 137.8 37.3599 136.22 36.4599C134.64 35.5599 133.46 34.1999 132.64 32.3599C131.82 30.5199 131.42 28.1799 131.42 25.3399C131.42 22.4799 131.82 20.1199 132.64 18.2999C133.46 16.4799 134.66 15.1199 136.26 14.2199C137.86 13.3199 139.86 12.8799 142.24 12.8799C144.44 12.8799 146.3 13.3199 147.78 14.1999C149.28 15.0799 150.4 16.3399 151.18 17.9999C151.94 19.6599 152.34 21.6999 152.34 24.1199V26.1999H134.82C134.82 28.2799 135.1 29.9799 135.68 31.3199C136.26 32.6399 137.08 33.5999 138.14 34.1999C139.22 34.7799 140.54 35.0799 142.1 35.0799C143.24 35.0799 144.26 34.9199 145.12 34.6199C145.98 34.3199 146.68 33.8999 147.24 33.3799C147.8 32.8599 148.22 32.2199 148.54 31.4999C148.84 30.7799 149 30.0199 149 29.2399H152.18C152.18 30.4199 151.96 31.5199 151.52 32.5599C151.08 33.5999 150.44 34.5199 149.62 35.2999C148.78 36.0799 147.74 36.6999 146.48 37.1399C145.2 37.5799 143.7 37.7999 141.98 37.7999ZM134.82 23.6199H148.96C148.96 22.1199 148.78 20.8599 148.44 19.8399C148.1 18.8199 147.62 18.0199 147.02 17.3999C146.42 16.7799 145.7 16.3399 144.86 16.0599C144.02 15.7799 143.1 15.6599 142.08 15.6599C140.6 15.6599 139.34 15.9399 138.28 16.4999C137.22 17.0599 136.42 17.9199 135.86 19.0999C135.28 20.2599 134.94 21.7799 134.82 23.6199Z" /><path d="M165.48 37.7999C164.54 37.7999 163.62 37.6799 162.72 37.4599C161.82 37.2399 161 36.8799 160.3 36.3799C159.6 35.8799 159.02 35.2199 158.6 34.3599C158.18 33.5199 157.96 32.4799 157.96 31.2399C157.96 29.5999 158.36 28.2799 159.16 27.2399C159.96 26.1999 161.08 25.3799 162.54 24.7999C164 24.2199 165.7 23.8199 167.68 23.5999C169.66 23.3799 171.8 23.2799 174.14 23.2799V20.2399C174.14 19.2799 173.96 18.4599 173.62 17.7799C173.28 17.0999 172.66 16.5799 171.8 16.1999C170.94 15.8199 169.72 15.6399 168.16 15.6399C166.64 15.6399 165.46 15.8399 164.58 16.2199C163.7 16.6199 163.1 17.1199 162.74 17.7399C162.4 18.3599 162.22 19.0399 162.22 19.7999V20.5199H159.1C159.06 20.3599 159.06 20.2199 159.06 20.0599C159.06 19.8999 159.06 19.7199 159.06 19.5199C159.06 18.0199 159.46 16.7799 160.24 15.7999C161.02 14.8399 162.14 14.0999 163.6 13.6199C165.04 13.1399 166.7 12.8999 168.58 12.8999C170.48 12.8999 172.08 13.1799 173.38 13.7399C174.68 14.2999 175.68 15.0999 176.36 16.1199C177.06 17.1399 177.4 18.3799 177.4 19.8399V33.5199C177.4 34.0999 177.52 34.4999 177.74 34.7199C177.96 34.9399 178.28 35.0599 178.66 35.0599H180.56V37.1399C180.1 37.3199 179.64 37.4799 179.14 37.5999C178.64 37.7199 178.12 37.7799 177.58 37.7799C176.8 37.7799 176.16 37.6199 175.7 37.2799C175.24 36.9399 174.9 36.4799 174.7 35.8799C174.5 35.2799 174.38 34.6199 174.32 33.8799H174C173.42 34.6999 172.7 35.3999 171.8 35.9799C170.9 36.5599 169.94 37.0199 168.88 37.3399C167.82 37.6399 166.7 37.7999 165.48 37.7999ZM166.16 35.0399C167.16 35.0399 168.12 34.8799 169.06 34.5399C170 34.1999 170.84 33.7399 171.6 33.1599C172.36 32.5799 172.96 31.8599 173.44 31.0599C173.9 30.2399 174.14 29.3399 174.14 28.3399V25.8999C171.34 25.8999 168.98 26.0599 167.1 26.3599C165.22 26.6599 163.8 27.1999 162.84 27.9399C161.88 28.6999 161.42 29.7599 161.42 31.1199C161.42 32.0199 161.62 32.7799 162.04 33.3599C162.44 33.9399 163.02 34.3799 163.74 34.6599C164.44 34.8999 165.26 35.0399 166.16 35.0399Z" /><path d="M191.48 37.7398C190.4 37.7398 189.52 37.5398 188.88 37.1598C188.24 36.7598 187.78 36.2198 187.52 35.5198C187.26 34.8198 187.14 34.0598 187.14 33.2198V16.1998H183.92V13.4198H187.14L187.78 6.7998H190.4V13.4198H194.98V16.1998H190.4V32.6398C190.4 33.4598 190.52 34.0598 190.74 34.4598C190.96 34.8598 191.48 35.0398 192.26 35.0398H194.98V37.1198C194.68 37.2398 194.32 37.3598 193.92 37.4598C193.52 37.5598 193.1 37.6398 192.68 37.6798C192.24 37.7198 191.84 37.7398 191.48 37.7398Z" /></symbol></svg>
+
+<header class="toolbar">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 200 50" role="img" aria-label="Integreat"><use href="#logo"/></svg>
+    <div class="doc">Annual report<br><span data-year></span></div>
+    <div class="pdf">
+      <span class="pdf-label">PDF</span>
+      <div class="size-switch" role="group" aria-label="PDF page size">
+        <button type="button" data-size="A4" aria-pressed="true">A4</button>
+        <button type="button" data-size="A5" aria-pressed="false">A5</button>
+      </div>
+      <div class="size-switch" role="group" aria-label="PDF orientation">
+        <button type="button" data-orient="landscape" aria-pressed="true"><svg class="or" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="4" width="13" height="8" rx="1"/></svg>Landscape</button>
+        <button type="button" data-orient="portrait" aria-pressed="false"><svg class="or" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1.5" width="8" height="13" rx="1"/></svg>Portrait</button>
+      </div>
+      <button type="button" class="pdf-button" id="pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        Download PDF
+      </button>
+    </div>
+  </div>
+  <div class="pdf-hint" id="pdf-hint" role="status">In the print window, choose <b>Save as PDF</b> as the destination. Turn off "Headers and footers" for a clean result.</div>
+</header>
+<div class="draft" id="draft">Draft mockup · all figures and texts are placeholders, not Integreat's real 2026 results</div>
+
+<div class="layout">
+<aside class="sidebar" aria-label="Report sections">
+  <p class="overline">Contents</p>
+  <nav><ol id="nav"></ol></nav>
+  <a class="side-top" href="#top"><b>↑</b>Cover</a>
+</aside>
+<div>
+<main>
+<section class="cover" id="top">
+  <div class="wrap">
+    <div class="cover-grid">
+      <div class="cover-text">
+        <svg class="logo" viewBox="0 0 200 50" role="img" aria-label="Integreat"><use href="#logo"/></svg>
+        <p class="overline light">The Norwegian Centre for Knowledge-driven Machine Learning</p>
+        <h1>Annual report<br><span data-year></span><span class="period">.</span></h1>
+        <p class="cover-lead">Integrating data and domain knowledge to advance the foundations of machine learning.</p>
+        <p class="cover-desc">A Centre of Excellence funded by the Research Council of Norway. This report covers the centre's research, people, results and accounts for the year.</p>
+        <p class="cover-draft" id="cover-draft">Draft · placeholder figures</p>
+      </div>
+      <div class="cover-art" aria-hidden="true">
+        <div class="shape sh1"></div><div class="shape sh2"></div><div class="shape sh3"></div>
+        <div class="year-disc" data-year></div>
+        <div class="cover-labels"><span>STATISTICS</span><span>LOGIC</span><span>MACHINE LEARNING</span></div>
+      </div>
+    </div>
+    <div class="cover-bottom"><span>INTEGREAT · ANNUAL REPORT</span><span>WWW.INTEGREAT.NO</span></div>
+  </div>
+</section>
+
+<section class="contents" aria-labelledby="toc-h">
+  <div class="wrap">
+    <h2 id="toc-h">Contents</h2>
+    <ol id="toc"></ol>
+  </div>
+</section>
+
+<section class="chapter" id="foreword" data-title="Foreword">
+  <div class="wrap">
+    <p class="overline">01 / Foreword from the director</p>
+    <div class="foreword">
+      <div class="foreword-photo" aria-hidden="true">PHOTO PLACEHOLDER</div>
+      <div class="foreword-text">
+        <div id="foreword-text"></div>
+        <p class="signature" id="signature"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter alt" id="numbers" data-title="The year in numbers" data-short="Numbers">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div><p class="overline">02 / The year in numbers</p><h2><span data-year></span> at a glance.<br><span>Growth across the centre.</span></h2></div>
+      <p>Key figures at 31 December, with the change from the previous year.<span class="screen-only"> Select a figure to go to its chapter.</span></p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
+
+<section class="chapter" id="highlights" data-title="Highlights of the year" data-short="Highlights">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div><p class="overline">03 / Highlights</p><h2>Highlights of the year.<br><span>Month by month.</span></h2></div>
+      <p><span class="screen-only">Select a month to see what happened. Months with a dot have highlights.</span><span class="print-only">The main events and results of the year.</span></p>
+    </div>
+    <div class="months" id="months" role="group" aria-label="Months"></div>
+    <div class="hl-panel screen-only" id="hl-panel" aria-live="polite"></div>
+    <div class="hl-panel print-only" id="hl-print"></div>
+    <button type="button" class="show-all screen-only" id="hl-all">Show all highlights</button>
+  </div>
+</section>
+
+<section class="chapter alt" id="research" data-title="Research">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div><p class="overline">04 / Research</p><h2>Four objectives.<br><span>Nine research themes.</span></h2></div>
+      <p>Progress in each research theme.<span class="screen-only"> Filter by objective.</span> Links between objectives and themes are illustrative.</p>
+    </div>
+    <div class="chips" id="obj-chips" role="group" aria-label="Filter themes by objective"><span>OBJECTIVE</span></div>
+    <div class="themes" id="themes"></div>
+    <div class="research-chart grid2">
+      <figure class="chart" id="c-theme"></figure>
+      <figure class="chart" id="c-projects"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="people" data-title="People">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div><p class="overline">05 / People</p><h2>A growing community.<br><span>Across three institutions.</span></h2></div>
+      <p>Headcount at year end, by role and gender, and how the centre has grown since it started.</p>
+    </div>
+    <div class="grid2">
+      <figure class="chart" id="c-roles"></figure>
+      <div style="display:grid;gap:24px;align-content:start">
+        <figure class="chart" id="c-headcount"></figure>
+        <div class="card">
+          <h3 style="font-size:20px;letter-spacing:-.03em;margin-bottom:8px">Institutions</h3>
+          <ul class="inst" id="inst"></ul>
+          <p class="note">Partner list to be confirmed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter alt" id="publications" data-title="Publications">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div><p class="overline">06 / Publications</p><h2>Results, published.<br><span>Open to all.</span></h2></div>
+      <p>Scientific output by year and type.<span class="screen-only"> Search the publication list, or select a bar in the research chapter to filter by theme.</span></p>
+    </div>
+    <div class="grid2">
+      <figure class="chart" id="c-pubyear"></figure>
+      <figure class="chart" id="c-pubtype"></figure>
+    </div>
+    <div class="pub-tools">
+      <label class="search"><span aria-hidden="true">⌕</span><span class="sr">Search publications</span><input id="pub-q" type="search" placeholder="Search title, author or venue"></label>
+      <label><span class="sr">Theme</span><select id="pub-theme"><option value="">All themes</option></select></label>
+      <label><span class="sr">Type</span><select id="pub-type"><option value="">All types</option></select></label>
+    </div>
+    <p class="pub-count" id="pub-count" aria-live="polite"></p>
+    <ul class="pubs" id="pubs"></ul>
+    <button type="button" class="show-all" id="pub-more">Show all</button>
+    <p class="note print-only">The full list of publications is in the appendix.</p>
+  </div>
+</section>
+
+<section class="chapter" id="training" data-title="Training and outreach" data-short="Outreach">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div><p class="overline">07 / Training and outreach</p><h2>Training the next generation.<br><span>Sharing with society.</span></h2></div>
+      <p>Researcher training, teaching, events and public outreach during the year.</p>
+    </div>
+    <div class="grid3">
+      <div><h3 style="font-size:20px;letter-spacing:-.03em;margin-bottom:14px">Training</h3><ul class="stat-list" id="training-list"></ul></div>
+      <div id="outreach"><h3 style="font-size:20px;letter-spacing:-.03em;margin-bottom:14px">Outreach</h3><ul class="stat-list" id="outreach-list"></ul></div>
+      <div><h3 style="font-size:20px;letter-spacing:-.03em;margin-bottom:14px">Selected events</h3><ul class="events" id="events"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter alt" id="finances" data-title="Finances">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div><p class="overline">08 / Finances</p><h2>Accounts for the year.<br><span>Income and costs.</span></h2></div>
+      <p>All amounts in thousand NOK (kNOK). Income and costs balance.</p>
+    </div>
+    <div class="balance" id="balance"></div>
+    <div class="grid2">
+      <figure class="chart" id="c-income"></figure>
+      <figure class="chart" id="c-costs"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chapter outlook" id="outlook" data-title="Outlook">
+  <div class="wrap">
+    <div class="chapter-head">
+      <div><p class="overline">09 / Outlook</p><h2>Looking ahead.<br><span>Priorities for <span data-next-year></span>.</span></h2></div>
+      <p>The centre's main priorities for the coming year.</p>
+    </div>
+    <ol id="outlook-list"></ol>
+  </div>
+</section>
+
+<section class="appendix" id="appendix" data-title="Appendix" aria-label="Appendix">
+  <h2>Appendix</h2>
+  <h3>A. Key figures</h3>
+  <table class="data print-table" id="app-kpis"></table>
+  <h3>B. Publications <span data-year></span></h3>
+  <ol class="pub-print" id="app-pubs"></ol>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><span>Integreat · The Norwegian Centre for Knowledge-driven Machine Learning</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</div>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const R = window.REPORT;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = (n, d = 0) => n.toLocaleString("en-GB", {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/,/g, "\u202f");
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+$$("[data-year]").forEach(e => e.textContent = R.year);
+$$("[data-next-year]").forEach(e => e.textContent = R.year + 1);
+if (!R.placeholder) { $("#draft").remove(); $("#cover-draft").remove(); }
+
+/* ---------- contents + nav ---------- */
+const chapters = $$("section.chapter");
+$("#toc").innerHTML = chapters.map((c, i) =>
+  `<li><a href="#${c.id}"><b>${String(i + 1).padStart(2, "0")}</b>${esc(c.dataset.title)}</a></li>`).join("") +
+  `<li class="print-only"><a href="#appendix"><b>A</b>Appendix: key figures and publications</a></li>`;
+$("#nav").innerHTML = chapters.map((c, i) =>
+  `<li><a href="#${c.id}"><b>${String(i + 1).padStart(2, "0")}</b>${esc(c.dataset.title)}</a></li>`).join("");
+const navLinks = $$("#nav a");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("current", a.hash === "#" + e.target.id));
+}), {rootMargin: "-40% 0px -55% 0px"});
+chapters.forEach(c => io.observe(c));
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(el, x, y) {
+  tip.innerHTML = el.dataset.tip; tip.classList.add("on");
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(innerWidth - w - 8, Math.max(8, x + 14)) + "px";
+  tip.style.top = (y - h - 12 < 8 ? y + 18 : y - h - 12) + "px";
+}
+document.addEventListener("pointermove", e => {
+  const t = e.target.closest("[data-tip]");
+  t ? showTip(t, e.clientX, e.clientY) : tip.classList.remove("on");
+});
+document.addEventListener("focusin", e => {
+  const t = e.target.closest("[data-tip]");
+  if (t) { const r = t.getBoundingClientRect(); showTip(t, r.left + r.width / 2, r.top); }
+});
+document.addEventListener("focusout", () => tip.classList.remove("on"));
+
+/* ---------- chart helpers ---------- */
+function chartShell(fig, title, sub, tableHtml, opts = {}) {
+  const id = fig.id + "-table";
+  fig.innerHTML = `<div class="chart-head"><div><h3>${esc(title)}</h3>${sub || opts.hint ? `<p>${esc(sub || "")}${opts.hint ? `<span class="screen-only"> ${esc(opts.hint)}</span>` : ""}</p>` : ""}</div>
+    <button type="button" class="table-toggle" aria-pressed="${opts.tableOpen ? "true" : "false"}" aria-controls="${id}">Table</button></div>
+    ${opts.legend || ""}<div class="plot"></div>
+    <table class="data${opts.printTable ? " print-table" : ""}" id="${id}" ${opts.tableOpen ? "" : "hidden"}>${tableHtml}</table>`;
+  const btn = $(".table-toggle", fig), tbl = $("table", fig);
+  btn.onclick = () => { const on = tbl.hidden; tbl.hidden = !on; btn.setAttribute("aria-pressed", on); };
+  return $(".plot", fig);
+}
+function tableOf(head, rows, foot) {
+  return `<thead><tr>${head.map((h, i) => `<th${i ? ' class="n"' : ""}>${esc(h)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+    ${foot ? `<tfoot><tr>${foot.map((c, i) => `<td${i ? ' class="n"' : ""}>${esc(c)}</td>`).join("")}</tr></tfoot>` : ""}`;
+}
+// Horizontal bars, one series. rows: {label, value, key?}
+function hbars(plot, rows, {unit = "", share = false, onPick, max} = {}) {
+  const total = rows.reduce((s, r) => s + r.value, 0);
+  const m = max || Math.max(...rows.map(r => r.value));
+  plot.className = "plot hbars" + (onPick ? " clickable" : "");
+  plot.innerHTML = rows.map((r, i) => {
+    const pct = share ? ` <small>${Math.round(r.value / total * 100)}%</small>` : "";
+    const tipTxt = `<b>${esc(r.label)}</b>${fmt(r.value)}${unit ? " " + unit : ""}${share ? ` · ${Math.round(r.value / total * 100)}% of total` : ""}${onPick ? "<br>Select to filter publications" : ""}`;
+    return `<div class="row">
+      <span class="lab">${esc(r.label)}</span>
+      <span class="track${onPick ? " row-hit" : ""}" data-tip="${esc(tipTxt)}" ${onPick ? `data-i="${i}" tabindex="0" role="button" aria-label="${esc(r.label)}: ${fmt(r.value)} ${unit}. Show these publications"` : ""}><span class="bars" style="width:${r.value / m * 100 * 0.82}%"><span class="seg" style="flex:1"></span></span><span class="val tnum">${fmt(r.value)}${pct}</span></span>
+    </div>`;
+  }).join("");
+  if (onPick) {
+    const pick = e => { const t = e.target.closest("[data-i]"); if (t) onPick(rows[+t.dataset.i]); };
+    plot.addEventListener("click", pick);
+    plot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } });
+  }
+}
+// Horizontal stacked bars. keys: [{key,label,color}]
+function stacked(plot, rows, keys) {
+  const m = Math.max(...rows.map(r => keys.reduce((s, k) => s + r[k.key], 0)));
+  plot.className = "plot hbars";
+  plot.innerHTML = rows.map(r => {
+    const tot = keys.reduce((s, k) => s + r[k.key], 0);
+    const tipTxt = `<b>${esc(r.role)}</b>${keys.map(k => `${k.label}: ${r[k.key]} (${Math.round(r[k.key] / tot * 100)}%)`).join("<br>")}<br>Total: ${tot}`;
+    return `<div class="row"><span class="lab">${esc(r.role)}</span>
+      <span class="track" data-tip="${esc(tipTxt)}"><span class="bars" style="width:${tot / m * 100 * 0.82}%">${keys.map(k =>
+        `<span class="seg" style="flex:${r[k.key]};background:${k.color}"></span>`).join("")}</span>
+      <span class="val tnum">${tot} <small>${Math.round(r[keys[0].key] / tot * 100)}% ${keys[0].label.toLowerCase()}</small></span></span></div>`;
+  }).join("");
+}
+// Columns over years, last one highlighted.
+function columns(plot, rows, unit) {
+  const m = Math.max(...rows.map(r => r.value));
+  plot.className = "plot";
+  plot.innerHTML = `<div class="cols">${rows.map((r, i) => {
+      const hi = i === rows.length - 1, prev = rows[i - 1];
+      const ch = prev ? ` · ${r.value >= prev.value ? "+" : ""}${Math.round((r.value / prev.value - 1) * 100)}% from ${prev.year}` : "";
+      return `<div class="col${hi ? " hi" : ""}" data-tip="${esc(`<b>${r.year}</b>${fmt(r.value)} ${unit}${ch}`)}"><span class="v tnum">${fmt(r.value)}</span><span class="bar" style="height:${r.value / m * 82}%"></span></div>`;
+    }).join("")}</div>
+    <div class="col-labels">${rows.map((r, i) => `<span class="${i === rows.length - 1 ? "hi" : ""}">${r.year}</span>`).join("")}</div>`;
+}
+
+/* ---------- foreword ---------- */
+$("#foreword-text").innerHTML = R.foreword.paragraphs.map(p => `<p>${esc(p)}</p>`).join("");
+$("#signature").textContent = R.foreword.signature;
+
+/* ---------- key figures ---------- */
+$("#kpis").innerHTML = R.kpis.map(k => {
+  const d = k.decimals || 0, diff = k.value - k.prev;
+  return `<a class="kpi" href="#${k.target}"><b class="tnum" data-count="${k.value}" data-dec="${d}">${fmt(k.value, d)}</b>
+    <span>${esc(k.label)}</span><small><i>${diff >= 0 ? "+" : "−"}${fmt(Math.abs(diff), d)}</i> from ${R.year - 1}</small></a>`;
+}).join("");
+const counters = $$("[data-count]");
+function finishCounts() { counters.forEach(c => { c.dataset.done = 1; c.textContent = fmt(+c.dataset.count, +c.dataset.dec); }); }
+if (!reduced && "IntersectionObserver" in window) {
+  const co = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    co.disconnect();
+    const t0 = performance.now();
+    (function step(t) {
+      const p = Math.min(1, (t - t0) / 1100), ease = 1 - Math.pow(1 - p, 3);
+      counters.forEach(c => { if (!c.dataset.done) c.textContent = fmt(+c.dataset.count * ease, +c.dataset.dec); });
+      if (p < 1) requestAnimationFrame(step); else finishCounts();
+    })(t0);
+  }, {threshold: .3});
+  co.observe($("#kpis"));
+}
+
+/* ---------- highlights ---------- */
+const byMonth = MONTHS.map((_, i) => R.highlights.filter(h => h.month === i));
+let month = byMonth.findIndex(l => l.length);
+const hlCard = h => `<article class="hl"><div class="hl-top"><span>${MONTHS[h.month]} ${R.year}</span><span class="hl-type">${esc(h.type)}</span></div><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></article>`;
+function drawMonths() {
+  $("#months").innerHTML = MONTHS.map((m, i) => {
+    const n = byMonth[i].length;
+    return `<button type="button" class="month${n ? "" : " none"}" data-m="${i}" aria-pressed="${i === month}" ${n ? "" : "disabled"} aria-label="${m}: ${n} highlight${n === 1 ? "" : "s"}">${m}<i></i></button>`;
+  }).join("");
+  $("#hl-panel").innerHTML = (month < 0 ? R.highlights : byMonth[month]).map(hlCard).join("");
+  $("#hl-all").textContent = month < 0 ? "Show one month at a time" : "Show all highlights";
+}
+$("#months").onclick = e => { const b = e.target.closest("button:not([disabled])"); if (b) { month = +b.dataset.m; drawMonths(); } };
+$("#hl-all").onclick = () => { month = month < 0 ? byMonth.findIndex(l => l.length) : -1; drawMonths(); };
+drawMonths();
+$("#hl-print").innerHTML = R.highlights.map(hlCard).join("");
+
+/* ---------- research ---------- */
+const objName = Object.fromEntries(R.objectives.map(o => [o.id, o.name]));
+const objShort = {acc: "Accurate", sus: "Sustainable", fair: "Trustworthy", unc: "Uncertainty"};
+$("#obj-chips").insertAdjacentHTML("beforeend", [["", "All"], ...R.objectives.map(o => [o.id, objShort[o.id] || o.name])]
+  .map(([id, n]) => `<button type="button" class="chip" data-o="${id}" aria-pressed="${id === ""}">${esc(n)}</button>`).join(""));
+$("#themes").innerHTML = R.themes.map(t => `<article class="theme" data-obj="${t.obj.join(" ")}">
+  <div class="theme-top"><span class="rt">${t.id}</span></div>
+  <h3>${esc(t.name)}</h3><p>${esc(t.highlight)}</p>
+  <div class="tags">${t.obj.map(o => `<span class="tag" title="${esc(objName[o])}">${esc(objShort[o])}</span>`).join("")}</div>
+  <div class="theme-stats"><span><b class="tnum">${t.pubs}</b>publications</span><span><b class="tnum">${t.projects}</b>projects</span></div></article>`).join("");
+$("#obj-chips").onclick = e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  $$(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  $$(".theme").forEach(t => t.hidden = !!b.dataset.o && !t.dataset.obj.split(" ").includes(b.dataset.o));
+};
+const themeRows = R.themes.map(t => ({label: `${t.id} ${t.name}`, value: t.pubs, key: t.id}));
+hbars(chartShell($("#c-theme"), "Publications by research theme", "By primary theme.",
+  tableOf(["Theme", "Publications"], themeRows.map(r => [r.label, r.value])), {hint: "Select a bar to list its publications."}), themeRows,
+  {unit: "publications", onPick: r => { $("#pub-theme").value = r.key; pubShowAll = true; drawPubs(); $("#publications").scrollIntoView({behavior: reduced ? "auto" : "smooth"}); }});
+const projRows = R.themes.map(t => ({label: `${t.id} ${t.name}`, value: t.projects}));
+hbars(chartShell($("#c-projects"), "Research projects by theme", `${R.themes.reduce((s, t) => s + t.projects, 0)} projects in total.`,
+  tableOf(["Theme", "Projects"], projRows.map(r => [r.label, r.value]))), projRows, {unit: "projects"});
+
+/* ---------- people ---------- */
+const P = R.people;
+const gKeys = [{key: "women", label: "Women", color: "var(--s2)"}, {key: "men", label: "Men", color: "var(--s1)"}];
+const tw = P.byRole.reduce((s, r) => s + r.women, 0), tm = P.byRole.reduce((s, r) => s + r.men, 0);
+stacked(chartShell($("#c-roles"), "People by role and gender", `${tw + tm} people at year end, ${Math.round(tw / (tw + tm) * 100)}% women.`,
+  tableOf(["Role", "Women", "Men", "Total"], P.byRole.map(r => [r.role, r.women, r.men, r.women + r.men]), ["Total", tw, tm, tw + tm]),
+  {legend: `<div class="legend">${gKeys.map(k => `<span><i style="background:${k.color}"></i>${k.label}</span>`).join("")}</div>`}),
+  P.byRole, gKeys);
+columns(chartShell($("#c-headcount"), "Headcount since the start", "People at year end.",
+  tableOf(["Year", "People"], P.trend.map(r => [r.year, r.value]))), P.trend, "people");
+$("#inst").innerHTML = P.institutions.map(i => `<li><span>${esc(i.name)}</span><b class="tnum">${i.people}</b></li>`).join("");
+
+/* ---------- publications ---------- */
+const PB = R.publications;
+columns(chartShell($("#c-pubyear"), "Publications per year", "Peer-reviewed and other scientific publications.",
+  tableOf(["Year", "Publications"], PB.perYear.map(r => [r.year, r.value]))), PB.perYear, "publications");
+const typeRows = PB.byType.map(t => ({label: t.type, value: t.value}));
+hbars(chartShell($("#c-pubtype"), `Publications by type, ${R.year}`, null,
+  tableOf(["Type", "Publications"], typeRows.map(r => [r.label, r.value]))), typeRows, {unit: "publications", share: true});
+
+// Placeholder publication list, generated to match the counts by theme and by type.
+const topics = {
+  RT1: ["informative priors", "post-Bayesian inference", "latent structure models", "model ensembles"],
+  RT2: ["knowledge graphs", "ontology-guided learning", "logical constraints", "structured data"],
+  RT3: ["variational inference", "scalable MCMC", "approximate likelihoods", "efficient algorithms"],
+  RT4: ["multi-source data", "differential equations and data", "knowledge integration", "hybrid models"],
+  RT5: ["transfer across tasks", "pre-trained representations", "few-shot learning", "domain adaptation"],
+  RT6: ["causal discovery", "interventions", "robust generalisation", "causal inference"],
+  RT7: ["large language models", "ethical reasoning benchmarks", "bias in language models", "text and knowledge"],
+  RT8: ["explainable AI", "fairness measures", "model explanations", "algorithmic decisions"],
+  RT9: ["AI ethics", "moral judgement", "responsible machine learning", "values in design"]
+};
+const venues = {"Journal articles": "Journal name", "Conference papers": "Conference name", "Book chapters": "Book title", "Other": "Report or dataset"};
+// Types are dealt from a pool with exactly the counts in byType, spread across themes.
+const typePool = PB.byType.flatMap(t => Array(t.value).fill(t.type));
+const stride = [41, 43, 47, 53].find(s => gcd(s, typePool.length) === 1) || 1;
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+const pubs = [];
+let n = 0;
+R.themes.forEach(t => { for (let i = 0; i < t.pubs; i++) {
+  const type = typePool[(n * stride) % typePool.length];
+  const topic = topics[t.id] ? topics[t.id][i % 4] : t.name;
+  pubs.push({theme: t.id, type, title: `${topic[0].toUpperCase() + topic.slice(1)}: placeholder publication ${n + 1}`,
+    authors: `${"ABCDEFGHJKLMNPRST"[n % 17]}. Author, ${"KLMNPRSTABCDEFGH"[(n * 3) % 16]}. Author et al.`, venue: `${venues[type] || "Venue"} (placeholder), ${R.year}`});
+  n++;
+}});
+$("#pub-theme").insertAdjacentHTML("beforeend", R.themes.map(t => `<option value="${t.id}">${t.id} ${esc(t.name)}</option>`).join(""));
+$("#pub-type").insertAdjacentHTML("beforeend", PB.byType.map(t => `<option>${esc(t.type)}</option>`).join(""));
+let pubShowAll = false;
+const pubLi = p => `<li><span class="t">${esc(p.title)}</span><span class="m">${esc(p.authors)} · ${esc(p.venue)}</span><span class="k"><span>${p.theme}</span><span>${esc(p.type.replace(/s$/, ""))}</span></span></li>`;
+function drawPubs() {
+  const q = $("#pub-q").value.trim().toLowerCase(), th = $("#pub-theme").value, ty = $("#pub-type").value;
+  const list = pubs.filter(p => (!th || p.theme === th) && (!ty || p.type === ty) &&
+    (!q || (p.title + " " + p.authors + " " + p.venue).toLowerCase().includes(q)));
+  const shown = pubShowAll ? list : list.slice(0, 8);
+  $("#pubs").innerHTML = shown.length ? shown.map(pubLi).join("") : `<li class="empty">No publications match. Try a broader search.</li>`;
+  $("#pub-count").textContent = `${list.length} of ${pubs.length} publications${shown.length < list.length ? `, showing the first ${shown.length}` : ""}`;
+  $("#pub-more").hidden = list.length <= 8;
+  $("#pub-more").textContent = pubShowAll ? "Show fewer" : `Show all ${list.length}`;
+}
+["input", "change"].forEach(ev => $(".pub-tools").addEventListener(ev, drawPubs));
+$("#pub-more").onclick = () => { pubShowAll = !pubShowAll; drawPubs(); };
+drawPubs();
+$("#app-pubs").innerHTML = pubs.map(p => `<li>${esc(p.authors)} ${esc(p.title)}. <i>${esc(p.venue)}</i>. <span class="ty">[${p.theme}, ${esc(p.type.replace(/s$/, "").toLowerCase())}]</span></li>`).join("");
+
+/* ---------- training & outreach ---------- */
+const statLi = s => `<li><b class="tnum">${fmt(s.value)}</b><span>${esc(s.label)}</span></li>`;
+$("#training-list").innerHTML = R.training.map(statLi).join("");
+$("#outreach-list").innerHTML = R.outreach.map(statLi).join("");
+$("#events").innerHTML = R.events.map(e => `<li><span class="d">${esc(e.date)}</span><span>${esc(e.title)}</span><span class="kind">${esc(e.kind)}</span></li>`).join("");
+
+/* ---------- finances ---------- */
+const F = R.finances;
+const ti = F.income.reduce((s, r) => s + r.value, 0), tc = F.costs.reduce((s, r) => s + r.value, 0);
+$("#balance").innerHTML = `<div><b class="tnum">${fmt(ti)}</b>Total income (kNOK)</div><div><b class="tnum">${fmt(tc)}</b>Total costs (kNOK)</div>
+  <div><b class="tnum">${fmt(ti - tc)}</b>Result (kNOK)</div>`;
+const fmax = Math.max(...F.income.map(r => r.value), ...F.costs.map(r => r.value));
+hbars(chartShell($("#c-income"), "Income by source", "kNOK and share of total income.",
+  tableOf(["Source", "kNOK"], F.income.map(r => [r.label, fmt(r.value)]), ["Total", fmt(ti)]), {printTable: true}),
+  F.income, {unit: "kNOK", share: true, max: fmax});
+hbars(chartShell($("#c-costs"), "Costs by category", "kNOK and share of total costs.",
+  tableOf(["Category", "kNOK"], F.costs.map(r => [r.label, fmt(r.value)]), ["Total", fmt(tc)]), {printTable: true}),
+  F.costs, {unit: "kNOK", share: true, max: fmax});
+
+/* ---------- outlook ---------- */
+$("#outlook-list").innerHTML = R.outlook.map((o, i) => `<li><b>${i + 1}</b><span>${esc(o)}</span></li>`).join("");
+
+/* ---------- appendix key figures ---------- */
+$("#app-kpis").innerHTML = tableOf(["Key figure", String(R.year - 1), String(R.year)],
+  R.kpis.map(k => [k.label, fmt(k.prev, k.decimals || 0), fmt(k.value, k.decimals || 0)])
+    .concat([["Women among all staff (%)", "–", Math.round(tw / (tw + tm) * 100)],
+             ["Total income (kNOK)", "–", fmt(ti)], ["Total costs (kNOK)", "–", fmt(tc)]]));
+
+/* ---------- PDF ---------- */
+const qs = new URLSearchParams(location.search);
+let size = qs.get("size") === "A5" ? "A5" : "A4";
+let orient = qs.get("orient") === "portrait" ? "portrait" : "landscape";
+function syncSwitches() {
+  $$("[data-size]").forEach(x => x.setAttribute("aria-pressed", x.dataset.size === size));
+  $$("[data-orient]").forEach(x => x.setAttribute("aria-pressed", x.dataset.orient === orient));
+}
+syncSwitches();
+function setPageStyle() {
+  const land = orient === "landscape";
+  const m = land ? (size === "A4" ? "13mm 16mm 15mm" : "9mm 11mm 11mm") : (size === "A4" ? "16mm 15mm 18mm" : "12mm 11mm 14mm");
+  const fs = size === "A4" ? "7.5pt" : "6.5pt";
+  const box = `font-family:Archivo,Arial,sans-serif;font-size:${fs};color:#587063`;
+  $("#page-style").textContent = `
+    @page{size:${size} ${orient};margin:${m};
+      @bottom-left{content:"Integreat · Annual report ${R.year}";${box}}
+      @bottom-right{content:counter(page);${box}}
+      ${R.placeholder ? `@top-right{content:"Draft · placeholder figures";${box};color:#a5348d}` : ""}}
+    @page :first{margin:0;@bottom-left{content:none}@bottom-right{content:none}@top-right{content:none}}`;
+  document.documentElement.classList.toggle("a5", size === "A5");
+  document.documentElement.classList.toggle("land", land);
+}
+$$(".size-switch button").forEach(b => b.onclick = () => {
+  if (b.dataset.size) size = b.dataset.size; else orient = b.dataset.orient;
+  syncSwitches(); setPageStyle();
+});
+setPageStyle();
+addEventListener("beforeprint", () => { finishCounts(); tip.classList.remove("on"); });
+$("#pdf").onclick = () => {
+  const h = $("#pdf-hint"); h.classList.add("show");
+  setTimeout(() => { window.print(); setTimeout(() => h.classList.remove("show"), 2500); }, 350);
+};
+})();
+</script>
+</body>
+</html>
