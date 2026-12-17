@@ -9,6 +9,7 @@ published with GitHub Pages so they can be shared by link.
 - Demo 1 (Ai2-style): https://bricaud.github.io/integreat-web/demo1/
 - Demo 2 (research notebook): https://bricaud.github.io/integreat-web/demo2/
 - Demo 3 (research prototype): https://bricaud.github.io/integreat-web/demo3/
+- Demo 4 (five ways to connect research): https://bricaud.github.io/integreat-web/demo4/
 
 ## Layout
 
@@ -17,6 +18,7 @@ index.html          landing page listing all mockups
 demo1/index.html    Ai2-style mockup
 demo2/index.html    research notebook mockup (fonts in demo2/fonts/)
 demo3/index.html    research prototype, single self-contained file (Archivo font embedded)
+demo4/index.html    five layouts linking objectives, themes and projects (fonts in demo4/fonts/)
 ```
 
 Each mockup is served at `https://<user>.github.io/<repo>/demoN/`.

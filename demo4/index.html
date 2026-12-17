@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five ways to connect Integreat research</title>
+<meta name="description" content="Side-by-side sketches of five ways to show links between research objectives, research themes and research projects: a matrix, a hub and spoke view, a three-way selector, a ring network and route links on a project page. Each sketch is interactive, in a teal, cream and pink palette.">
+<style>
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
+<style>
+:root{--teal:#0a3235;--teal3:#1c5c61;--ink:#032629;--muted:#4d6466;--cream:#faf2e9;--card:#fffaf4;--line:#e6dccf;--pink:#f0529c;--pinks:#fbd3e5;--green:#2ec4a6;--purple:#6b4bd8;
+--o:#d63d86;--t:#6b4bd8;--p:#13897a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{background:var(--teal);color:var(--cream);padding:28px 0 34px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo svg{width:30px;height:30px}
+.top h1{font-size:clamp(30px,4.5vw,48px);margin:22px 0 10px;max-width:16em}
+.top p{max-width:60ch;color:#cfe3e0;margin:0}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-block:12px}
+.seg{display:inline-flex;background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;border-radius:99px;padding:8px 14px;min-height:40px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.note{font-size:14px;color:var(--muted);width:100%}
+.note b{color:var(--o)}
+.jump{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+.jump a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:#fff}
+section.opt{padding:56px 0;border-bottom:1px solid var(--line)}
+section.opt:nth-child(even){background:var(--card)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;margin-bottom:26px;align-items:end}
+.num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;margin-bottom:12px}
+.head h2{font-size:clamp(26px,3.4vw,38px)}
+.pros{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14.5px}
+.pros div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pros b{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+.stage{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.out{margin-top:14px;font-size:14.5px;color:var(--muted);min-height:44px}
+.out strong{color:var(--ink)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;min-height:38px;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip.o{border-color:var(--pinks)}.chip.t{border-color:#d8cff6}.chip.p{border-color:#bfe9df}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.demo{stroke-dasharray:4 4}
+/* 1 matrix */
+.mx{overflow-x:auto}
+.mx table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+.mx th{font-weight:700;padding:8px 6px;text-align:left;vertical-align:bottom}
+.mx thead th{color:var(--t);font-size:12.5px;width:9%}
+.mx tbody th{color:var(--o);white-space:nowrap;padding-right:14px}
+.mx td{border:1px solid var(--line);text-align:center;height:48px;padding:0}
+.mx td button{width:100%;height:48px;border:0;background:none;display:grid;place-items:center}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--teal3)}
+.dot.dm{background:none;border:2px dashed var(--teal3)}
+.mx td button[aria-pressed=true]{background:var(--pinks)}
+/* 2 hub */
+.hub svg,.net svg{width:100%;height:auto;display:block}
+text{font-family:Manrope,system-ui,sans-serif}
+/* 3 selector */
+.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sel h3{font-size:13px;text-transform:none;letter-spacing:0;padding-bottom:8px;border-bottom:2px solid currentColor;margin-bottom:6px}
+.sel ul{list-style:none;margin:0;padding:0}
+.sel li button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:8px;font-size:14px;min-height:36px}
+.sel li button:hover{background:var(--cream)}
+.sel li button[aria-pressed=true]{background:var(--teal);color:#fff}
+.sel .dim{opacity:.28}
+.sel .hit{background:var(--cream);font-weight:700}
+/* 5 routes */
+.routes{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+.page{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.page .chrome{background:var(--cream);padding:8px 12px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.page .body{padding:20px}
+.crumb{font-size:13px;color:var(--muted)}
+.page h3{font-size:22px;margin:8px 0 14px}
+.rt{border-top:1px solid var(--line);padding-top:12px}
+.rt h4{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;font-size:14px}
+.path span{padding:4px 10px;border-radius:99px;font-weight:600}
+.path .o{background:var(--pinks)}.path .t{background:#e7e1fb}.path .p{background:#d6f3ec}
+.path em{font-style:normal;color:var(--muted)}
+.entries{display:grid;gap:10px}
+.entries button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;min-height:44px}
+.entries button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 3px 0 0 var(--pink)}
+.entries small{display:block;color:var(--muted)}
+footer{padding:36px 0 50px;color:var(--muted);font-size:14px}
+@media(max-width:820px){.head,.routes{grid-template-columns:1fr}.sel{grid-template-columns:1fr}.pros{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="16" r="4.5"></circle><circle cx="23" cy="8" r="3"></circle><circle cx="23" cy="24" r="3"></circle><path d="M13 14l7-4.5M13 18l7 4.5M23 11v10"></path></g><circle cx="9" cy="16" r="2" fill="#f0529c"></circle></svg>Integreat</div>
+  <h1>Five ways to connect objectives, themes and projects</h1>
+  <p>Structure and interaction sketches only. Same content in each, from integreat.no/research. Click around in each one.</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <div class="seg" role="group" aria-label="Which links to show">
+    <button type="button" id="mDemo" aria-pressed="true">Layout demo links</button>
+    <button type="button" id="mDoc" aria-pressed="false">Documented links only</button>
+  </div>
+  <div class="key"><span><i style="background:var(--o)"></i>Objective</span><span><i style="background:var(--t)"></i>Theme</span><span><i style="background:var(--p)"></i>Project</span></div>
+  <nav class="jump" aria-label="Options"><a href="#o1">1 Matrix</a><a href="#o2">2 Hub</a><a href="#o3">3 Selector</a><a href="#o4">4 Network</a><a href="#o5">5 Routes</a></nav>
+  <p class="note" id="note"><b>Dashed lines are placeholders</b> to show each layout at a realistic density. They are not Integreat's real links. Solid = documented on integreat.no/research.</p>
+</div></div>
+
+<main>
+<section class="opt" id="o1"><div class="wrap">
+  <div class="head"><div><span class="num">1</span><h2>Matrix</h2></div>
+    <div class="pros"><div><b>Good for</b>Seeing the whole objective × theme map at once; gaps are obvious.</div><div><b>Watch out</b>Wide on phones (scrolls sideways); projects sit one click deeper.</div></div></div>
+  <div class="stage"><div class="mx" id="mx"><table><thead><tr><th></th><th title="Probabilistic Modelling and Uncertainty">RT1<br><span style="font-weight:500;color:var(--muted)">Probabilistic Modelli…</span></th><th title="Structure and Logic">RT2<br><span style="font-weight:500;color:var(--muted)">Structure and Logic</span></th><th title="Scalable Approximation of Models and Algorithms">RT3<br><span style="font-weight:500;color:var(--muted)">Scalable Approximatio…</span></th><th title="Integrative Learning">RT4<br><span style="font-weight:500;color:var(--muted)">Integrative Learning</span></th><th title="Transfer Learning">RT5<br><span style="font-weight:500;color:var(--muted)">Transfer Learning</span></th><th title="Causal Learning">RT6<br><span style="font-weight:500;color:var(--muted)">Causal Learning</span></th><th title="Natural Language">RT7<br><span style="font-weight:500;color:var(--muted)">Natural Language</span></th><th title="Explainability and Fairness">RT8<br><span style="font-weight:500;color:var(--muted)">Explainability and Fa…</span></th><th title="Ethics">RT9<br><span style="font-weight:500;color:var(--muted)">Ethics</span></th></tr></thead><tbody><tr><th>Accurate</th><td><button type="button" data-c="o1,t1" aria-pressed="false" aria-label="Accurate and RT1"><span class="dot dm"></span></button></td><td></td><td><button type="button" data-c="o1,t3" aria-pressed="false" aria-label="Accurate and RT3"><span class="dot dm"></span></button></td><td></td><td><button type="button" data-c="o1,t5" aria-pressed="false" aria-label="Accurate and RT5"><span class="dot dm"></span></button></td><td><button type="button" data-c="o1,t6" aria-pressed="false" aria-label="Accurate and RT6"><span class="dot dm"></span></button></td><td></td><td></td><td><button type="button" data-c="o1,t9" aria-pressed="false" aria-label="Accurate and RT9"><span class="dot dm"></span></button></td></tr><tr><th>Sustainable</th><td></td><td><button type="button" data-c="o2,t2" aria-pressed="false" aria-label="Sustainable and RT2"><span class="dot dm"></span></button></td><td></td><td><button type="button" data-c="o2,t4" aria-pressed="false" aria-label="Sustainable and RT4"><span class="dot dm"></span></button></td><td></td><td><button type="button" data-c="o2,t6" aria-pressed="false" aria-label="Sustainable and RT6"><span class="dot dm"></span></button></td><td><button type="button" data-c="o2,t7" aria-pressed="false" aria-label="Sustainable and RT7"><span class="dot dm"></span></button></td><td></td><td></td></tr><tr><th>Trustworthy</th><td><button type="button" data-c="o3,t1" aria-pressed="false" aria-label="Trustworthy and RT1"><span class="dot dm"></span></button></td><td></td><td><button type="button" data-c="o3,t3" aria-pressed="false" aria-label="Trustworthy and RT3"><span class="dot dm"></span></button></td><td></td><td></td><td></td><td><button type="button" data-c="o3,t7" aria-pressed="false" aria-label="Trustworthy and RT7"><span class="dot dm"></span></button></td><td><button type="button" data-c="o3,t8" aria-pressed="false" aria-label="Trustworthy and RT8"><span class="dot dm"></span></button></td><td></td></tr><tr><th>Uncertainty</th><td></td><td><button type="button" data-c="o4,t2" aria-pressed="false" aria-label="Uncertainty and RT2"><span class="dot dm"></span></button></td><td></td><td><button type="button" data-c="o4,t4" aria-pressed="false" aria-label="Uncertainty and RT4"><span class="dot dm"></span></button></td><td><button type="button" data-c="o4,t5" aria-pressed="false" aria-label="Uncertainty and RT5"><span class="dot dm"></span></button></td><td></td><td></td><td><button type="button" data-c="o4,t8" aria-pressed="false" aria-label="Uncertainty and RT8"><span class="dot dm"></span></button></td><td></td></tr></tbody></table></div><p class="out" id="mxOut">Select a cell to list the projects behind it.</p></div>
+</div></section>
+
+<section class="opt" id="o2"><div class="wrap">
+  <div class="head"><div><span class="num">2</span><h2>Hub and spoke</h2></div>
+    <div class="pros"><div><b>Good for</b>Telling the story of one theme: why (objectives) on one side, what (projects) on the other.</div><div><b>Watch out</b>Shows one theme at a time, so cross-theme links are less visible.</div></div></div>
+  <div class="stage hub"><div class="chips" id="hubChips"><button type="button" class="chip t" data-t="t1" aria-pressed="false">RT1</button><button type="button" class="chip t" data-t="t2" aria-pressed="false">RT2</button><button type="button" class="chip t" data-t="t3" aria-pressed="false">RT3</button><button type="button" class="chip t" data-t="t4" aria-pressed="false">RT4</button><button type="button" class="chip t" data-t="t5" aria-pressed="false">RT5</button><button type="button" class="chip t" data-t="t6" aria-pressed="false">RT6</button><button type="button" class="chip t" data-t="t7" aria-pressed="true">RT7</button><button type="button" class="chip t" data-t="t8" aria-pressed="false">RT8</button><button type="button" class="chip t" data-t="t9" aria-pressed="false">RT9</button></div><svg id="hubSvg" viewBox="0 0 900 420" role="img" aria-label="Selected theme with its objectives and projects"><path d="M450,210 C365,210 365,60 280,60" fill="none" stroke="var(--o)" stroke-width="2" class="demo"></path><circle cx="280" cy="60" r="7" fill="var(--o)"></circle><text x="266" y="65" text-anchor="end" font-size="14" fill="#032629">Fair, Explainable and Trustworthy…</text><path d="M450,210 C365,210 365,360 280,360" fill="none" stroke="var(--o)" stroke-width="2" class="demo"></path><circle cx="280" cy="360" r="7" fill="var(--o)"></circle><text x="266" y="365" text-anchor="end" font-size="14" fill="#032629">Sustainable and Green ML</text><path d="M450,210 C530,210 530,60 610,60" fill="none" stroke="var(--p)" stroke-width="2"></path><circle cx="610" cy="60" r="7" fill="var(--p)"></circle><text x="624" y="65" text-anchor="start" font-size="14" fill="#032629">Benchmarking ethical reasoning by…</text><path d="M450,210 C530,210 530,210 610,210" fill="none" stroke="var(--p)" stroke-width="2"></path><circle cx="610" cy="210" r="7" fill="var(--p)"></circle><text x="624" y="215" text-anchor="start" font-size="14" fill="#032629">Knowledge and bias extraction fro…</text><path d="M450,210 C530,210 530,360 610,360" fill="none" stroke="var(--p)" stroke-width="2" class="demo"></path><circle cx="610" cy="360" r="7" fill="var(--p)"></circle><text x="624" y="365" text-anchor="start" font-size="14" fill="#032629">Learning from human preferences i…</text><circle cx="450" cy="210" r="62" fill="#6b4bd8"></circle><text x="450" y="204" text-anchor="middle" fill="#fff" font-weight="800" font-size="18">RT7</text><text x="450" y="226" text-anchor="middle" fill="#fff" font-size="12">Natural Language</text><text x="280" y="24" text-anchor="end" font-size="12" font-weight="700" fill="#d63d86">WHY · objectives</text><text x="610" y="24" font-size="12" font-weight="700" fill="#13897a">WHAT · projects</text></svg></div>
+</div></section>
+
+<section class="opt" id="o3"><div class="wrap">
+  <div class="head"><div><span class="num">3</span><h2>Three-way selector</h2></div>
+    <div class="pros"><div><b>Good for</b>Any starting point; plain lists, accessible, works well on phones.</div><div><b>Watch out</b>Less visual; relationships are shown by filtering, not lines.</div></div></div>
+  <div class="stage"><div class="sel" id="sel"><div><h3 style="color:var(--o)">Objectives</h3><ul><li><button type="button" data-id="o1" aria-pressed="false" class="">Accurate Knowledge-driven ML</button></li><li><button type="button" data-id="o2" aria-pressed="false" class="">Sustainable and Green ML</button></li><li><button type="button" data-id="o3" aria-pressed="false" class="">Fair, Explainable and Trustworthy ML</button></li><li><button type="button" data-id="o4" aria-pressed="false" class="">ML with Quantified Uncertainty</button></li></ul></div><div><h3 style="color:var(--t)">Themes</h3><ul><li><button type="button" data-id="t1" aria-pressed="false" class="">RT1 Probabilistic Modelling and Uncertainty</button></li><li><button type="button" data-id="t2" aria-pressed="false" class="">RT2 Structure and Logic</button></li><li><button type="button" data-id="t3" aria-pressed="false" class="">RT3 Scalable Approximation of Models and Algorithms</button></li><li><button type="button" data-id="t4" aria-pressed="false" class="">RT4 Integrative Learning</button></li><li><button type="button" data-id="t5" aria-pressed="false" class="">RT5 Transfer Learning</button></li><li><button type="button" data-id="t6" aria-pressed="false" class="">RT6 Causal Learning</button></li><li><button type="button" data-id="t7" aria-pressed="false" class="">RT7 Natural Language</button></li><li><button type="button" data-id="t8" aria-pressed="false" class="">RT8 Explainability and Fairness</button></li><li><button type="button" data-id="t9" aria-pressed="false" class="">RT9 Ethics</button></li></ul></div><div><h3 style="color:var(--p)">Projects (10 of 55)</h3><ul><li><button type="button" data-id="p1" aria-pressed="false" class="">Benchmarking ethical reasoning by Large Language Models</button></li><li><button type="button" data-id="p2" aria-pressed="false" class="">Data-driven tensor factorization models</button></li><li><button type="button" data-id="p3" aria-pressed="false" class="">Developing novel information theoretic discrepancy measures</button></li><li><button type="button" data-id="p4" aria-pressed="false" class="">Discrepancy measures and accelerated likelihood-free inference for simulator-based models</button></li><li><button type="button" data-id="p5" aria-pressed="false" class="">Learning from human preferences in Large Language Models</button></li><li><button type="button" data-id="p6" aria-pressed="false" class="">Embedded sufficient statistics</button></li><li><button type="button" data-id="p7" aria-pressed="false" class="">Exploration and control of the inner representation in generative AI models</button></li><li><button type="button" data-id="p8" aria-pressed="false" class="">Hybrid models for personalised medicine</button></li><li><button type="button" data-id="p9" aria-pressed="false" class="">Knowledge and bias extraction from Large Language Models</button></li><li><button type="button" data-id="p10" aria-pressed="false" class="">Learning differential models (and other logic rules) from data with uncertainty</button></li></ul></div></div><p class="out" id="selOut">Pick anything in any column; the other two columns highlight what connects.</p></div>
+</div></section>
+
+<section class="opt" id="o4"><div class="wrap">
+  <div class="head"><div><span class="num">4</span><h2>Ring network</h2></div>
+    <div class="pros"><div><b>Good for</b>Communicating "one interconnected portfolio" most strongly; works as a signature visual.</div><div><b>Watch out</b>Busy with all 55 projects; needs a list fallback for accessibility.</div></div></div>
+  <div class="stage net"><svg id="netSvg" viewBox="0 0 700 700" role="img" aria-label="Objectives inner ring, themes middle ring, projects outer ring"><circle cx="350" cy="350" r="95" fill="none" stroke="#e6dccf"></circle><circle cx="350" cy="350" r="205" fill="none" stroke="#e6dccf"></circle><circle cx="350" cy="350" r="300" fill="none" stroke="#e6dccf"></circle><path data-a="o1" data-b="t1" d="M417.175144212722,282.824855787278 Q370.1525432638166,268.3474567361834 350,145" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o3" data-b="t1" d="M282.824855787278,417.175144212722 Q329.8474567361834,308.6525432638166 350,145" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o2" data-b="t2" d="M417.175144212722,417.175144212722 Q409.68398125953877,323.0408100119994 481.77145998574053,192.9608891606095" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o4" data-b="t2" d="M282.82485578727795,282.824855787278 Q369.3788947319055,282.73572348436625 481.77145998574053,192.9608891606095" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o3" data-b="t3" d="M282.824855787278,417.175144212722 Q390.4131335464342,359.4731803373004 551.8855893675027,314.40212357827926" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o1" data-b="t3" d="M417.175144212722,282.824855787278 Q430.7182200740674,319.1680938096672 551.8855893675027,314.40212357827926" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o4" data-b="t4" d="M282.82485578727795,282.824855787278 Q383.1080190689263,360.5974567361834 527.5352077758099,452.5" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o2" data-b="t4" d="M417.175144212722,417.175144212722 Q423.41310559655955,400.9025432638166 527.5352077758099,452.5" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o1" data-b="t5" d="M417.175144212722,282.824855787278 Q391.18678207834523,387.63855291451677 420.1141293817621,542.6369872611112" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o4" data-b="t5" d="M282.82485578727795,282.824855787278 Q350.88169555071204,387.63855291451677 420.1141293817621,542.6369872611112" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o2" data-b="t6" d="M417.175144212722,417.175144212722 Q349.11830444928796,427.94363944214996 279.8858706182379,542.6369872611112" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o1" data-b="t6" d="M417.175144212722,282.824855787278 Q349.11830444928796,387.63855291451677 279.8858706182379,542.6369872611112" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o3" data-b="t7" d="M282.824855787278,417.175144212722 Q276.5868944034404,400.9025432638166 172.46479222419012,452.50000000000006" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o2" data-b="t7" d="M417.175144212722,417.175144212722 Q316.8919809310736,400.9025432638166 172.46479222419012,452.50000000000006" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o4" data-b="t8" d="M282.82485578727795,282.824855787278 Q269.2817799259326,319.1680938096672 148.11441063249734,314.4021235782793" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o3" data-b="t8" d="M282.824855787278,417.175144212722 Q269.2817799259326,359.4731803373004 148.11441063249734,314.4021235782793" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o1" data-b="t9" d="M417.175144212722,282.824855787278 Q330.6211052680944,282.7357234843663 218.2285400142594,192.96088916060953" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="o1" data-b="t9" d="M417.175144212722,282.824855787278 Q330.6211052680944,282.7357234843663 218.2285400142594,192.96088916060953" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t7" data-b="p1" d="M172.46479222419012,452.50000000000006 Q314.6196774388126,292.5440079942883 409.6007992385184,55.98002664762754" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4"></path><path data-a="t9" data-b="p1" d="M218.2285400142594,192.96088916060953 Q328.3488017758333,214.68227474247112 409.6007992385184,55.98002664762754" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4"></path><path data-a="t7" data-b="p9" d="M172.46479222419012,452.50000000000006 Q218.37585214685615,336.48773091687667 88.78804826533036,202.45910305625557" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4"></path><path data-a="t2" data-b="p2" d="M481.77145998574053,192.9608891606095 Q455.84303709919453,242.03786145503494 571.0386636782413,147.16531568950703" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t3" data-b="p3" d="M551.8855893675027,314.40212357827926 Q499.97985823647065,329.0686050856757 648.0472714207328,315.82656004063983" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t1" data-b="p3" d="M350,145 Q439.41418142621984,278.2479680121919 648.0472714207328,315.82656004063983" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t3" data-b="p4" d="M551.8855893675027,314.40212357827926 Q488.9292623306517,383.58290615660707 611.2119517346697,497.5408969437444" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t7" data-b="p5" d="M172.46479222419012,452.50000000000006 Q334.1202010933549,462.61988778349524 474.60254475365974,622.8996259449841" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t8" data-b="p5" d="M148.11441063249734,314.4021235782793 Q326.8150866158471,421.19052485697904 474.60254475365974,622.8996259449841" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t1" data-b="p6" d="M350,145 Q332.11976022844453,376.7059920057118 290.39920076148167,644.0199733523725" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t5" data-b="p7" d="M420.1141293817621,542.6369872611112 Q304.7226397110562,468.64150147148126 128.96133632175872,552.834684310493" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t8" data-b="p7" d="M148.11441063249734,314.4021235782793 Q223.1227240862768,400.1710423666317 128.96133632175872,552.834684310493" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t4" data-b="p8" d="M527.5352077758099,452.5 Q313.8463809065231,391.00203198780804 51.9527285792671,384.17343995936017" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t6" data-b="p8" d="M279.8858706182379,542.6369872611112 Q239.5515797592515,418.0431281661414 51.9527285792671,384.17343995936017" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t2" data-b="p10" d="M481.77145998574053,192.9608891606095 Q352.15067456962424,221.0183789646876 225.39745524634031,77.10037405501589" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><path data-a="t1" data-b="p10" d="M350,145 Q312.61923657390207,206.63011221650476 225.39745524634031,77.10037405501589" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" class="demo"></path><g tabindex="0" role="button" data-id="o1" aria-label="Accurate Knowledge-driven ML" style="cursor:pointer"><circle cx="417.175144212722" cy="282.824855787278" r="17" fill="var(--o)"></circle><text x="417.175144212722" y="316.824855787278" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">Accurate</text></g><g tabindex="0" role="button" data-id="o2" aria-label="Sustainable and Green ML" style="cursor:pointer"><circle cx="417.175144212722" cy="417.175144212722" r="17" fill="var(--o)"></circle><text x="417.175144212722" y="451.175144212722" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">Sustainable</text></g><g tabindex="0" role="button" data-id="o3" aria-label="Fair, Explainable and Trustworthy ML" style="cursor:pointer"><circle cx="282.824855787278" cy="417.175144212722" r="17" fill="var(--o)"></circle><text x="282.824855787278" y="451.175144212722" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">Trustworthy</text></g><g tabindex="0" role="button" data-id="o4" aria-label="ML with Quantified Uncertainty" style="cursor:pointer"><circle cx="282.82485578727795" cy="282.824855787278" r="17" fill="var(--o)"></circle><text x="282.82485578727795" y="316.824855787278" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">Uncertainty</text></g><g tabindex="0" role="button" data-id="t1" aria-label="Probabilistic Modelling and Uncertainty" style="cursor:pointer"><circle cx="350" cy="145" r="13" fill="var(--t)"></circle><text x="350" y="175" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">RT1</text></g><g tabindex="0" role="button" data-id="t2" aria-label="Structure and Logic" style="cursor:pointer"><circle cx="481.77145998574053" cy="192.9608891606095" r="13" fill="var(--t)"></circle><text x="481.77145998574053" y="222.9608891606095" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">RT2</text></g><g tabindex="0" role="button" data-id="t3" aria-label="Scalable Approximation of Models and Algorithms" style="cursor:pointer"><circle cx="551.8855893675027" cy="314.40212357827926" r="13" fill="var(--t)"></circle><text x="551.8855893675027" y="344.40212357827926" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">RT3</text></g><g tabindex="0" role="button" data-id="t4" aria-label="Integrative Learning" style="cursor:pointer"><circle cx="527.5352077758099" cy="452.5" r="13" fill="var(--t)"></circle><text x="527.5352077758099" y="482.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">RT4</text></g><g tabindex="0" role="button" data-id="t5" aria-label="Transfer Learning" style="cursor:pointer"><circle cx="420.1141293817621" cy="542.6369872611112" r="13" fill="var(--t)"></circle><text x="420.1141293817621" y="572.6369872611112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">RT5</text></g><g tabindex="0" role="button" data-id="t6" aria-label="Causal Learning" style="cursor:pointer"><circle cx="279.8858706182379" cy="542.6369872611112" r="13" fill="var(--t)"></circle><text x="279.8858706182379" y="572.6369872611112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">RT6</text></g><g tabindex="0" role="button" data-id="t7" aria-label="Natural Language" style="cursor:pointer"><circle cx="172.46479222419012" cy="452.50000000000006" r="13" fill="var(--t)"></circle><text x="172.46479222419012" y="482.50000000000006" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">RT7</text></g><g tabindex="0" role="button" data-id="t8" aria-label="Explainability and Fairness" style="cursor:pointer"><circle cx="148.11441063249734" cy="314.4021235782793" r="13" fill="var(--t)"></circle><text x="148.11441063249734" y="344.4021235782793" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">RT8</text></g><g tabindex="0" role="button" data-id="t9" aria-label="Ethics" style="cursor:pointer"><circle cx="218.2285400142594" cy="192.96088916060953" r="13" fill="var(--t)"></circle><text x="218.2285400142594" y="222.96088916060953" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">RT9</text></g><g tabindex="0" role="button" data-id="p1" aria-label="Benchmarking ethical reasoning by Large Language Models" style="cursor:pointer"><circle cx="409.6007992385184" cy="55.98002664762754" r="8" fill="var(--p)"></circle></g><g tabindex="0" role="button" data-id="p2" aria-label="Data-driven tensor factorization models" style="cursor:pointer"><circle cx="571.0386636782413" cy="147.16531568950703" r="8" fill="var(--p)"></circle></g><g tabindex="0" role="button" data-id="p3" aria-label="Developing novel information theoretic discrepancy measures" style="cursor:pointer"><circle cx="648.0472714207328" cy="315.82656004063983" r="8" fill="var(--p)"></circle></g><g tabindex="0" role="button" data-id="p4" aria-label="Discrepancy measures and accelerated likelihood-free inference for simulator-based models" style="cursor:pointer"><circle cx="611.2119517346697" cy="497.5408969437444" r="8" fill="var(--p)"></circle></g><g tabindex="0" role="button" data-id="p5" aria-label="Learning from human preferences in Large Language Models" style="cursor:pointer"><circle cx="474.60254475365974" cy="622.8996259449841" r="8" fill="var(--p)"></circle></g><g tabindex="0" role="button" data-id="p6" aria-label="Embedded sufficient statistics" style="cursor:pointer"><circle cx="290.39920076148167" cy="644.0199733523725" r="8" fill="var(--p)"></circle></g><g tabindex="0" role="button" data-id="p7" aria-label="Exploration and control of the inner representation in generative AI models" style="cursor:pointer"><circle cx="128.96133632175872" cy="552.834684310493" r="8" fill="var(--p)"></circle></g><g tabindex="0" role="button" data-id="p8" aria-label="Hybrid models for personalised medicine" style="cursor:pointer"><circle cx="51.9527285792671" cy="384.17343995936017" r="8" fill="var(--p)"></circle></g><g tabindex="0" role="button" data-id="p9" aria-label="Knowledge and bias extraction from Large Language Models" style="cursor:pointer"><circle cx="88.78804826533036" cy="202.45910305625557" r="8" fill="var(--p)"></circle></g><g tabindex="0" role="button" data-id="p10" aria-label="Learning differential models (and other logic rules) from data with uncertainty" style="cursor:pointer"><circle cx="225.39745524634031" cy="77.10037405501589" r="8" fill="var(--p)"></circle></g></svg><p class="out" id="netOut">Hover or tap a node. Inner ring: objectives. Middle: themes. Outer: projects.</p></div>
+</div></section>
+
+<section class="opt" id="o5"><div class="wrap">
+  <div class="head"><div><span class="num">5</span><h2>Routes on the project page</h2></div>
+    <div class="pros"><div><b>Good for</b>"One permanent home, many routes": each project page lists every path that leads to it.</div><div><b>Watch out</b>Lives on subpages; the landing page needs one of options 1–4 as its overview.</div></div></div>
+  <div class="stage routes"><div class="entries" id="rEntries"><button type="button" data-p="p1" aria-pressed="true">Benchmarking ethical reasoning by Large Language Models<small>RT7 · RT9</small></button><button type="button" data-p="p2" aria-pressed="false">Data-driven tensor factorization models<small>RT2</small></button><button type="button" data-p="p3" aria-pressed="false">Developing novel information theoretic discrepancy measures<small>RT3 · RT1</small></button><button type="button" data-p="p4" aria-pressed="false">Discrepancy measures and accelerated likelihood-free inference for simulator-based models<small>RT3</small></button><button type="button" data-p="p5" aria-pressed="false">Learning from human preferences in Large Language Models<small>RT7 · RT8</small></button></div><div class="page" id="rPage"><div class="chrome">integreat.no/research/projects/… · the one permanent page</div><div class="body"><div class="crumb">Research › Research Projects</div><h3>Benchmarking ethical reasoning by Large Language Models</h3>
+  <div class="rt"><h4>Routes to this project (3)</h4><div class="path"><span class="o">Trustworthy</span><em>→</em><span class="t">RT7 Natural Language</span><em>→</em><span class="p">this project</span></div><div class="path"><span class="o">Sustainable</span><em>→</em><span class="t">RT7 Natural Language</span><em>→</em><span class="p">this project</span></div><div class="path"><span class="o">Accurate</span><em>→</em><span class="t">RT9 Ethics</span><em>→</em><span class="p">this project</span></div></div></div></div></div>
+</div></section>
+</main>
+<footer class="wrap">Objectives, themes and project titles: integreat.no/research. Documented links: stated on the theme pages there. Demo links are placeholders to show each layout and are not Integreat's real relationships.</footer>
+
+<script>
+{
+const O=[["o1","Accurate"],["o2","Sustainable"],["o3","Trustworthy"],["o4","Uncertainty"]].map(([id,s],i)=>({id,s,label:["Accurate Knowledge-driven ML","Sustainable and Green ML","Fair, Explainable and Trustworthy ML","ML with Quantified Uncertainty"][i]}));
+const T=["Probabilistic Modelling and Uncertainty","Structure and Logic","Scalable Approximation of Models and Algorithms","Integrative Learning","Transfer Learning","Causal Learning","Natural Language","Explainability and Fairness","Ethics"].map((label,i)=>({id:"t"+(i+1),code:"RT"+(i+1),label}));
+const P=["Benchmarking ethical reasoning by Large Language Models","Data-driven tensor factorization models","Developing novel information theoretic discrepancy measures","Discrepancy measures and accelerated likelihood-free inference for simulator-based models","Learning from human preferences in Large Language Models","Embedded sufficient statistics","Exploration and control of the inner representation in generative AI models","Hybrid models for personalised medicine","Knowledge and bias extraction from Large Language Models","Learning differential models (and other logic rules) from data with uncertainty"].map((label,i)=>({id:"p"+(i+1),label}));
+const ALL=[...O.map(x=>({...x,type:"o"})),...T.map(x=>({...x,type:"t"})),...P.map(x=>({...x,type:"p"}))];
+const by=Object.fromEntries(ALL.map(x=>[x.id,x]));
+const DOC=[["t7","p1"],["t9","p1"],["t7","p9"]];
+// Placeholder pattern so each layout can be judged with realistic density. Not real relationships.
+const DEMO=[...T.flatMap((t,i)=>[["o"+(i%4+1),t.id],["o"+((i+2+(i>>2))%4+1),t.id]]),
+  ["t7","p1"],["t9","p1"],["t7","p9"],["t2","p2"],["t3","p3"],["t1","p3"],["t3","p4"],["t7","p5"],["t8","p5"],["t1","p6"],["t5","p7"],["t8","p7"],["t4","p8"],["t6","p8"],["t2","p10"],["t1","p10"]];
+const docSet=new Set(DOC.map(l=>l.join()));
+let mode="demo",L=DEMO;
+const isDoc=(a,b)=>docSet.has(a+","+b)||docSet.has(b+","+a);
+const nb=id=>new Set(L.filter(l=>l.includes(id)).map(l=>l[0]===id?l[1]:l[0]));
+const themesOf=id=>[...nb(id)].filter(x=>x[0]==="t");
+const col={o:"var(--o)",t:"var(--t)",p:"var(--p)"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const short=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
+const NS="http://www.w3.org/2000/svg";
+
+/* 1 matrix */
+let mxSel=null;
+function mx(){
+  const has=(o,t)=>L.some(l=>(l[0]===o&&l[1]===t));
+  document.getElementById("mx").innerHTML=`<table><thead><tr><th></th>${T.map(t=>`<th title="${esc(t.label)}">${t.code}<br><span style="font-weight:500;color:var(--muted)">${esc(short(t.label,22))}</span></th>`).join("")}</tr></thead><tbody>${O.map(o=>`<tr><th>${o.s}</th>${T.map(t=>`<td>${has(o.id,t.id)?`<button type="button" data-c="${o.id},${t.id}" aria-pressed="${mxSel===o.id+","+t.id}" aria-label="${o.s} and ${t.code}"><span class="dot ${isDoc(o.id,t.id)?"":"dm"}"></span></button>`:""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  document.querySelectorAll("#mx button").forEach(b=>b.onclick=()=>{mxSel=b.dataset.c;mx();const[o,t]=mxSel.split(",");const ps=[...nb(t)].filter(x=>x[0]==="p");
+    document.getElementById("mxOut").innerHTML=`<strong>${by[o].label} × ${by[t].code} ${esc(by[t].label)}</strong>: ${ps.length?ps.map(p=>esc(by[p].label)).join(" · "):"no projects linked"}`;});
+  if(!O.some(o=>T.some(t=>has(o.id,t.id))))document.getElementById("mxOut").textContent="No objective–theme links are documented on integreat.no/research, so the grid is empty. The scientific brief would fill it.";
+}
+
+/* 2 hub */
+let hub="t7";
+function hubDraw(){
+  document.getElementById("hubChips").innerHTML=T.map(t=>`<button type="button" class="chip t" data-t="${t.id}" aria-pressed="${t.id===hub}">${t.code}</button>`).join("");
+  document.querySelectorAll("#hubChips button").forEach(b=>b.onclick=()=>{hub=b.dataset.t;hubDraw();});
+  const s=document.getElementById("hubSvg"),os=[...nb(hub)].filter(x=>x[0]==="o"),ps=[...nb(hub)].filter(x=>x[0]==="p");
+  const cx=450,cy=210;let h="";
+  const side=(ids,x,anchor)=>ids.map((id,i)=>{const y=ids.length===1?cy:60+i*(300/Math.max(ids.length-1,1));const d=isDoc(hub,id);
+    return `<path d="M${cx},${cy} C${(cx+x)/2},${cy} ${(cx+x)/2},${y} ${x},${y}" fill="none" stroke="${col[id[0]]}" stroke-width="2" ${d?"":'class="demo"'}/><circle cx="${x}" cy="${y}" r="7" fill="${col[id[0]]}"/><text x="${anchor==="end"?x-14:x+14}" y="${y+5}" text-anchor="${anchor}" font-size="14" fill="#032629">${esc(short(by[id].label,34))}</text>`}).join("");
+  h+=side(os,280,"end")+side(ps,610,"start");
+  h+=`<circle cx="${cx}" cy="${cy}" r="62" fill="#6b4bd8"/><text x="${cx}" y="${cy-6}" text-anchor="middle" fill="#fff" font-weight="800" font-size="18">${by[hub].code}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" fill="#fff" font-size="12">${esc(short(by[hub].label,20))}</text>`;
+  h+=`<text x="280" y="24" text-anchor="end" font-size="12" font-weight="700" fill="#d63d86">WHY · objectives</text><text x="610" y="24" font-size="12" font-weight="700" fill="#13897a">WHAT · projects</text>`;
+  if(!os.length)h+=`<text x="235" y="${cy+5}" text-anchor="end" font-size="13" fill="#4d6466">no objective links documented</text>`;
+  if(!ps.length)h+=`<text x="665" y="${cy+5}" font-size="13" fill="#4d6466">no project links documented</text>`;
+  s.innerHTML=h;
+}
+
+/* 3 selector */
+let selId=null;
+function sel(){
+  const near=selId?new Set([...nb(selId),...[...nb(selId)].flatMap(x=>x[0]==="t"?[...nb(x)]:[])]):null;
+  const colH=(name,type,list)=>`<div><h3 style="color:${col[type]}">${name}</h3><ul>${list.map(x=>`<li><button type="button" data-id="${x.id}" aria-pressed="${x.id===selId}" class="${near?(x.id===selId?"":near.has(x.id)?"hit":"dim"):""}">${x.code?x.code+" ":""}${esc(x.label)}</button></li>`).join("")}</ul></div>`;
+  document.getElementById("sel").innerHTML=colH("Objectives","o",O)+colH("Themes","t",T)+colH("Projects (10 of 55)","p",P);
+  document.querySelectorAll("#sel button").forEach(b=>b.onclick=()=>{selId=selId===b.dataset.id?null:b.dataset.id;sel();});
+  document.getElementById("selOut").innerHTML=selId?`<strong>${esc(by[selId].label)}</strong>: ${near.size} connected item${near.size===1?"":"s"} highlighted (direct, plus projects reached through a theme).`:"Pick anything in any column; the other two columns highlight what connects.";
+}
+
+/* 4 network */
+function net(){
+  const s=document.getElementById("netSvg"),c=350,pos={};
+  const ring=(arr,r,off)=>arr.forEach((x,i)=>{const a=off+i/arr.length*2*Math.PI;pos[x.id]=[c+r*Math.cos(a),c+r*Math.sin(a)];});
+  ring(O,95,-Math.PI/2+Math.PI/4);ring(T,205,-Math.PI/2);ring(P,300,-Math.PI/2+.2);
+  let h=[95,205,300].map(r=>`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#e6dccf"/>`).join("");
+  h+=L.map(([a,b])=>`<path data-a="${a}" data-b="${b}" d="M${pos[a]} Q${(pos[a][0]+pos[b][0])*.3+c*.4},${(pos[a][1]+pos[b][1])*.3+c*.4} ${pos[b]}" fill="none" stroke="#1c5c61" stroke-opacity=".35" stroke-width="1.4" ${isDoc(a,b)?"":'class="demo"'}/>`).join("");
+  h+=ALL.map(x=>{const[X,Y]=pos[x.id];const lab=x.type==="o"?x.s:x.code||"";return `<g tabindex="0" role="button" data-id="${x.id}" aria-label="${esc(x.label)}" style="cursor:pointer"><circle cx="${X}" cy="${Y}" r="${x.type==="p"?8:x.type==="t"?13:17}" fill="${col[x.type]}"/>${lab?`<text x="${X}" y="${Y+(x.type==="o"?34:30)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#032629">${lab}</text>`:""}</g>`}).join("");
+  s.innerHTML=h;
+  const show=id=>{const n=nb(id);s.querySelectorAll("path[data-a]").forEach(p=>{const on=p.dataset.a===id||p.dataset.b===id;p.setAttribute("stroke",on?"#f0529c":"#1c5c61");p.setAttribute("stroke-opacity",on?1:.12);p.setAttribute("stroke-width",on?2.4:1.4)});
+    s.querySelectorAll("g[data-id]").forEach(g=>g.style.opacity=g.dataset.id===id||n.has(g.dataset.id)?1:.25);
+    document.getElementById("netOut").innerHTML=`<strong>${esc(by[id].label)}</strong>: ${n.size} direct link${n.size===1?"":"s"}`;};
+  s.querySelectorAll("g[data-id]").forEach(g=>{g.onmouseenter=g.onfocus=g.onclick=()=>show(g.dataset.id);});
+}
+
+/* 5 routes */
+let rp="p1";
+function routes(){
+  document.getElementById("rEntries").innerHTML=P.slice(0,5).map(p=>`<button type="button" data-p="${p.id}" aria-pressed="${p.id===rp}">${esc(p.label)}<small>${themesOf(p.id).map(t=>by[t].code).join(" · ")||"no theme links"}</small></button>`).join("");
+  document.querySelectorAll("#rEntries button").forEach(b=>b.onclick=()=>{rp=b.dataset.p;routes();});
+  const ts=themesOf(rp),paths=ts.flatMap(t=>{const os=[...nb(t)].filter(x=>x[0]==="o");return os.length?os.map(o=>[o,t]):[[null,t]]});
+  document.getElementById("rPage").innerHTML=`<div class="chrome">integreat.no/research/projects/… · the one permanent page</div><div class="body"><div class="crumb">Research › Research Projects</div><h3>${esc(by[rp].label)}</h3>
+  <div class="rt"><h4>Routes to this project (${paths.length})</h4>${paths.length?paths.map(([o,t])=>`<div class="path">${o?`<span class="o">${by[o].s}</span><em>→</em>`:""}<span class="t">${by[t].code} ${esc(short(by[t].label,26))}</span><em>→</em><span class="p">this project</span></div>`).join(""):'<p class="crumb">No routes documented yet.</p>'}</div></div>`;
+}
+
+function note(){document.getElementById("note").innerHTML=mode==="demo"?"<b>Dashed lines are placeholders</b> to show each layout at a realistic density. They are not Integreat's real links. Solid = documented on integreat.no/research.":"Only the 3 project–theme links documented on integreat.no/research. No objective–theme links are published there yet.";}
+function all(){note();mx();hubDraw();sel();net();routes();}
+const set=m=>{mode=m;L=m==="demo"?DEMO:DOC;mDemo.setAttribute("aria-pressed",m==="demo");mDoc.setAttribute("aria-pressed",m==="doc");all();};
+const mDemo=document.getElementById("mDemo"),mDoc=document.getElementById("mDoc");
+mDemo.onclick=()=>set("demo");mDoc.onclick=()=>set("doc");
+all();
+}
+</script>
+
+
+</body></html>
